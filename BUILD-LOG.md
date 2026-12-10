@@ -1469,3 +1469,20 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   repair DV → what is DV; claim checklist form vs guide (retitle).
 - Gates: all pass (0 broken links, orphans, bad JSON-LD; titles/descriptions in limits).
 - No site files changed in this step.
+
+### 2026-12-10 — Accident-reporting state pages: 48 set to noindex (queue step 2, item 1)
+
+- `src/lib/seo/indexing.mjs`: new `INDEXED_ACCIDENT_REPORTING_STATE_SLUGS`
+  (california, florida, ohio: the three under 0.60 similarity) and
+  `isNoindexAccidentReportingStatePage`; `isNoindexStatePage` covers both state
+  sets. The page template sets `noindex,follow` from it; the sitemap filter
+  uses `isNoindexStatePage`; `generate-llms-txt.mjs` now skips any noindex page.
+- The 48 pages stay live and linked from the hub `/guides/accident-reporting/`
+  (still indexed, 1,557 words). Re-index a state by adding its slug once its
+  rewrite measures under 0.60 with 500+ words.
+- Why: audit `research/00-audit-2026-12-10.md` §2a (median similarity 0.72,
+  15 pages under 400 words): scaled-content risk for Google and AdSense.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; sitemap has only
+  CA/FL/OH of the state set; Texas carries `noindex,follow`, Ohio and the hub
+  do not; llms.txt 51 → 3 accident pages; audit gates all pass (indexable
+  137 → 89, 0 orphans, 0 broken links).

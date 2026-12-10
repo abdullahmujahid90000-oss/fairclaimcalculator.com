@@ -1,5 +1,6 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import { isNoindexAccidentReportingStatePage } from "@lib/seo/indexing.mjs";
 import FaqSection from "@components/FaqSection.astro";
 import {
   STATE_CRASH_REPORTING,
@@ -77,6 +78,7 @@ const structuredData = [buildFaqSchema(faqs)];
   title={title}
   description={description}
   path={path}
+  noindex={isNoindexAccidentReportingStatePage(path)}
   h1={`${s} Car Accident Reporting Requirements`}
   cluster={{ name: "Car Accident Reporting by State", href: "/guides/accident-reporting/" }}
   publishedDate={CRASH_REPORTING_CHECKED}
