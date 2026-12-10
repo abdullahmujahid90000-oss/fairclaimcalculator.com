@@ -153,7 +153,7 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
       { label: "Total-Loss Offer Audit calculator", href: "/calculators/total-loss-offer-audit/" },
       { label: "Comparable vehicles worksheet (PDF)", href: "/forms/comparable-vehicles-worksheet/" },
       { label: "How to dispute a total-loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
-      { label: "Common valuation report errors", href: "/guides/total-loss/common-valuation-report-errors/" },
+      { label: "How to read a valuation report and spot errors", href: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
     ],
   },
   {

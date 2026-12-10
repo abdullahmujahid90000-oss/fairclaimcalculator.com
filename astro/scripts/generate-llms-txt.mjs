@@ -18,8 +18,8 @@ async function pageInfo(route) {
   const html = await readFile(join(dist, route, "index.html"), "utf-8");
   const title = decode(html.match(/<title>([^<]*)/)?.[1] ?? route).replace(/ \| FairClaimCalculator$/, "");
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
-  // Pages kept out of search (noindex) stay out of llms.txt too.
-  if (/<meta name="robots" content="[^"]*noindex/.test(html)) return null;
+  // Pages kept out of search (noindex) and redirect stubs stay out of llms.txt.
+  if (/<meta name="robots" content="[^"]*noindex/.test(html) || /http-equiv="refresh"/.test(html)) return null;
   return `- [${title}](${SITE}/${route}/): ${description}`;
 }
 

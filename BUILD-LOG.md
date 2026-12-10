@@ -1486,3 +1486,27 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   CA/FL/OH of the state set; Texas carries `noindex,follow`, Ohio and the hub
   do not; llms.txt 51 → 3 accident pages; audit gates all pass (indexable
   137 → 89, 0 orphans, 0 broken links).
+
+### 2026-12-10 — Two guide merges (queue step 2, item 2)
+
+- `/guides/total-loss/common-valuation-report-errors/` (488 words) merged into
+  `/guides/total-loss/reading-your-total-loss-valuation-report/` (now 1,231
+  words): each of the five report sections is followed by the errors to check
+  in it, plus a worked example (illustrative figures, labelled as such) showing
+  how one wrong trim lowers every comparable car, and 4 FAQs with FAQPage schema.
+  Sources: NH Insurance Department accepted valuation methods; CCC Valuation Glossary.
+- `/guides/diminished-value/inherent-vs-repair-related-diminished-value/` (510)
+  merged into `/guides/diminished-value/what-is-diminished-value/` (now 1,136):
+  inherent vs repair-related comparison table, worked example (17c baseline vs
+  market evidence vs repair-related item, illustrative figures), first-party vs
+  third-party section, 4 FAQs. Sources: Mabry (Ga. 2001), Siegle (Fla. 2002),
+  Schaefer (Tex. 2003), Ray (Cal. 1988), Georgia Directive 08-P&C-2 (all
+  already in the DV state-law and 17c guides).
+- Old URLs: meta-refresh + canonical redirect stubs (`legacy-paths.mjs`,
+  generated into the git-ignored `public/guides/`). Internal links repointed in
+  6 pages, `downloads.ts`, `topic-clusters.ts` and `add-related-links.py`.
+  `generate-llms-txt.mjs` now also skips redirect stubs.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass
+  (0 broken links, 0 orphans; indexable 89 → 87, redirects 10 → 12); old URLs
+  absent from sitemap and llms.txt; axe 0 violations (one empty table header
+  fixed on the DV guide).
