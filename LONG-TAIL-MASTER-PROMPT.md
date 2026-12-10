@@ -320,7 +320,7 @@ words because they need to; never pad. A calculator page needs at least
 Each session takes the first item not yet marked done, finishes it completely,
 marks it done with the date in this file, and logs it in BUILD-LOG.md.
 
-1. ☐ Phase 0 audit (section 3), with Keep/Improve/Merge/Noindex for every URL.
+1. ☑ Phase 0 audit (section 3), with Keep/Improve/Merge/Noindex for every URL. Done 2026-12-10: `research/00-audit-2026-12-10.md`.
 2. ☐ Fix every "Noindex/Improve" item from the audit, worst first (state-page similarity first).
 3. ☐ Cluster A, P1 items (new: how long a total loss claim takes; appraisal clause).
 4. ☐ Cluster C, P1 items (estimate lower than body shop; supplements; file-or-pay-out-of-pocket calculator).

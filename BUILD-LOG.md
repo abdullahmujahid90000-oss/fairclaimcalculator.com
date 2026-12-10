@@ -1453,3 +1453,19 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Still open: Alaska and Hawaii accident pages have 3 inbound links (no
   bordering states); accident-reporting similarity (batch 2); 37 pages without
   a visible reviewed date (batch 7).
+
+### 2026-12-10 — Phase 0 audit with verdicts (LONG-TAIL-MASTER-PROMPT queue step 1)
+
+- Built `main` at `f10fcff6` (`npm ci` was needed: local node_modules lacked
+  `pdf-lib`), ran `audit-site.py --csv` and `--similarity` on both state sets.
+- Every live URL marked Keep / Improve / Merge / Noindex:
+  `research/00-audit-2026-12-10.md` and `.csv`. 55 Keep, 31 Improve, 3 Merge,
+  100 Noindex (52 already noindex).
+- Main finding: 48 of 51 accident-reporting state pages are indexed at
+  0.60–0.81 similarity (median 0.72), above the repo's 0.60 line. Recommended:
+  noindex them now and rewrite in batches. Threshold pages comply (21 indexed,
+  0.49–0.59).
+- Merges: valuation-report errors → reading the valuation report; inherent vs
+  repair DV → what is DV; claim checklist form vs guide (retitle).
+- Gates: all pass (0 broken links, orphans, bad JSON-LD; titles/descriptions in limits).
+- No site files changed in this step.
