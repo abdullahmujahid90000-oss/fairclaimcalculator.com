@@ -1,81 +1,169 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
+import { DV_CONFIG } from "@lib/calculators/diminished-value-baseline";
 
 const title = "17c Formula for Diminished Value: History and Limits";
 const description =
-  "Where the '17c' diminished-value formula actually comes from, how it's calculated, and why it isn't a national or state legal standard.";
+  "Where the 17c diminished value formula comes from, how to calculate it step by step, worked examples, and why no court or regulator made it the legal standard.";
 const path = "/guides/diminished-value/the-17c-formula-history-calculation-and-limits/";
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+const cap = DV_CONFIG.baseCapPct;
+const dmg = (k: string) => DV_CONFIG.damageMultipliers.find((d) => d.key === k)!;
+const band = (miles: number) =>
+  DV_CONFIG.mileageBands.find((b) => miles <= b.max) ??
+  DV_CONFIG.mileageBands[DV_CONFIG.mileageBands.length - 1];
+
+// Worked examples: invented cars, real multipliers from the calculator's config.
+const cars = [
+  { label: "Car A: 2-year-old SUV", value: 32_000, damage: "major", miles: 18_500 },
+  { label: "Car B: 4-year-old sedan", value: 24_000, damage: "moderate", miles: 45_000 },
+  { label: "Car C: 8-year-old truck", value: 21_000, damage: "major", miles: 104_000 },
+].map((c) => {
+  const d = dmg(c.damage);
+  const b = band(c.miles);
+  const capped = c.value * cap;
+  return { ...c, d, b, capped, result: capped * d.value * b.value };
+});
+
+const faqs: FaqItem[] = [
+  {
+    question: "Is the 17c formula the law in Georgia?",
+    answer:
+      "No. The Georgia Supreme Court's 2001 Mabry decision required State Farm to assess diminished value but did not prescribe a method, and in 2008 the Georgia insurance commissioner told insurers to stop implying that the department had approved any formula.",
+  },
+  {
+    question: "Why do insurers still use it?",
+    answer:
+      "It is quick, repeatable and easy to explain. It also tends to produce low numbers: the 10% cap limits the maximum, and the mileage table reduces the result to zero at 100,000 miles.",
+  },
+  {
+    question: "Can I use the 17c result in my own claim?",
+    answer:
+      "As a reference point, yes, and it helps to know how the insurer reached its number. As proof of your loss, it is weak. Market evidence from comparable cars with and without accident history, or an independent appraisal, carries more weight.",
+  },
+  {
+    question: "What does the 17c formula ignore?",
+    answer:
+      "Your local market, the make and model, whether the car's history report shows the accident, the quality of the repair, and any loss above 10% of the car's value.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="The 17c Formula: Real History, Calculation, and Limits"
+  h1="The 17c Formula: History, Calculation and Limits"
   cluster={{ name: "Diminished Value", href: "/guides/diminished-value/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="The commonly published '17c' diminished-value formula traces back to a 2002 Georgia class-action settlement, not a nationally recognized legal or regulatory standard. A Georgia regulator directive later said explicitly that no formula is approved as determinative."
+  reviewedDate="2026-12-12"
+  summary="The 17c formula caps diminished value at 10% of the car's value, then cuts it by a damage multiplier and a mileage multiplier. It grew out of Georgia's Mabry litigation, but neither the court nor the Georgia insurance regulator made it the legal method, and it often understates the loss."
   sources={[
-    'The formula\'s name and structure are commonly traced to the <em>Mabry v. State Farm Mutual Automobile Insurance Co.</em> class-action settlement, Superior Court of Muscogee County, Georgia (2001–2002) — the litigation most often cited as the origin of the calculation approach that spread into industry practice afterward.',
-    'Georgia Office of Insurance and Safety Fire Commissioner, Directive 08-P&C-2 (December 2008) — states that no specific diminished-value calculation methodology has been approved by the Commissioner as determinative of diminished value.',
+    '<em>State Farm Mutual Automobile Insurance Co. v. Mabry</em>, 274 Ga. 498, 556 S.E.2d 114 (2001), Supreme Court of Georgia (<a href="https://storage.courtlistener.com/harvard_pdf/1418705.pdf" target="_blank" rel="noopener">opinion PDF via CourtListener</a>): diminished value can occur even after a proper repair; the trial court\'s order required State Farm to adopt a suitable methodology for assessing it, without mandating a particular procedure.',
+    'Georgia Insurance Commissioner Directive 08-P&C-2 (December 2008), as reported by <a href="https://www.insurancejournal.com/news/southeast/2008/12/09/96160.htm" target="_blank" rel="noopener">Insurance Journal, "Georgia: No Single Formula for Insurers Handling Diminished Value Claims"</a> (December 9, 2008): insurers told to stop implying the department endorsed a formula; each claim evaluated on its own merits.',
+    "The link between the published 17c multiplier table and the class settlement that followed Mabry (Muscogee County, 2002) is widely reported; we have not read the settlement documents themselves. The multipliers shown are the commonly published table this site's calculator uses. Worked-example cars are invented.",
   ]}
   relatedLinks={[
-    { label: "Diminished Value Baseline calculator", href: "/calculators/diminished-value-baseline/" },
-    { label: "What Is Diminished Value?", href: "/guides/diminished-value/what-is-diminished-value/" },
-    { label: "Building Diminished-Value Market Evidence", href: "/guides/diminished-value/building-diminished-value-market-evidence/" },
-    { label: "Does Your State Allow a First-Party Diminished Value Claim?", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
+    { label: "Diminished value calculator", href: "/calculators/diminished-value-baseline/" },
+    { label: "What is diminished value?", href: "/guides/diminished-value/what-is-diminished-value/" },
+    { label: "Building diminished value market evidence", href: "/guides/diminished-value/building-diminished-value-market-evidence/" },
+    { label: "Does your state allow a first-party diminished value claim?", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
     { label: "Diminished value claim letter template", href: "/forms/diminished-value-claim-letter/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>Where the name "17c" comes from</h2>
+  <h2>Where it comes from</h2>
   <p>
-    The formula circulating today as "17c" is commonly associated with a 2001–2002 class-action
-    settlement, <em>Mabry v. State Farm Mutual Automobile Insurance Co.</em>, in Muscogee County,
-    Georgia. That litigation is the most frequently cited origin point for the specific calculation
-    structure (a base value, a percentage cap, and damage/mileage multipliers) that later spread
-    into broader claims-industry use as a rough starting point for diminished-value discussions.
+    In 2001 the Supreme Court of Georgia decided <em>State Farm v. Mabry</em>, a class action by
+    policyholders. The court accepted that a car can lose value even after it has been properly
+    repaired, and upheld an order requiring State Farm to assess that loss when handling physical
+    damage claims. The court noted that the order did not mandate any particular procedure; it only
+    required State Farm to adopt a suitable method.
   </p>
-  <div class="limits-note">
-    <strong>This is not a national or state legal standard.</strong> It did not originate as, and
-    has not become, a government-mandated formula for calculating diminished value. Its spread into
-    common use reflects industry practice adopting a convenient, disclosed structure — not a
-    regulator or legislature requiring it.
-  </div>
+  <p>
+    The formula now called "17c" is widely reported to be the method that came out of the class
+    settlement in the following year, and the name is usually traced to that settlement. It then
+    spread well beyond Georgia and beyond State Farm as a quick insurer-side estimate.
+  </p>
+  <p>
+    In December 2008 the Georgia insurance commissioner issued Directive 08-P&C-2, telling insurers
+    to stop using language implying that the department had endorsed or approved a formula for
+    diminished value, and saying each claim should be evaluated on its own merits.
+  </p>
 
   <h2>The calculation, step by step</h2>
   <ol>
-    <li><strong>Start with pre-accident value</strong> — your vehicle's value immediately before the loss.</li>
-    <li><strong>Apply a 10% base value cap</strong> — the maximum possible diminished value is treated as 10% of that pre-accident value, regardless of damage severity.</li>
-    <li><strong>Apply a damage-severity multiplier</strong> — a fraction (commonly ranging from 1.00 for severe structural damage down to 0.00 for damage categories treated as having no measurable effect) applied to the capped value.</li>
-    <li><strong>Apply a mileage multiplier</strong> — a further fraction that reduces the result as mileage increases, reflecting that high-mileage vehicles are seen as losing comparatively less specifically from an accident history.</li>
+    <li><strong>Pre-accident value.</strong> What the car was worth just before the accident.</li>
+    <li><strong>Apply the 10% cap.</strong> Multiply by {cap}. This is the most the formula can ever produce.</li>
+    <li><strong>Apply the damage multiplier</strong> from the table below.</li>
+    <li><strong>Apply the mileage multiplier</strong> from the table below.</li>
   </ol>
-  <div class="example-box">
-    <p>
-      <strong>Worked example.</strong> Pre-accident value: $20,000. 10% cap: $2,000. A moderate
-      damage multiplier of 0.50: $1,000. A mileage multiplier of 0.80 for moderate mileage: a final
-      disclosed baseline of <strong>$800</strong>. Every substituted number in this chain is shown
-      in the <a href="/calculators/diminished-value-baseline/">Diminished Value Baseline
-      calculator</a>'s output — nothing is hidden inside a single final figure.
-    </p>
-  </div>
 
-  <h2>Why this site calls it a "baseline," never "true diminished value"</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="17c damage multipliers (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Damage category</th><th scope="col">Multiplier</th></tr></thead>
+    <tbody>
+      {DV_CONFIG.damageMultipliers.map((d) => <tr><th scope="row">{d.label}</th><td>{d.value.toFixed(2)}</td></tr>)}
+    </tbody>
+  </table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="17c mileage multipliers (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Mileage at the time of loss</th><th scope="col">Multiplier</th></tr></thead>
+    <tbody>
+      {DV_CONFIG.mileageBands.map((b) => <tr><th scope="row">{b.label}</th><td>{b.value.toFixed(2)}</td></tr>)}
+    </tbody>
+  </table></div>
+
+  <h2 id="examples">Worked examples</h2>
+  <p>Three invented cars, run through the same table:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="17c worked examples (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Car</th><th scope="col">Value</th><th scope="col">10% cap</th><th scope="col">Damage</th><th scope="col">Mileage</th><th scope="col">17c result</th></tr></thead>
+    <tbody>
+      {cars.map((c) => (
+        <tr>
+          <th scope="row">{c.label}</th>
+          <td>{usd(c.value)}</td>
+          <td>{usd(c.capped)}</td>
+          <td>{c.d.key} × {c.d.value.toFixed(2)}</td>
+          <td>{c.miles.toLocaleString("en-US")} mi × {c.b.value.toFixed(2)}</td>
+          <td><strong>{usd(c.result)}</strong></td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
   <p>
-    Because the formula is a commonly published convention, not a verified measurement of your
-    specific car's actual value loss in your actual local market. The Georgia regulator directive
-    above is explicit that no formula has been approved as determinative — meaning even in the
-    state most associated with its origin, it is not treated as legally conclusive. This site
-    presents the 17c-style result strictly as a transparent comparison baseline, and separately
-    builds real market evidence from actual comparable listings — see
-    <a href="/guides/diminished-value/building-diminished-value-market-evidence/">Building
-    Diminished-Value Market Evidence</a> — rather than ever averaging the two into one number.
+    Car C shows the formula's sharpest edge: past 100,000 miles the mileage multiplier is zero, so
+    the result is $0 however serious the damage. Car A, nearly new with major damage, still cannot
+    exceed {usd(cars[0].capped)}, the 10% cap.
   </p>
+
+  <h2>Where it falls short</h2>
+  <ul>
+    <li><strong>The 10% cap.</strong> Nothing in the market limits loss to 10%; a newer or higher-value car with structural repairs can lose more.</li>
+    <li><strong>The mileage cut-off.</strong> A high-mileage car with a clean history can still sell for less once an accident appears on its report.</li>
+    <li><strong>No market input.</strong> The formula never looks at what buyers near you pay for the same model with and without accident history.</li>
+    <li><strong>Judgment calls.</strong> Rating damage "moderate" (0.50) instead of "major" (0.75) cuts the result by a third, and that choice is often made by the insurer.</li>
+  </ul>
+
+  <h2>How this site uses it</h2>
+  <p>
+    The <a href="/calculators/diminished-value-baseline/">diminished value calculator</a> shows the
+    17c result with every multiplier visible, labeled as a baseline, not as your car's true loss.
+    Separately, it summarizes comparable listings you enter, with and without accident history, and
+    never averages the two. See
+    <a href="/guides/diminished-value/building-diminished-value-market-evidence/">building diminished value market evidence</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you what multiplier values any specific insurer uses in practice (they vary),
-    whether your state permits a first-party diminished-value claim at all, or what your vehicle's
-    real diminished value is in your local market — only real comparable-sale evidence for your
-    specific car can speak to that.
+    It cannot tell you which multipliers a particular insurer uses (they vary), whether your state
+    allows a first-party diminished value claim, or what your car actually lost in your market.
+    Only evidence about your own car can show that.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

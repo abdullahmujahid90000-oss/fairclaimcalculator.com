@@ -1580,3 +1580,23 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   California DMV pages above; reviewed date 2026-12-12 (also on /sources/).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
   axe 0 violations on 199 pages.
+
+### 2026-12-12 — Thin guides batch 3 (queue step 2, item 5)
+
+- `/guides/total-loss/sales-tax-title-fees-on-a-total-loss/` 650 → 1,180
+  words: why tax and fees belong in the settlement (Model 902 §8A,
+  first-party); four-state table (California 10 CCR 2695.8, Georgia rule
+  120-2-52-.06 and Directive 22-EX-2, Washington OIC, Texas Comptroller);
+  Washington OIC's own worked example as a settlement sheet; 5-step check;
+  4 FAQs. Removed the unverified "two-thirds of states" claim.
+- `/guides/diminished-value/the-17c-formula-history-calculation-and-limits/`
+  691 → 1,073: history from the Mabry opinion itself and the 2008
+  directive; multiplier tables rendered from `DV_CONFIG` (cannot drift from
+  the calculator); three worked examples; limits; 4 FAQs.
+- Diminished value calculator: Mabry opinion added to sources; reviewed date
+  2026-12-12.
+- Model 902 §8A scope fixed on the dispute and comparables guides: it is
+  written for first-party total losses.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
+  pass; example figures checked in the built HTML ($2,400, $720, $0;
+  $16,169.75 matches the OIC page); axe 0 violations on 199 pages.

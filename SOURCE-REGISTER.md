@@ -154,10 +154,18 @@ state-specific rules with their own state insurance department.
    (a) Texas Comptroller, [Motor Vehicle Tax Guide — Insurance Settlement Transfers](https://comptroller.texas.gov/taxes/publications/96-254/insurance-settlement-transfers.php)
    — *primary*; (b) 34 Tex. Admin. Code § 3.62,
    [Insurance Settlements](https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-62)
-   via Cornell Law's LII — *primary*; (c) general multi-state summary
-   (roughly two-thirds of states require some form of sales-tax
-   reimbursement, typically after proof of replacement purchase) —
-   *secondary*, not independently verified against all 50 states.
+   via Cornell Law's LII — *primary*. Expanded 2026-12-12; the unverified
+   "roughly two-thirds of states" claim was removed from the page. Added,
+   all *primary* and read 2026-12-12: (c) NAIC Model 902 §8A(1)–(2)
+   (first-party total losses: taxes, license and transfer fees);
+   (d) [10 CCR § 2695.8(b)](https://www.law.cornell.edu/regulations/california/10-CCR-2695.8)
+   (taxes and one-time fees plus unexpired registration fees, whether or not
+   a replacement is bought); (e) [Ga. r. 120-2-52-.06](https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-120-2-52-.06)
+   (taxes and fees capped at what the totaled car would have paid);
+   (f) Georgia [Directive 22-EX-2](https://oci.georgia.gov/document/directive/directive-22-ex-2-calculation-taxes-when-auto-insurers-pay-first-party-claims/download)
+   (March 11, 2022: tax on agreed cash value from April 1, 2022);
+   (g) Washington OIC, [How insurers calculate taxes and fees when your car is totaled](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/how-insurers-calculate-taxes-and-fees-when-your-car-totaled)
+   (worked example reproduced with attribution).
 7. **Owner-Retained Total Loss & Salvage Titles** (expanded 2026-12-12;
    Wikipedia source removed from the page) —
    (a) 28 C.F.R. [§ 25.55](https://www.ecfr.gov/current/title-28/part-25/section-25.55)
@@ -219,7 +227,15 @@ state-specific rules with their own state insurance department.
     *primary litigation record*, same citation as register entry #1 above;
     (b) Georgia Office of Insurance and Safety Fire Commissioner, Directive
     08-P&C-2 (December 2008) — *primary*, same citation as register entry
-    #1 above.
+    #1 above. Expanded 2026-12-12: (c) *State Farm Mut. Auto. Ins. Co. v.
+    Mabry*, 274 Ga. 498, 556 S.E.2d 114 (2001), Supreme Court of Georgia —
+    *primary*, opinion read 2026-12-12 via
+    [CourtListener PDF](https://storage.courtlistener.com/harvard_pdf/1418705.pdf):
+    DV can occur after a proper repair; the order required a suitable
+    methodology without mandating a procedure; (d) Insurance Journal,
+    [2008-12-09 report](https://www.insurancejournal.com/news/southeast/2008/12/09/96160.htm)
+    of Directive 08-P&C-2 — *secondary* (official OCI copy not found online).
+    The settlement-to-"17c" link remains *reported, not read*; the page says so.
 12. **Building Diminished-Value Market Evidence** (expanded 2026-12-12) —
     (a) Washington State Office of the Insurance Commissioner, [Filing an auto insurance claim](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim) —
     *primary*, read 2026-12-12: diminished value is not paid automatically

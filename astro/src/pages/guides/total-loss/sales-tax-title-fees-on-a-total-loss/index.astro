@@ -1,77 +1,144 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "Does Insurance Pay Sales Tax on a Totaled Car?";
 const description =
-  "Whether your insurer owes sales tax and title/registration fees on a total-loss settlement, how that's usually handled, and why it varies by state.";
+  "Whether a total loss settlement must include sales tax, title and registration fees: real rules from California, Georgia, Washington and Texas, with examples.";
 const path = "/guides/total-loss/sales-tax-title-fees-on-a-total-loss/";
+
+// Worked example (Washington OIC's own published example, reproduced as figures).
+const waAcv = 15_375;
+const waTax = 1_506.75;
+const waFees = 63;
+const waDeductible = 500;
+const waSalvage = 275;
+const waTotal = waAcv + waTax + waFees;
+const waPaid = waTotal - waDeductible;
+const waKeep = waPaid - waSalvage;
+const usd = (n: number) =>
+  `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "Do I have to buy a replacement car to get the sales tax?",
+    answer:
+      "It depends on the state. California's regulation says taxes and fees are included in the cash settlement whether or not you buy a replacement. Other states or policies may tie tax to a replacement purchase. Ask the adjuster which rule they are applying and where it comes from.",
+  },
+  {
+    question: "Is the tax based on the car's value or the price of my new car?",
+    answer:
+      "Usually on the value of the totaled car, not on whatever you spend next. Georgia, for example, limits taxes and fees to what would have been paid on the totaled vehicle, and since April 2022 requires the tax to be based on the agreed cash value.",
+  },
+  {
+    question: "Do I get money back for my registration?",
+    answer:
+      "In some states, yes. California and Washington both include the unused part of annual license and registration fees, calculated on the remaining months.",
+  },
+  {
+    question: "Does this apply if the other driver's insurer is paying?",
+    answer:
+      "The NAIC model regulation's tax and fee rule is written for first-party total losses, under your own policy. California's regulation covers total loss claims generally and mentions third-party claimants who keep the car. For a claim against another driver's insurer, ask which rule applies in your state.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="Sales Tax, Title, and Fees on a Total-Loss Settlement"
+  h1="Sales Tax, Title and Fees on a Total Loss Settlement"
   cluster={{ name: "Total Loss", href: "/guides/total-loss/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="Many states require insurers to reimburse sales tax (and sometimes title/registration fees) when you replace a totaled vehicle — but the process is rarely automatic, and it varies significantly by state."
+  reviewedDate="2026-12-12"
+  summary="A total loss settlement is meant to let you buy a comparable car, and buying a car costs more than its price: sales tax, title and registration. Many states require insurers to include some or all of these, but the method and timing differ, so check the settlement line by line."
   sources={[
-    'Texas Comptroller, <a href="https://comptroller.texas.gov/taxes/publications/96-254/insurance-settlement-transfers.php" target="_blank" rel="noopener">Motor Vehicle Tax Guide — Insurance Settlement Transfers</a> (primary, state government) — a real example of one state\'s specific rule.',
-    '34 Tex. Admin. Code § 3.62, <a href="https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-62" target="_blank" rel="noopener">Insurance Settlements</a> (primary regulatory text, via Cornell Law\'s Legal Information Institute).',
-    "General multi-state summary (roughly two-thirds of states require some form of sales-tax reimbursement, typically only after proof of a replacement purchase) compiled from secondary industry sources, not independently verified against all 50 states — always confirm your own state's rule and your insurer's specific process before assuming tax is or isn't owed.",
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>, Section 8A(1)–(2): for first-party total losses, replacement or cash settlement includes applicable taxes, license fees and other fees incident to transfer of evidence of ownership. States adopt their own versions.',
+    'Cal. Code Regs. tit. 10, <a href="https://www.law.cornell.edu/regulations/california/10-CCR-2695.8" target="_blank" rel="noopener">§ 2695.8(b)</a> (via Cornell LII): taxes and one-time transfer fees included, plus license and annual fees for the remaining registration term, whether or not a replacement is purchased; rules for an owner who keeps the car.',
+    'Ga. Comp. R. & Regs. <a href="https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-120-2-52-.06" target="_blank" rel="noopener">r. 120-2-52-.06</a> (via Cornell LII): first-party cash settlement includes taxes, license and transfer fees, limited to what would have been paid on the totaled vehicle.',
+    'Georgia Insurance and Safety Fire Commissioner, <a href="https://oci.georgia.gov/document/directive/directive-22-ex-2-calculation-taxes-when-auto-insurers-pay-first-party-claims/download" target="_blank" rel="noopener">Directive 22-EX-2</a> (March 11, 2022): from April 1, 2022, tax on first-party total loss settlements based on the agreed cash value.',
+    'Washington Office of the Insurance Commissioner, <a href="https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/how-insurers-calculate-taxes-and-fees-when-your-car-totaled" target="_blank" rel="noopener">How insurers calculate taxes and fees when your car is totaled</a>: pro-rated fees and the worked example reproduced below.',
+    'Texas Comptroller, <a href="https://comptroller.texas.gov/taxes/publications/96-254/insurance-settlement-transfers.php" target="_blank" rel="noopener">Motor Vehicle Tax Guide: Insurance Settlement Transfers</a>: tax due on a replacement vehicle; a settlement cannot reduce the taxable amount.',
   ]}
   relatedLinks={[
-    { label: "Sales Tax & Title Fee Estimator calculator", href: "/calculators/sales-tax-title-fee-estimator/" },
-    { label: "Settlement Check Breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
-    { label: "ACV vs. Replacement Cost vs. Loan Payoff vs. Asking Price", href: "/guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price/" },
+    { label: "Sales tax and title fee estimator", href: "/calculators/sales-tax-title-fee-estimator/" },
+    { label: "Settlement check breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
+    { label: "Actual cash value vs replacement cost for a totaled car", href: "/guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price/" },
+    { label: "How to dispute a total loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
+    { label: "Can I keep my totaled car?", href: "/guides/total-loss/owner-retained-total-loss-and-salvage-titles/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>The general pattern</h2>
+  <h2>Why tax and fees belong in the settlement</h2>
   <p>
-    In many states, sales tax on the replacement vehicle is a recoverable part of a total-loss
-    settlement — but in most of those states, it isn't included upfront. Instead, the common
-    process is:
+    A total loss settlement is supposed to put you in a position to buy a comparable car. The NAIC
+    model regulation, which many states have based their rules on, says that for a total loss under
+    your own policy, whether the insurer replaces the car or pays cash, the amount includes applicable taxes, license fees and the fees
+    for transferring ownership (Model 902, Section 8A). A settlement that pays only the car's price
+    leaves you short by the tax and paperwork on the replacement.
   </p>
+
+  <h2>How four states handle it</h2>
+  <p>These are real rules, read at the source. Other states differ; check yours.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="State rules on tax and fees in a total loss (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">State</th><th scope="col">What the rule says</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">California</th><td>Cash settlement includes all applicable taxes and one-time transfer fees, plus license and other annual fees for the remaining term of your registration, whether or not you buy a replacement.</td><td>10 CCR § 2695.8(b)(1)</td></tr>
+      <tr><th scope="row">Georgia</th><td>First-party cash settlement includes taxes, license and transfer fees, limited to what would have been paid on the totaled car. Since April 1, 2022, tax is based on the agreed cash value of the car.</td><td>Rule 120-2-52-.06; Directive 22-EX-2</td></tr>
+      <tr><th scope="row">Washington</th><td>The insurance commissioner's published method adds sales tax and the unused part of annual vehicle taxes and fees, pro-rated by month.</td><td>Washington OIC</td></tr>
+      <tr><th scope="row">Texas</th><td>Motor vehicle tax is due when you buy a replacement with settlement money, and the settlement cannot be used to reduce the taxable amount.</td><td>Texas Comptroller</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="example">Worked example: Washington's published figures</h2>
+  <p>
+    The Washington insurance commissioner publishes this example for an owner who keeps a totaled
+    car. The figures are theirs, laid out here as a settlement sheet:
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Washington OIC settlement example (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Actual cash value</th><td>{usd(waAcv)}</td></tr>
+      <tr><th scope="row">Sales tax (Seattle rate, 9.8%)</th><td>+{usd(waTax)}</td></tr>
+      <tr><th scope="row">Pro-rated taxes and fees (transit tax, license, weight, filing)</th><td>+{usd(waFees)}</td></tr>
+      <tr><th scope="row">Total settlement value</th><td>{usd(waTotal)}</td></tr>
+      <tr><th scope="row">Collision deductible</th><td>−{usd(waDeductible)}</td></tr>
+      <tr><th scope="row">Payment if the insurer takes the car</th><td>{usd(waPaid)}</td></tr>
+      <tr><th scope="row">Salvage value (owner keeps the car)</th><td>−{usd(waSalvage)}</td></tr>
+      <tr><th scope="row">Payment if the owner keeps the car</th><td><strong>{usd(waKeep)}</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The pro-rating works by month: if the annual fees were renewed in March and the car was totaled
+    in June, three months are used and nine-twelfths of each annual fee is owed. Washington's example
+    is a $120 transit tax, of which $90 is owed.
+  </p>
+
+  <h2>Check your own settlement</h2>
   <ol>
-    <li>The insurer pays the ACV settlement without tax included.</li>
-    <li>You buy a replacement vehicle and pay sales tax on that purchase.</li>
-    <li>You submit proof of the replacement purchase (and sometimes a state-specific affidavit) to the insurer.</li>
-    <li>The insurer reimburses the tax, often within a limited window (commonly around 30 days from settlement — confirm your own state and insurer's deadline).</li>
+    <li>Find the tax line on the valuation or settlement letter. If there is none, ask in writing whether tax and fees are included, owed later, or not owed, and under which rule.</li>
+    <li>Check which rate was used. It should normally be the rate where you live or register the car.</li>
+    <li>Check the base. Tax calculated on less than the car's agreed value is worth querying; Georgia's 2022 directive was issued because some insurers were doing this.</li>
+    <li>Look for title, transfer and registration fees, including any refund for unused registration months.</li>
+    <li>If you keep the car, check the salvage deduction separately; see <a href="/guides/total-loss/owner-retained-total-loss-and-salvage-titles/">keeping a totaled car</a>.</li>
   </ol>
-  <p class="state-note">
-    <strong>What varies by state:</strong> a smaller number of states have the insurer calculate
-    and include future sales tax directly in the original settlement check, rather than waiting for
-    a reimbursement request. Title and registration fee treatment varies separately, and some states
-    require a specific state form (an affidavit or waiver) to avoid paying tax twice. This guide
-    describes the common pattern, not a citation for your specific state — verify directly with
-    your insurer and, if needed, your state's Department of Revenue or DMV.
-  </p>
-
-  <div class="example-box">
-    <p>
-      <strong>Worked example.</strong> Your ACV settlement is $18,000 with no tax included. You buy
-      a $19,000 replacement vehicle and pay $1,330 in sales tax at a 7% rate. If your state requires
-      tax reimbursement, submitting your bill of sale to the insurer should result in that $1,330
-      being reimbursed separately from the original $18,000 check — not baked into it.
-    </p>
-  </div>
-
-  <h2>Where this shows up in your settlement math</h2>
   <p>
-    The <a href="/calculators/settlement-check-breakdown/">Settlement Check Breakdown calculator</a>
-    only adds tax/fees to its arithmetic if you tell it your insurer's own paperwork actually shows
-    them — it never assumes a state's tax rate or rule for you, since that would risk being wrong
-    for your specific situation. If you already know your local rate (from your own purchase
-    paperwork or your state's Department of Revenue), the
-    <a href="/calculators/sales-tax-title-fee-estimator/">Sales Tax & Title Fee Estimator</a>
-    calculates the exact dollar amount from that rate — it doesn't guess the rate for you either.
+    The <a href="/calculators/sales-tax-title-fee-estimator/">sales tax and title fee estimator</a>
+    calculates the dollar amount once you know your rate; it does not guess the rate for you. The
+    <a href="/calculators/settlement-check-breakdown/">settlement check breakdown calculator</a>
+    shows where tax and fees sit in the full settlement.
   </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you whether your state requires tax reimbursement, what the exact process or
-    deadline is, or whether title/registration fees are included — those specifics depend on your
-    state and your policy, and should be confirmed directly with your insurer or state government
-    resources before you assume either way.
+    It covers four states' rules and the NAIC model. It cannot tell you your own state's rule, your
+    local tax rate or your insurer's process. Ask your insurer which rule it applies, and your state
+    insurance department if the answer is unclear.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>
