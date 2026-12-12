@@ -321,7 +321,7 @@ Each session takes the first item not yet marked done, finishes it completely,
 marks it done with the date in this file, and logs it in BUILD-LOG.md.
 
 1. ☑ Phase 0 audit (section 3), with Keep/Improve/Merge/Noindex for every URL. Done 2026-12-10: `research/00-audit-2026-12-10.md`.
-2. ◐ Fix every "Noindex/Improve" item from the audit, worst first (state-page similarity first). 2026-12-10: 48 accident-reporting state pages noindexed; the two guide merges done; About/Contact expanded; thin guides batch 1 (first-party vs third-party, DV market evidence, appraisal or attorney) done 2026-12-12. Next: batch 2 (owner-retained total loss, finding comparables, dispute a valuation).
+2. ◐ Fix every "Noindex/Improve" item from the audit, worst first (state-page similarity first). 2026-12-10: 48 accident-reporting state pages noindexed; the two guide merges done; About/Contact expanded; thin guides batch 1 (first-party vs third-party, DV market evidence, appraisal or attorney) done 2026-12-12. Batch 2 (owner-retained total loss, finding comparables, dispute a valuation) done 2026-12-12. Next: batch 3 (sales tax and title fees, 17c formula), then forms and calculator reviewed dates.
 3. ☐ Cluster A, P1 items (new: how long a total loss claim takes; appraisal clause).
 4. ☐ Cluster C, P1 items (estimate lower than body shop; supplements; file-or-pay-out-of-pocket calculator).
 5. ☐ Cluster D, P1: prompt-payment deadlines by state (51 rows, each one sourced).

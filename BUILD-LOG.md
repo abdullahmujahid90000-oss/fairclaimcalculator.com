@@ -1556,3 +1556,27 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   page); a Maryland DV advisory PDF (returned 403).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
   axe 0 violations on 199 pages. SOURCE-REGISTER.md entries 12–14 updated.
+
+### 2026-12-12 — Thin guides batch 2 (queue step 2, item 4)
+
+- `/guides/total-loss/owner-retained-total-loss-and-salvage-titles/` 565 →
+  1,232 words: salvage deduction and how to challenge it (Model 902 §8A(3)),
+  keep-vs-surrender worked example table, step-by-step title process
+  (California 10-day salvage certificate, NMVTIS reporting, Texas "Owner
+  Retained" brand and rebuild-and-inspect rule), title types, 4 FAQs.
+  Wikipedia source replaced by primary sources.
+- `/guides/total-loss/finding-your-own-comparable-vehicles/` 591 → 1,159:
+  what "comparable" means under Model 902 §8A (local market, 90 days, then
+  proximate areas, then dealer quotes), 5-step search method, strong/weak
+  table, worked example with five listings, 4 FAQs.
+- `/guides/total-loss/how-to-dispute-a-total-loss-valuation/` 636 → 1,198:
+  6-point check list incl. taxes and fees, specific-request wording, worked
+  example of two documented corrections, escalation ladder (35-day right of
+  recourse, appraisal, complaint, attorney), loans and GAP, 4 FAQs.
+- New primary sources read at the source: 28 C.F.R. § 25.55 (eCFR API);
+  California DMV VIRPM 19.045; Texas DMV Salvage Vehicles page. Reused: NAIC
+  Model 902, RCW 48.18.620, NY DFS OGC 00-02-07. SOURCE-REGISTER entries 3, 7, 8 updated.
+- Salvage value calculator: Wikipedia source replaced by the Texas and
+  California DMV pages above; reviewed date 2026-12-12 (also on /sources/).
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  axe 0 violations on 199 pages.

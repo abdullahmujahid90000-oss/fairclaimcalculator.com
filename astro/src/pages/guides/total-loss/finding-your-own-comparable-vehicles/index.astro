@@ -1,77 +1,165 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "Comparable Vehicles for a Total Loss: How to Find Them";
 const description =
-  "Step-by-step guide to finding real comparable vehicle listings to check an insurer's total-loss valuation, plus what makes a comp strong or weak.";
+  "Find comparable cars to check a total loss offer: where to search, how close a match must be, the model 90-day and local-market rules, and a worked example.";
 const path = "/guides/total-loss/finding-your-own-comparable-vehicles/";
+
+// Worked example: invented listings to show how matching and notes work.
+const yourCar = { year: 2020, trim: "EX", miles: 38_000 };
+const listings = [
+  { id: "A", year: 2020, trim: "EX", miles: 35_200, dist: 12, seller: "Dealer", price: 21_490, note: "Strong match" },
+  { id: "B", year: 2020, trim: "EX", miles: 41_800, dist: 28, seller: "Dealer", price: 20_950, note: "Strong match" },
+  { id: "C", year: 2020, trim: "EX", miles: 36_900, dist: 45, seller: "Private", price: 19_800, note: "Private seller: note it" },
+  { id: "D", year: 2021, trim: "EX", miles: 30_100, dist: 18, seller: "Dealer", price: 23_400, note: "Newer year: weaker" },
+  { id: "E", year: 2020, trim: "LX", miles: 37_500, dist: 9, seller: "Dealer", price: 19_100, note: "Lower trim: exclude or flag" },
+];
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const km = (n: number) => n.toLocaleString("en-US");
+
+const faqs: FaqItem[] = [
+  {
+    question: "How many comparable cars do I need?",
+    answer:
+      "The NAIC model regulation lets insurers base a cash settlement on two or more comparable cars. For your own check, three or more strong matches is a better sample; the site's calculator treats fewer than three as limited.",
+  },
+  {
+    question: "Can I use cars that have already sold?",
+    answer:
+      "Yes, if you can document the price. The model regulation counts comparable cars available to consumers within the last 90 days. Save a copy of the listing, because sold listings disappear.",
+  },
+  {
+    question: "How far away can a comparable car be?",
+    answer:
+      "Local first. Under the model regulation, insurers look in your local market area and move to nearby areas, including the closest major metro areas, only when local comparables are not available. Use the same order for your own search.",
+  },
+  {
+    question: "Do dealer or private-party prices count?",
+    answer:
+      "Both are evidence, but dealer prices usually run higher. Record which each listing is, and compare like with like.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="Finding Your Own Comparable Vehicles"
+  h1="Finding Your Own Comparable Vehicles for a Total Loss"
   cluster={{ name: "Total Loss", href: "/guides/total-loss/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="The fastest way to sanity-check a total-loss offer is to find your own comparable listings — real, currently-available or recently-sold vehicles like yours. Here's how to search well and what makes a comp usable."
+  reviewedDate="2026-12-12"
+  summary="The fastest way to check a total loss offer is to find your own comparable cars: the same year, model and trim with similar mileage, for sale near you now or recently. Matched carefully and documented, they are the evidence an adjuster has to answer."
   sources={[
-    "General methodology note: this guide describes a research technique (how to search classifieds/marketplaces for genuinely comparable listings), not a citation to a specific regulation.",
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>, Section 8A(1)–(2): what counts as a comparable automobile; cash settlement from two or more comparable automobiles in the local market area available within the last 90 days, then proximate areas including the closest major metropolitan areas, then licensed dealer quotations. States adopt their own versions.',
+    "Matching rules and the worked example are this site's method, the same one the totaled car value calculator uses (at least 2 comparables per group, 3 preferred); the listings are invented.",
   ]}
   relatedLinks={[
-    { label: "Total-Loss Offer Audit calculator", href: "/calculators/total-loss-offer-audit/" },
-    { label: "How Insurers Value a Total-Loss Vehicle", href: "/guides/total-loss/how-insurers-value-a-total-loss-vehicle/" },
+    { label: "Totaled car value calculator", href: "/calculators/total-loss-offer-audit/" },
+    { label: "How insurance companies value a totaled car", href: "/guides/total-loss/how-insurers-value-a-total-loss-vehicle/" },
     { label: "How to read your total loss valuation report", href: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
+    { label: "How to dispute a total loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
     { label: "Comparable vehicles worksheet", href: "/forms/comparable-vehicles-worksheet/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>Where to look</h2>
+  <h2>What "comparable" means in the rules</h2>
   <p>
-    Search major used-vehicle marketplaces and dealer inventory sites for your exact
-    year/make/model, then widen or narrow by trim as needed. Include both dealer and private-party
-    listings if you can — the calculator lets you record which is which, since dealer prices
-    typically run higher than private-party prices for the same vehicle.
+    The NAIC model regulation, which many states base their rules on, describes a comparable
+    replacement as one by the same manufacturer, the same or newer year, a similar body style,
+    similar options and mileage, and in as good or better overall condition. For a cash settlement,
+    it lets the insurer use the cost of two or more comparable cars:
+  </p>
+  <ol>
+    <li>in your local market area, available to consumers now or within the last 90 days; or, if there are none,</li>
+    <li>in areas near your local market, including the closest major metropolitan areas, also within 90 days; or, if there are none,</li>
+    <li>quotations from two or more licensed dealers in your local market area.</li>
+  </ol>
+  <p>
+    The model also allows a statistically valid valuation database that gives primary weight to your
+    local market. Your state's version may differ, but the same order (local, recent, closely
+    matched) is a sound way to run your own search.
   </p>
 
-  <h2>What makes a comp strong</h2>
+  <h2>Step 1: Write down your car's exact details</h2>
+  <p>
+    Year, make, model, trim, engine, drivetrain, major options or packages, mileage on the day of the
+    loss, color if it matters for the model, and your ZIP code. Your window sticker or a VIN decoder
+    lists the factory options. Note anything that made your car better than average: new tires,
+    recent major service, a clean history.
+  </p>
+
+  <h2>Step 2: Search in the right order</h2>
   <ul>
-    <li><strong>Same or adjacent model year.</strong> A 2-3+ year gap is a real difference, not a rounding error.</li>
-    <li><strong>Similar mileage.</strong> Tens of thousands of miles apart changes value meaningfully.</li>
-    <li><strong>Matching trim and major options</strong> (engine, drivetrain, packages) — a base trim isn't comparable to a loaded one.</li>
-    <li><strong>Reasonably close geographically.</strong> Regional price differences are real; a comp from across the country is weaker evidence.</li>
-    <li><strong>Currently listed or very recently sold/removed.</strong> A stale listing that's been up for months may reflect an asking price nobody paid.</li>
+    <li>Start with dealer inventory sites and large used-car marketplaces, filtered to your exact year, make, model and trim.</li>
+    <li>Set the radius to your local area first. Widen only if you find fewer than three good matches, and note the distance of each.</li>
+    <li>Include private-party listings, but mark them: dealer prices usually run higher for the same car.</li>
+    <li>Look for listings that sold or were removed in the last 90 days if the site shows them.</li>
   </ul>
 
-  <h2>What makes a comp weak (but still worth noting)</h2>
+  <h2>Step 3: Judge each match</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="What makes a comparable strong or weak (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Detail</th><th scope="col">Strong</th><th scope="col">Weak (note it, or leave it out)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Year</th><td>Same year</td><td>A different year, especially 2+ years apart</td></tr>
+      <tr><th scope="row">Trim and options</th><td>Same trim, similar packages</td><td>A lower or higher trim, missing a major option</td></tr>
+      <tr><th scope="row">Mileage</th><td>Close to yours</td><td>Tens of thousands of miles apart</td></tr>
+      <tr><th scope="row">Distance</th><td>Your local market</td><td>Far away while local cars exist</td></tr>
+      <tr><th scope="row">Timing</th><td>Listed now or within 90 days of the loss</td><td>Old, or listed for months at an unrealistic price</td></tr>
+      <tr><th scope="row">History and condition</th><td>Clean history, comparable condition</td><td>Accident history, salvage or rebuilt title, visible damage</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Worked example</h2>
   <p>
-    A comp doesn't have to be thrown out just because it's imperfect — but its differences should
-    be written down, not ignored. That's exactly what the calculator's comparable-quality review
-    does: instead of guessing a dollar adjustment for a mismatch, it lists the specific difference
-    (mileage gap, trim mismatch, distance, listing status) as a fact to raise with your adjuster.
+    Your car (invented): a {yourCar.year} model in {yourCar.trim} trim with {km(yourCar.miles)} miles.
+    You find five listings:
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Worked example listings (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Listing</th><th scope="col">Year</th><th scope="col">Trim</th><th scope="col">Miles</th><th scope="col">Distance</th><th scope="col">Seller</th><th scope="col">Price</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      {listings.map((l) => (
+        <tr><th scope="row">{l.id}</th><td>{l.year}</td><td>{l.trim}</td><td>{km(l.miles)}</td><td>{l.dist} mi</td><td>{l.seller}</td><td>{usd(l.price)}</td><td>{l.note}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p>
+    A, B and C are your core set: same year and trim, similar mileage, local. D is a newer year, so
+    it overstates the value unless adjusted; E is a lower trim and understates it. Keep D and E only
+    with a note explaining the difference. Enter A–C in the
+    <a href="/calculators/total-loss-offer-audit/">totaled car value calculator</a> beside the
+    insurer's comparables; it shows both groups' mean, median and range, and reports a comparison as
+    limited until each group has at least three cars.
   </p>
 
-  <div class="example-box">
-    <p>
-      <strong>Worked example.</strong> You find four listings for your exact trim within 50 miles,
-      two dealer and two private-party, all within 8,000 miles of your car's mileage. That's a
-      solid comp set. Entering all four into the
-      <a href="/calculators/total-loss-offer-audit/">Total-Loss Offer Audit calculator</a> alongside
-      the insurer's own comps shows both groups' mean, median, and range side by side — with at
-      least 3 comps per group needed before the tool treats a comparison as more than "limited."
-    </p>
-  </div>
-
-  <h2>Keep a record as you go</h2>
+  <h2>Step 4: Save the evidence</h2>
   <p>
-    For each listing, save: the URL, the date you checked it, the price, mileage, trim, and whether
-    it's a dealer or private-party listing. If a listing disappears later, your saved screenshot or
-    note is what makes the comp usable in a letter to your insurer.
+    For every listing, save the link, the date you checked it, price, mileage, trim, distance,
+    seller type and a screenshot or PDF. Listings are taken down, and an adjuster may ask for them
+    weeks later. The <a href="/forms/comparable-vehicles-worksheet/">comparable vehicles worksheet</a>
+    has a column for each.
   </p>
+
+  <h2>Step 5: Use them</h2>
+  <p>
+    Compare your set with the comparables in the insurer's report line by line
+    (<a href="/guides/total-loss/reading-your-total-loss-valuation-report/">how to read the report</a>),
+    then send the adjuster a written request listing your cars and asking them to re-run the
+    valuation. See <a href="/guides/total-loss/how-to-dispute-a-total-loss-valuation/">how to dispute a total loss valuation</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It can't tell you how many comps are "enough" for your specific state or insurer's process — some
-    processes expect more, some fewer. Two or more solid comps is a reasonable starting point; three
-    or more starts to look like a real sample rather than an outlier.
+    It cannot tell you which comparable-vehicle rules your state adopted, how your insurer's
+    valuation system weighs listings, or how many comparables your insurer will accept. The model
+    rules above are a guide to what a fair comparison looks like, not a promise of your state's law.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

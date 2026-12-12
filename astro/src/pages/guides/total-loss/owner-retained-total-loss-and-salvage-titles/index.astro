@@ -1,81 +1,150 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "Can I Keep My Totaled Car? Salvage and Rebuilt Titles";
 const description =
-  "What happens if you keep your totaled vehicle: how the salvage-value deduction works, what a salvage or rebuilt title means, and how it affects value long-term.";
+  "Keeping a totaled car: how the salvage deduction works, the title and DMV steps, rebuilt titles, and a worked example of whether keeping it pays off.";
 const path = "/guides/total-loss/owner-retained-total-loss-and-salvage-titles/";
+
+// Worked example: invented figures to show the comparison.
+const acv = 16_000;
+const salvage = 3_200;
+const repairs = 5_500;
+const rebuiltValue = 11_500;
+const keepCash = acv - salvage;
+const keepNet = keepCash - repairs + rebuiltValue;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "Can I refuse to let the insurer take my totaled car?",
+    answer:
+      "Often you can ask to keep it, but it depends on your insurer, your state and any lender. If there is a loan, the lender usually has to agree because it holds the title. Ask the adjuster before you sign the settlement.",
+  },
+  {
+    question: "Can I drive a car with a salvage title?",
+    answer:
+      "Generally not on public roads. Texas, for example, says a salvage vehicle must first be rebuilt and inspected before it can be operated on a road again. Other states have their own inspection rules.",
+  },
+  {
+    question: "Will the salvage brand ever come off the title?",
+    answer:
+      "No. Insurers report total-loss vehicles to the National Motor Vehicle Title Information System (NMVTIS) under federal rules, and a rebuilt title still shows the car's history. Expect it to affect resale value permanently.",
+  },
+  {
+    question: "Can I challenge the salvage deduction?",
+    answer:
+      "Yes. Ask how it was calculated. The NAIC model regulation says deductions from a total-loss settlement, including salvage, must be measurable, itemized, specified in dollars and appropriate in amount. Compare it with what similar salvage cars actually sell for.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="Owner-Retained Total Loss & Salvage Titles"
+  h1="Keeping a Totaled Car: Owner-Retained Total Loss and Salvage Titles"
   cluster={{ name: "Total Loss", href: "/guides/total-loss/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="If you keep your totaled vehicle instead of surrendering it, the insurer deducts its salvage value from your payout, and your state issues a salvage title — a permanent record that follows the car for life."
+  reviewedDate="2026-12-12"
+  summary="If you keep a totaled car instead of handing it to the insurer, the insurer pays you its value minus a salvage deduction, and the car gets a branded title that stays with it for life. Whether that pays off depends on repair costs and what a rebuilt-title car is worth near you."
   sources={[
-    'Wikipedia, <a href="https://en.wikipedia.org/wiki/Salvage_title" target="_blank" rel="noopener">Salvage title</a> — general overview; branding criteria differ by state and should be confirmed with your state DMV.',
-    'New York State Department of Financial Services, <a href="https://www.dfs.ny.gov/insurance/ogco2000/rg000207.htm" target="_blank" rel="noopener">OGC Opinion No. 00-02-07: Salvage Vehicle Branding</a> (primary — a real regulator opinion letter on salvage-title branding).',
+    '28 C.F.R. <a href="https://www.ecfr.gov/current/title-28/part-25/section-25.55" target="_blank" rel="noopener">§ 25.55</a>, Responsibilities of insurance carriers: monthly reporting to NMVTIS of automobiles of the current or four prior model years that the insurer has determined to be a total loss.',
+    'California DMV, Vehicle Industry Registration Procedures Manual, <a href="https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/salvage-nonrepairable-junk-vehicles/notice-of-retention-by-owner-salvage-vehicle/" target="_blank" rel="noopener">19.045 Notice of Retention by Owner, Salvage Vehicle (VC §11515)</a>: insurer notifies DMV (REG 481) and tells the owner to apply for a salvage certificate within 10 days of settlement.',
+    'Texas Department of Motor Vehicles, <a href="https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/title-check-look-before-you-buy/salvage-brands" target="_blank" rel="noopener">Salvage Vehicles</a>: NMVTIS brands including "Owner Retained"; a salvage vehicle must be rebuilt and inspected before road use.',
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>, Section 8A(3): deductions, including for salvage, must be measurable, discernible, itemized, specified in dollars and appropriate; the basis must be fully explained. States adopt their own versions.',
+    'New York State Department of Financial Services, <a href="https://www.dfs.ny.gov/insurance/ogco2000/rg000207.htm" target="_blank" rel="noopener">OGC Opinion No. 00-02-07: Salvage Vehicle Branding</a>.',
+    "Repair cost, salvage deduction and rebuilt-title value in the worked example are invented.",
   ]}
   relatedLinks={[
-    { label: "Salvage / Owner-Retained Value calculator", href: "/calculators/salvage-value/" },
-    { label: "Settlement Check Breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
-    { label: "ACV vs. Replacement Cost vs. Loan Payoff vs. Asking Price", href: "/guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price/" },
+    { label: "Salvage value calculator: should you keep a totaled car?", href: "/calculators/salvage-value/" },
+    { label: "Settlement check breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
+    { label: "Actual cash value vs replacement cost for a totaled car", href: "/guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price/" },
+    { label: "Total loss threshold by state", href: "/guides/total-loss/state-total-loss-threshold-laws/" },
+    { label: "GAP insurance after a total loss", href: "/guides/total-loss/gap-insurance-loan-lease-after-total-loss/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>What "owner retention" means</h2>
+  <h2>What "owner retained" means</h2>
   <p>
-    When your car is declared a total loss, you generally have two options: surrender it to the
-    insurer (who sells it for salvage), or keep it yourself ("owner retain" or "owner buyback"). If
-    you keep it, the insurer deducts an estimated salvage value from your ACV before paying you —
-    since they aren't taking possession of, and reselling, the wreck.
+    When a car is declared a total loss, you normally sign the title over and the insurer sells the
+    wreck at a salvage auction. If you keep it instead (an owner-retained total loss, or "owner
+    buyback"), the insurer deducts what it would have got for the wreck from your settlement. You
+    keep the car, and it gets a branded title.
   </p>
 
-  <div class="example-box">
-    <p>
-      <strong>Worked example.</strong> ACV is $16,000. The insurer estimates salvage value (what
-      the wrecked vehicle itself is worth, e.g., to a salvage buyer or for parts) at $3,200. If you
-      retain the vehicle, your payout is $16,000 − $3,200 = <strong>$12,800</strong>, and you keep
-      the car with a branded title.
-    </p>
-  </div>
+  <h2>The salvage deduction</h2>
+  <p>
+    Ask how the deduction was set: an auction bid, a salvage buyer's quote, or a formula. The NAIC
+    model regulation says any deduction from a total-loss settlement, including for salvage, must be
+    measurable, itemized, stated in dollars and appropriate in amount, and the basis must be fully
+    explained to you (Model 902, Section 8A(3)). If the deduction looks high, compare it with what
+    similar salvage-title cars sell for; the
+    <a href="/calculators/salvage-value/">salvage value calculator</a> sets the insurer's figure
+    beside the prices you find.
+  </p>
 
-  <h2>Salvage title vs. rebuilt title</h2>
+  <h2 id="decision">Worked example: keep it or hand it over?</h2>
+  <p>The figures are invented to show the comparison. Use real quotes for your own decision.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Keep vs surrender comparison (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Line</th><th scope="col">Hand it over</th><th scope="col">Keep and rebuild</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Actual cash value</th><td>{usd(acv)}</td><td>{usd(acv)}</td></tr>
+      <tr><th scope="row">Salvage deduction</th><td>$0</td><td>−{usd(salvage)}</td></tr>
+      <tr><th scope="row">Cash from the insurer</th><td>{usd(acv)}</td><td>{usd(keepCash)}</td></tr>
+      <tr><th scope="row">Repair cost (shop quote)</th><td>$0</td><td>−{usd(repairs)}</td></tr>
+      <tr><th scope="row">Car you own afterwards</th><td>None</td><td>Rebuilt-title car, local value about {usd(rebuiltValue)}</td></tr>
+      <tr><th scope="row">Cash plus car value</th><td><strong>{usd(acv)}</strong></td><td><strong>{usd(keepNet)}</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    On paper, keeping wins by {usd(keepNet - acv)}, but only if the repair quote holds, the car
+    passes inspection, and a rebuilt-title car really sells for that near you. Hidden damage, a
+    failed inspection, or an insurer that will not offer full coverage on a rebuilt title can erase
+    the difference. If you need a car now, the hand-over column is also the faster one.
+  </p>
+
+  <h2 id="steps">What happens next if you keep it</h2>
+  <ol>
+    <li><strong>Settlement and title paperwork.</strong> The insurer pays the reduced amount and reports the retention. In California, it must notify the DMV (form REG 481) and tell you to apply for a salvage certificate within 10 days of the settlement.</li>
+    <li><strong>The brand is recorded nationally.</strong> Federal rules require insurers to report each month the cars of the current or four prior model years they have declared a total loss to the National Motor Vehicle Title Information System (NMVTIS). Texas lists "Owner Retained" and "Salvage Retention" among the NMVTIS brands.</li>
+    <li><strong>Off the road until rebuilt.</strong> A salvage-titled car generally cannot be driven on public roads. Texas says it must first be rebuilt and inspected.</li>
+    <li><strong>Repair and inspection.</strong> Keep every receipt and parts invoice, and ask your state's motor vehicle agency what the inspection for a rebuilt title checks and what proof it wants.</li>
+    <li><strong>Insurance and registration.</strong> Ask your insurer before you buy parts whether it will insure the rebuilt car, and for which coverages.</li>
+  </ol>
+
+  <h2>Salvage title vs rebuilt title</h2>
   <ul>
-    <li>
-      <strong>Salvage title:</strong> issued once a vehicle is declared a total loss. In most
-      states, a salvage-titled vehicle cannot legally be driven on public roads until it's repaired
-      and re-inspected.
-    </li>
-    <li>
-      <strong>Rebuilt title:</strong> issued after a previously salvage-titled vehicle is repaired
-      and passes your state's required inspection, allowing it back on the road.
-    </li>
+    <li><strong>Salvage title</strong> (names vary by state): issued after a total loss. The car is not road-legal.</li>
+    <li><strong>Rebuilt title</strong> (also "rebuilt salvage" or "reconstructed"): issued after the car is repaired and passes the state's inspection. It can be registered and driven, but the history stays.</li>
+    <li><strong>Nonrepairable or junk</strong>: in some states, a car damaged beyond a set point can only be dismantled, never retitled for the road.</li>
   </ul>
   <p class="state-note">
-    <strong>What varies by state:</strong> the exact criteria for issuing a salvage title, the
-    inspection process for a rebuilt title, and whether a title is branded at all for a given
-    damage level, all differ by state. Confirm your state's specific process with your state's DMV
-    or motor vehicle agency before assuming your vehicle can (or can't) be returned to the road.
+    <strong>What varies by state:</strong> when a title is branded, the brand names, the inspection
+    process and whether a car can be retitled at all. Check with your state's motor vehicle agency
+    before you decide. Whether your car counts as a total loss in the first place also depends on
+    your state; see <a href="/guides/total-loss/state-total-loss-threshold-laws/">total loss threshold by state</a>.
   </p>
 
-  <h2>The permanent effect on value</h2>
+  <h2>Not the same as diminished value</h2>
   <p>
-    A salvage or rebuilt brand does not go away — it stays attached to the vehicle's history
-    through services like Carfax and the National Motor Vehicle Title Information System (NMVTIS)
-    even after professional repairs. This is a separate concept from — and often confused with —
-    <em>diminished value</em>, which is specifically about a vehicle that was <strong>repaired,
-    not totaled</strong>, and did not receive a salvage title. See
-    <a href="/guides/diminished-value/what-is-diminished-value/">What Diminished Value Means</a> for
-    that distinction.
+    A branded title is different from
+    <a href="/guides/diminished-value/what-is-diminished-value/">diminished value</a>, which is the
+    value a car loses after it is repaired without being totaled. A totaled car is paid at its
+    actual cash value, so there is normally no separate diminished value claim for it.
   </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot estimate your specific vehicle's salvage value, tell you whether your state allows
-    owner retention for your damage level, or predict your state's rebuilt-title inspection
-    requirements — all of these depend on your state and your insurer's own process.
+    It cannot estimate your car's salvage value, tell you whether your insurer or lender will let you
+    keep it, or set out your state's rebuilt-title inspection rules. Get the deduction explained in
+    writing and check your state's motor vehicle agency before deciding.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

@@ -1,90 +1,169 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "How to Dispute a Total Loss Valuation: Step by Step";
 const description =
-  "A factual, evidence-based process for disputing an insurer's total-loss valuation — what to gather, how to write the request, and when to escalate.";
+  "Dispute a low total loss offer step by step: get the report, check it, find comparables, write a specific request, then use recourse, appraisal or a complaint.";
 const path = "/guides/total-loss/how-to-dispute-a-total-loss-valuation/";
+
+// Worked example: invented figures.
+const offerAcv = 18_250;
+const corrected = [
+  { label: "Trim corrected from LE to XLE (all 3 comparables re-run)", value: 1_500 },
+  { label: "Condition deduction removed (no inspection, recent service records sent)", value: 600 },
+];
+const revised = offerAcv + corrected.reduce((t, c) => t + c.value, 0);
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "Should I cash the settlement check while I dispute it?",
+    answer:
+      "Read the check and any release first. Some payments are labeled as full and final settlement. If you are unsure, ask the adjuster in writing whether cashing it closes the claim, and keep a copy of the answer.",
+  },
+  {
+    question: "How long does the insurer have to respond to my dispute?",
+    answer:
+      "Under the NAIC model regulation, insurers should reply within 15 days to communications that reasonably call for a response. Your state's rule may differ; your state insurance department can tell you.",
+  },
+  {
+    question: "What if I cannot buy a similar car for what they paid?",
+    answer:
+      "The NAIC model regulation gives a right of recourse: if you tell the insurer within 35 days of receiving the payment that you cannot buy a comparable car for that amount, it must reopen the file and either find you one, pay the difference for one you found, offer a replacement, or go to appraisal. Check whether your state adopted it.",
+  },
+  {
+    question: "Will disputing the offer delay my payment?",
+    answer:
+      "It can, but the model regulation says amounts that are settled and not in dispute should be paid within 30 days. Ask the insurer to pay the undisputed amount while you negotiate the rest.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="How to Dispute a Total-Loss Valuation Factually"
+  h1="How to Dispute a Total Loss Valuation, Step by Step"
   cluster={{ name: "Total Loss", href: "/guides/total-loss/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="A strong dispute is built on specific factual and arithmetic points, not a general feeling the offer is low. Here's a step-by-step process, plus when the policy's appraisal clause is worth considering."
+  reviewedDate="2026-12-12"
+  summary="A dispute that works names specific facts and numbers, backed by documents, not a feeling that the offer is low. Get the full report, check it line by line, bring your own comparable cars, ask in writing, and know the next steps if the insurer will not move."
   sources={[
-    'General description of the appraisal-clause process (each side selects an independent appraiser; if they disagree, a neutral umpire decides) is a common auto-policy provision, but its exact wording, availability, and scope for diminished-value claims varies by insurer and state — always read your own policy\'s actual appraisal language before relying on this description.',
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>: Section 6C (15-day replies), 7F (undisputed amounts paid within 30 days), 7H (notice of department review), 8A(2) (taxes and fees, comparable vehicles), 8A(2)(e) (35-day right of recourse), 8A(3) (itemized deductions, basis fully explained). States adopt their own versions.',
+    'Wash. Rev. Code § <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620" target="_blank" rel="noopener">48.18.620</a>: an example of a required appraisal clause (policies issued or renewed on or after January 1, 2026).',
+    "Figures in the worked example are invented.",
   ]}
   relatedLinks={[
-    { label: "Total-Loss Offer Audit calculator", href: "/calculators/total-loss-offer-audit/" },
-    { label: "Claim Letter & Evidence Packet Builder", href: "/calculators/claim-letter-builder/" },
-    { label: "When to Consider an Independent Appraisal or Attorney", href: "/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/" },
-    { label: "How to Respond to a Lowball Offer (general version, incl. diminished value)", href: "/guides/claim-process/how-to-respond-to-a-lowball-offer/" },
-    { label: "How to read your total loss valuation report", href: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
+    { label: "Totaled car value calculator", href: "/calculators/total-loss-offer-audit/" },
+    { label: "Claim letter builder", href: "/calculators/claim-letter-builder/" },
+    { label: "Total loss valuation dispute letter template", href: "/forms/total-loss-valuation-dispute-letter/" },
+    { label: "Independent appraiser or attorney for a car claim?", href: "/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/" },
+    { label: "Insurance offer too low? How to respond", href: "/guides/claim-process/how-to-respond-to-a-lowball-offer/" },
     { label: "Sales tax and title fees on a total loss", href: "/guides/total-loss/sales-tax-title-fees-on-a-total-loss/" },
     { label: "GAP insurance after a total loss", href: "/guides/total-loss/gap-insurance-loan-lease-after-total-loss/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
   <h2>Step 1: Get the full valuation report in writing</h2>
   <p>
-    If you only received a summary letter, request the complete underlying report — the one
-    showing comparable vehicles and adjustments (see
-    <a href="/guides/total-loss/reading-your-total-loss-valuation-report/">Reading Your Total-Loss
-    Valuation Report</a>). You can't dispute specifics you haven't seen.
-  </p>
-
-  <h2>Step 2: Check the facts, not just the number</h2>
-  <p>
-    Verify your vehicle's description (trim, mileage, options), then check each comparable for
-    year, mileage, trim, distance, and listing status against the checklist in
+    A one-page settlement letter is not enough to dispute. Ask in writing for the full report with
+    the comparable cars and every adjustment. Under the NAIC model regulation, any deduction must be
+    itemized and stated in dollars, and the basis of the settlement must be fully explained to you
+    (Model 902, Section 8A(3)). See
     <a href="/guides/total-loss/reading-your-total-loss-valuation-report/">how to read your valuation report and spot errors</a>.
-    Run everything through the
-    <a href="/calculators/total-loss-offer-audit/">Total-Loss Offer Audit calculator</a> so the
-    statistics and comp-quality review are documented, not just a gut feeling.
   </p>
 
-  <h2>Step 3: Gather your own comparables</h2>
+  <h2>Step 2: Check the facts, then the arithmetic</h2>
+  <ul>
+    <li><strong>Your car:</strong> trim, engine, drivetrain, options and mileage against your window sticker, title and service records.</li>
+    <li><strong>Condition:</strong> was a low grade based on an inspection or only on notes? Recent repairs or new tires count.</li>
+    <li><strong>Comparables:</strong> year, trim, mileage, distance and date of each one.</li>
+    <li><strong>Adjustments:</strong> is every one explained, with a dollar figure?</li>
+    <li><strong>Taxes and fees:</strong> the model regulation includes applicable taxes, license fees and title transfer fees in a cash settlement; whether your state requires them, and when, is covered in <a href="/guides/total-loss/sales-tax-title-fees-on-a-total-loss/">sales tax and title fees on a total loss</a>.</li>
+    <li><strong>Arithmetic:</strong> recalculate the average yourself. Enter everything in the <a href="/calculators/total-loss-offer-audit/">totaled car value calculator</a> to document it.</li>
+  </ul>
+
+  <h2>Step 3: Bring your own comparable cars</h2>
   <p>
-    Find at least two, ideally three or more, real listings following
-    <a href="/guides/total-loss/finding-your-own-comparable-vehicles/">the comp-finding guide</a>,
-    with URLs, dates checked, prices, mileage, and trim recorded.
+    Find at least three strong matches in your local market, listed now or within the last 90 days,
+    and save a copy of each. See
+    <a href="/guides/total-loss/finding-your-own-comparable-vehicles/">finding your own comparable vehicles</a>.
   </p>
 
-  <h2>Step 4: Write a specific, factual request</h2>
+  <h2>Step 4: Write a specific request</h2>
   <p>
-    A factual correction request names the exact fact you believe is wrong (a comp's trim, a
-    missing option, a mileage figure) and the evidence supporting the correction — not a general
-    complaint that the number "feels low." The
-    <a href="/calculators/claim-letter-builder/">Claim Letter Builder</a> has templates for both a
-    factual correction request and a comparable-vehicle reconsideration request.
+    Name each fact you believe is wrong, the evidence, and what you want done. Ask the insurer to
+    re-run the valuation and to pay any undisputed amount now; the model regulation says amounts
+    settled and not in dispute should be paid within 30 days (Section 7F). The
+    <a href="/forms/total-loss-valuation-dispute-letter/">valuation dispute letter</a> and the
+    <a href="/calculators/claim-letter-builder/">claim letter builder</a> give you the wording.
   </p>
-
   <div class="example-box">
     <p>
-      <strong>What a specific dispute point looks like:</strong> "Comparable #2 in your report is
-      listed as SE trim; the actual listing at [URL], checked [date], is for an SEL trim with
-      navigation and leather, which are not present on the base SE. Please re-run this comparable
-      with the correct trim, or substitute a genuine SE-trim comparable."
+      <strong>A specific point looks like this:</strong> "Comparable #2 in your report is listed as
+      SE trim; the listing at [URL], checked [date], is an SEL with navigation and leather, which
+      the SE does not have. Please re-run this comparable with the correct trim or replace it with
+      a genuine SE."
     </p>
   </div>
 
-  <h2>Step 5: Know when the appraisal clause applies</h2>
+  <h2>Worked example: what a specific dispute can change</h2>
+  <p>Invented figures. The insurer's valuation is {usd(offerAcv)}. Your letter raises two points:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Worked example of dispute points (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Point raised, with proof</th><th scope="col">Change</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Insurer's valuation</th><td>{usd(offerAcv)}</td></tr>
+      {corrected.map((c) => <tr><th scope="row">{c.label}</th><td>+{usd(c.value)}</td></tr>)}
+      <tr><th scope="row">Revised valuation if both are accepted</th><td><strong>{usd(revised)}</strong></td></tr>
+    </tbody>
+  </table></div>
   <p>
-    Many auto policies include an appraisal clause: each side picks an independent appraiser, and if
-    those two disagree, a neutral umpire resolves the difference — with the umpire's decision (or
-    agreement between any two of the three) typically binding. This process exists specifically for
-    value disputes, but its exact availability and wording depends on your policy — read yours, or
-    ask your insurer directly whether it applies to your claim type.
+    A general complaint that the offer "feels low" gives the adjuster nothing to re-run. Two
+    documented corrections do.
   </p>
+
+  <h2>Step 5: If the insurer will not move</h2>
+  <ol>
+    <li>
+      <strong>Right of recourse.</strong> Under the model regulation, if you tell the insurer within
+      35 days of receiving the payment that you cannot buy a comparable car for that amount, it must
+      reopen the file and either find you one for that price through a licensed dealer, pay the
+      difference for a comparable car you found, offer a replacement, or settle through the policy's
+      appraisal section (Section 8A(2)(e)). Ask whether your state has this rule.
+    </li>
+    <li>
+      <strong>Appraisal clause.</strong> If your policy has one, each side picks an appraiser, an
+      umpire settles any disagreement, and any two agreeing is binding. Washington now requires one in
+      policies issued or renewed from January 1, 2026. See
+      <a href="/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/">appraisal or attorney</a>.
+    </li>
+    <li>
+      <strong>Complaint to the state insurance department.</strong> Free, and suited to missed
+      deadlines, no reply or an unexplained valuation. Under the model regulation, if you object to a
+      rejected claim, the insurer must tell you in writing that the department can review it (Section 7H).
+      See <a href="/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/">how to file a complaint</a>.
+    </li>
+    <li><strong>An attorney,</strong> for a large gap, a coverage denial or a deadline that is close.</li>
+  </ol>
+
+  <h2>If you have a loan</h2>
+  <p>
+    The insurer usually pays your lender first. If the valuation is less than you owe, a dispute that
+    raises it also shrinks the shortfall; GAP coverage may pay what is left. See
+    <a href="/guides/total-loss/gap-insurance-loan-lease-after-total-loss/">GAP insurance after a total loss</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you whether your specific dispute will succeed, what your state's process is if
-    the insurer refuses to budge, or whether your policy's appraisal clause applies to your
-    situation — those all require reading your own policy and, if needed, talking to your state
-    insurance department or a licensed attorney.
+    It cannot tell you whether your dispute will succeed, which of the model rules your state
+    adopted, or whether your policy has an appraisal clause. Read your policy, and ask your state
+    insurance department about the rules that apply.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

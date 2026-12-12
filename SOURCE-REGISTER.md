@@ -136,8 +136,13 @@ state-specific rules with their own state insurance department.
    (a) general commentary on CCC/Mitchell/Audatex-style report structure —
    *secondary/general*; (b) same NH DOI valuation-methods list as above —
    *primary*.
-3. **Finding Your Own Comparable Vehicles** — methodology note describing a
-   search technique; not tied to an external citation.
+3. **Finding Your Own Comparable Vehicles** (expanded 2026-12-12) —
+   [NAIC Model Regulation 902](https://content.naic.org/sites/default/files/model-law-902.pdf) §8A(1)–(2) — *primary*, read 2026-12-12: comparable-automobile
+   definition; two or more comparables in the local market within 90 days,
+   then proximate areas incl. closest major metro areas, then licensed dealer
+   quotes, or a statistically valid database. Matching rules and the worked
+   example are this site's method (same as the totaled car value calculator:
+   minimum 2, preferred 3); listings invented.
 4. **Common Valuation Report Errors to Check For** — checklist of
    factual/data-error categories drawn from consumer-facing guidance and
    litigation commentary about valuation systems generally; not a citation
@@ -153,16 +158,27 @@ state-specific rules with their own state insurance department.
    (roughly two-thirds of states require some form of sales-tax
    reimbursement, typically after proof of replacement purchase) —
    *secondary*, not independently verified against all 50 states.
-7. **Owner-Retained Total Loss & Salvage Titles** —
-   (a) Wikipedia, [Salvage title](https://en.wikipedia.org/wiki/Salvage_title)
-   — *secondary/general* overview, branding criteria differ by state;
+7. **Owner-Retained Total Loss & Salvage Titles** (expanded 2026-12-12;
+   Wikipedia source removed from the page) —
+   (a) 28 C.F.R. [§ 25.55](https://www.ecfr.gov/current/title-28/part-25/section-25.55)
+   — *primary*, read 2026-12-12 via the eCFR API: insurers report monthly to
+   NMVTIS automobiles of the current or four prior model years determined to
+   be a total loss;
+   (c) California DMV, VIRPM [19.045 Notice of Retention by Owner](https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/salvage-nonrepairable-junk-vehicles/notice-of-retention-by-owner-salvage-vehicle/)
+   (VC §11515) — *primary*, read 2026-12-12: insurer files REG 481; owner
+   applies for a salvage certificate within 10 days of settlement;
+   (d) Texas DMV, [Salvage Vehicles](https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/title-check-look-before-you-buy/salvage-brands)
+   — *primary*, read 2026-12-12: NMVTIS brands incl. "Owner Retained";
+   rebuilt and inspected before road use;
+   (e) NAIC Model 902 §8A(3) — salvage deduction itemized and explained;
    (b) New York State Department of Financial Services,
    [OGC Opinion No. 00-02-07: Salvage Vehicle Branding](https://www.dfs.ny.gov/insurance/ogco2000/rg000207.htm)
    — *primary*.
-8. **How to Dispute a Total-Loss Valuation Factually** — general description
-   of the appraisal-clause process (independent appraisers per side, neutral
-   umpire if they disagree); a common policy provision whose exact wording
-   varies by insurer/state — not tied to one external citation.
+8. **How to Dispute a Total-Loss Valuation** (expanded 2026-12-12) —
+   [NAIC Model Regulation 902](https://content.naic.org/sites/default/files/model-law-902.pdf) §6C, §7F, §7H, §8A(2), §8A(2)(e) right of recourse (35 days),
+   §8A(3) — *primary*, read 2026-12-12; Wash. Rev. Code
+   [§ 48.18.620](https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620) —
+   *primary*, appraisal clause example. Worked-example figures invented.
 17. **State Total-Loss Threshold Laws Explained** (added 2026-08-01) —
     (a) Brennan, R., "Total Loss Threshold by State," Policygenius, updated
     July 2026 — *secondary*, a dated, editorially-reviewed 50-state + DC
