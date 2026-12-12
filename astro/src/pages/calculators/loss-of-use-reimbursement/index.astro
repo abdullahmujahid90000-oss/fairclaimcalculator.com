@@ -65,6 +65,9 @@ const structuredData = [
   webApplicationSchema(title, path, description),
   buildFaqSchema(faqs),
 ];
+import WorkedExample from "@components/WorkedExample.astro";
+import { calculateLossOfUse as exCalc, formatUSD as exUSD } from "@lib/calculators/loss-of-use";
+const ex = exCalc({ dailyRateOfferedCents: 4000, daysWithoutVehicle: 28, dailyCapCents: 4000, totalCapCents: 120000, actualRentalCostCents: 145600 });
 ---
 <BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
   <div class="container">
@@ -148,6 +151,17 @@ const structuredData = [
         </div>
       </div>
     </div>
+
+    <WorkedExample
+      intro="A driver's policy pays rental up to $40 a day and $1,200 in total. The car was in the shop for 28 days, and the only compact car available cost $52 a day."
+      caption="Rental reimbursement under a $40 a day, $1,200 limit"
+      rows={[
+        ["Paid at the policy rate", exUSD(ex.reimbursementAtOfferedRateCents), "28 days × $40, under the $1,200 total limit"],
+        ["Actual rental cost", exUSD(145600), "28 days × $52"],
+        ["Left for the driver to pay", exUSD(ex.gapVsActualCents ?? 0), "Actual cost minus what the policy pays"],
+      ]}
+      note="All figures are invented. Under your own policy the printed limits decide what is paid. In a claim against the at-fault driver's insurer there is no printed limit, so the driver could ask for the full rental cost and show why $52 a day was reasonable."
+    />
 
     <div class="disclaimer-box">
       <strong>Educational tool, not legal advice.</strong>

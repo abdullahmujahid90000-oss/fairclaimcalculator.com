@@ -64,6 +64,9 @@ const structuredData = [
   webApplicationSchema(title, path, description),
   buildFaqSchema(faqs),
 ];
+import WorkedExample from "@components/WorkedExample.astro";
+import { calculateGapShortfall as exCalc, formatUSD as exUSD } from "@lib/calculators/gap-shortfall";
+const ex = exCalc({ loanOrLeasePayoffCents: 2460000, settlementAmountCents: 2115000 });
 ---
 <BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
   <div class="container">
@@ -139,6 +142,17 @@ const structuredData = [
         </div>
       </div>
     </div>
+
+    <WorkedExample
+      intro="A driver owes $24,600 on a car loan when the car is totaled. The insurer's settlement, after the deductible, is $21,150, and the insurer pays the lender first."
+      caption="Loan payoff against the total-loss settlement"
+      rows={[
+        ["Loan payoff", exUSD(ex.loanOrLeasePayoffCents), "From the lender's payoff letter"],
+        ["Settlement paid to the lender", exUSD(ex.settlementAmountCents), "Value minus deductible"],
+        ["Still owed", exUSD(ex.shortfallCents), "Payoff minus settlement"],
+      ]}
+      note="All figures are invented. If the driver bought GAP coverage, it may pay some or all of the amount still owed, within its own terms; check whether it covers your deductible. Without GAP, the driver still owes the lender."
+    />
 
     <div class="disclaimer-box">
       <strong>Educational tool, not legal or insurance advice.</strong>

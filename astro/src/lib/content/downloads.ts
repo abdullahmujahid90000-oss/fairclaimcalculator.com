@@ -84,6 +84,11 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
         answer:
           "Yes. The PDF has fillable fields that work in most phone PDF apps. For an interactive version that saves as you go, use the checklist on our what-to-do-after-an-accident guide, then carry it into the My Claim tracker.",
       },
+      {
+        question: "What should I do if the other driver has no insurance?",
+        answer:
+          "Get the same details you would from any driver, call police, and tell your own insurer promptly; uninsured motorist coverage may apply. Some states also require a separate report when a driver was uninsured, as Ohio does with form BMV 3303.",
+      },
     ],
     related: [
       { label: "What to do after a car accident (interactive checklist)", href: "/guides/claim-process/what-to-do-after-a-car-accident/" },
@@ -91,6 +96,43 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
       { label: "Auto claim evidence checklist (PDF)", href: "/forms/claim-evidence-checklist/" },
       { label: "Car insurance claim checklist guide", href: "/guides/claim-process/auto-claim-evidence-checklist/" },
     ],
+    reviewed: "2026-12-12",
+    sections: [
+      {
+        "heading": "Why the details matter later",
+        "paragraphs": [
+          "Some states require your own written report after a crash, with a deadline. The details on this worksheet are what those forms ask for, so having them written down at the scene saves a second hunt."
+        ]
+      }
+    ],
+    example: {
+      "heading": "Three state rules, as examples",
+      "intro": "Rules differ a lot from state to state. These three show how much: one requires your own report, one only when police don't report, and one only when a driver was uninsured.",
+      "caption": "Driver crash-report rules in three states",
+      "headers": [
+        "State",
+        "When you must report",
+        "To whom and by when"
+      ],
+      "rows": [
+        [
+          "California",
+          "Anyone injured or killed, or property damage over $1,000",
+          "DMV, form SR-1, within 10 days, even if police reported it"
+        ],
+        [
+          "Florida",
+          "Only if police didn't report a crash with apparent damage of $500 or more",
+          "Your own report when police didn't file one"
+        ],
+        [
+          "Ohio",
+          "Only a crash with an uninsured driver causing over $400 of damage or injury over $500",
+          "Ohio BMV, form BMV 3303"
+        ]
+      ],
+      "note": "Each state's page in the accident-reporting guide links to its official source. Check your own state before relying on this table."
+    },
   },
   {
     slug: "claim-communication-log",
@@ -260,12 +302,90 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
         answer:
           "Read what the check and any release say before depositing it. Some settlement documents state that accepting payment closes the claim. If you're unsure, ask the insurer in writing whether cashing it waives your dispute.",
       },
+      {
+        question: "Does the insurer have to explain how it valued my car?",
+        answer:
+          "In some states, yes. California requires the cost of the comparables to be fully itemized and explained in writing when the offer is made (10 CCR 2695.8(b)(1)). Whatever your state, ask in writing for the full valuation report and the reason for each adjustment.",
+      },
     ],
     related: [
       { label: "Total-Loss Offer Audit calculator", href: "/calculators/total-loss-offer-audit/" },
       { label: "Comparable vehicles worksheet (PDF)", href: "/forms/comparable-vehicles-worksheet/" },
       { label: "How to dispute a total-loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
       { label: "How to read a valuation report and spot errors", href: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
+    ],
+    reviewed: "2026-12-12",
+    sections: [
+      {
+        "heading": "What you can ask the insurer to show you",
+        "paragraphs": [
+          "Ask for the full valuation report before you write. Some states require the insurer to explain its figure. California is a clear example: the cost of the comparable cars must be fully itemized and explained in writing when the offer is made (10 CCR 2695.8(b)(1)).",
+          "Under the same rule, any adjustment for a difference between your car and a comparable must be itemized and shown in dollars. A deduction for your car's condition is allowed only if its documented condition was below average for that year, make and model. These are the points a dispute letter can test, line by line."
+        ]
+      },
+      {
+        "heading": "Write it so it gets a real answer",
+        "paragraphs": [
+          "Put one issue in each paragraph, with what the report says, what is correct, and the document that proves it. End with specific questions: which comparables were used, why each adjustment was made, and what figure the insurer will pay once the errors are fixed.",
+          "Ask for a written reply by a date. In California an insurer must give a complete response within 15 calendar days to a communication that reasonably calls for one (10 CCR 2695.5(b)); other states set their own timeframes. Log the date you sent the letter."
+        ]
+      }
+    ],
+    example: {
+      "heading": "A filled-in example of the disputed items",
+      "intro": "This is the heart of the letter: a short list of what the report got wrong. The figures continue the comparable vehicles worksheet example.",
+      "caption": "Example disputed items in a total-loss valuation (invented)",
+      "headers": [
+        "Item",
+        "Report says",
+        "Correct",
+        "Proof attached"
+      ],
+      "rows": [
+        [
+          "Trim",
+          "LX",
+          "EX",
+          "Window sticker"
+        ],
+        [
+          "Mileage",
+          "61,400",
+          "52,018",
+          "Odometer photo from the tow yard"
+        ],
+        [
+          "Condition adjustment",
+          "−$650, \"below average\"",
+          "No deduction: no documented damage before the crash",
+          "Photos from last month and a service record"
+        ],
+        [
+          "Comparables",
+          "Three LX listings, average $17,900",
+          "Three EX listings, average $20,882",
+          "Comparables worksheet with VINs"
+        ],
+        [
+          "Offer",
+          "$17,250",
+          "$20,882 requested",
+          "Difference: $3,632"
+        ]
+      ],
+      "note": "Every figure is invented. The offer is the report's $17,900 average less its $650 condition adjustment. The requested amount is the average of the owner's three comparables, before tax, fees and deductible."
+    },
+    sources: [
+      {
+        "label": "Cal. Code Regs. tit. 10, § 2695.8",
+        "href": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.8",
+        "note": "comparables itemized and explained in writing; adjustments itemized and shown in dollars; condition deductions only if documented below average (subsection (b)(1))."
+      },
+      {
+        "label": "Cal. Code Regs. tit. 10, § 2695.5",
+        "href": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.5",
+        "note": "15 calendar days to respond to a claimant's communication (subsection (b))."
+      }
     ],
   },
   {
@@ -303,12 +423,68 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
         answer:
           "Usually not, except in a few states and situations. Most diminished-value claims are made against the at-fault driver's insurer. See our state-law guide for first-party diminished value.",
       },
+      {
+        question: "How much should I ask for in a diminished value letter?",
+        answer:
+          "Ask for the difference your evidence supports: the value before the crash minus the value after repair, each backed by quotes, an appraisal or listings. A formula figure can be a floor for discussion, but market evidence is what an adjuster has to answer.",
+      },
     ],
     related: [
       { label: "Diminished Value calculator", href: "/calculators/diminished-value-baseline/" },
       { label: "What is diminished value?", href: "/guides/diminished-value/what-is-diminished-value/" },
       { label: "First-party diminished value by state", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
       { label: "Building diminished-value market evidence", href: "/guides/diminished-value/building-diminished-value-market-evidence/" },
+    ],
+    reviewed: "2026-12-12",
+    sections: [
+      {
+        "heading": "What makes a diminished value letter persuasive",
+        "paragraphs": [
+          "Give two values and where each came from: what the car was worth just before the crash, and what it is worth now with the repair on its record. The claim is the difference. Dealer quotes, an independent appraisal, or listings for the same model with and without accident history are all evidence. A number with no source is easy to ignore.",
+          "Describe the repair in plain terms, using the repair invoice. Frame, structural and airbag work usually matter most to buyers. Say whether the accident appears on a vehicle history report, because that is what a future buyer will see.",
+          "If the insurer replies with a 17c-style figure, remember that the formula is a starting point, not a legal standard. The 17c guide explains where it came from. In Georgia, the state Supreme Court held in Mabry v. State Farm (2001) that an insurer must assess diminished value when it adjusts a covered first-party claim, but it set no formula for doing so."
+        ]
+      }
+    ],
+    example: {
+      "heading": "A worked example: market evidence against a 17c-style baseline",
+      "intro": "Say a car with 31,000 miles had major damage, repaired properly. Here is the owner's market-based claim, with the 17c-style baseline from this site's calculator for comparison.",
+      "caption": "Example diminished value claim (invented)",
+      "headers": [
+        "Line",
+        "Amount",
+        "Where it came from"
+      ],
+      "rows": [
+        [
+          "Value before the crash",
+          "$28,500",
+          "Average of two dealer retail quotes"
+        ],
+        [
+          "Value after repair, with accident history",
+          "$25,300",
+          "Same two dealers, told about the repair"
+        ],
+        [
+          "Diminished value claimed",
+          "$3,200",
+          "$28,500 − $25,300"
+        ],
+        [
+          "17c-style baseline, for comparison",
+          "$1,710",
+          "$28,500 × 10% × 0.75 (major damage) × 0.80 (20,000 to 39,999 miles)"
+        ]
+      ],
+      "note": "The car, quotes and amounts are invented. The baseline uses the same multipliers as the Diminished Value calculator. The gap between the two lines is why the letter leads with market evidence."
+    },
+    sources: [
+      {
+        "label": "Mabry v. State Farm Mut. Auto. Ins. Co., 274 Ga. 498 (2001)",
+        "href": "https://storage.courtlistener.com/harvard_pdf/1418705.pdf",
+        "note": "Georgia Supreme Court opinion, read in full; it requires an assessment of diminished value but sets no formula."
+      }
     ],
   },
   {
@@ -712,6 +888,11 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
         answer:
           "Yes. The free My Claim tracker keeps your claim details, a step checklist and a log of every call and email in your browser, and reminds you to follow up.",
       },
+      {
+        question: "Should I send the insurer everything at once?",
+        answer:
+          "Send what they ask for, plus anything that clearly supports your position, and keep copies of everything. Log what you sent and when, so if something goes missing you can show it was sent.",
+      },
     ],
     related: [
       { label: "Car insurance claim checklist guide", href: "/guides/claim-process/auto-claim-evidence-checklist/" },
@@ -719,5 +900,53 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
       { label: "Car accident reporting rules by state", href: "/guides/accident-reporting/" },
       { label: "Car accident information worksheet (PDF)", href: "/forms/accident-information-worksheet/" },
     ],
+    reviewed: "2026-12-12",
+    sections: [
+      {
+        "heading": "Which document answers which question",
+        "paragraphs": [
+          "Every claim turns on a few questions: what happened, who was at fault, what the damage costs, and what else you lost. Each document on the checklist answers one of them. If an adjuster asks for something, work out which question they are trying to answer; that tells you what else might help.",
+          "If you want the reasons behind each item, the claim checklist guide explains them. This printable version is the one to keep in the claim folder and tick off."
+        ]
+      }
+    ],
+    example: {
+      "heading": "How the checklist maps to a claim",
+      "intro": "This is how the main items line up with what an insurer needs to decide, and when you'll usually need each one.",
+      "caption": "Checklist items by the question they answer",
+      "headers": [
+        "Question",
+        "Documents that answer it",
+        "Usually needed"
+      ],
+      "rows": [
+        [
+          "What happened?",
+          "Police report or number, your own notes, photos of the scene, witness details",
+          "First days of the claim"
+        ],
+        [
+          "Who was at fault?",
+          "Police report, witness statements, photos of vehicle positions, dashcam video",
+          "Before the insurer decides liability"
+        ],
+        [
+          "What does the damage cost?",
+          "Repair estimates, supplements, or the total-loss valuation report",
+          "Once the car is inspected"
+        ],
+        [
+          "What was the car worth?",
+          "Purchase records, service history, receipts for recent work, comparable listings",
+          "If the car is totaled or you claim diminished value"
+        ],
+        [
+          "What else did you lose?",
+          "Towing, storage, rental and rideshare receipts; items damaged in the car",
+          "Throughout, while the car is out of use"
+        ]
+      ],
+      "note": "Which documents you need, and when, varies by insurer and state. The insurer can tell you what it still needs for your claim."
+    },
   },
 ];

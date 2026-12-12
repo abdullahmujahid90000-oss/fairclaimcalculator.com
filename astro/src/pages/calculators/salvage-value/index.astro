@@ -65,6 +65,9 @@ const structuredData = [
   webApplicationSchema(title, path, description),
   buildFaqSchema(faqs),
 ];
+import WorkedExample from "@components/WorkedExample.astro";
+import { calculateSalvageValue as exCalc, formatUSD as exUSD } from "@lib/calculators/salvage-value";
+const ex = exCalc({ acvCents: 980000, salvageDeductionCents: 240000, comparableSalvagePricesCents: [160000, 175000, 190000] });
 ---
 <BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
   <div class="container">
@@ -151,6 +154,18 @@ const structuredData = [
         </div>
       </div>
     </div>
+
+    <WorkedExample
+      intro="An owner wants to keep a totaled car valued at $9,800. The insurer will deduct $2,400 for salvage. The owner found three similar salvage cars that sold at auction for $1,600, $1,750 and $1,900."
+      caption="Keeping a totaled car: settlement and salvage check"
+      rows={[
+        ["Settlement if you surrender the car", exUSD(ex.netIfSurrenderedCents), "The full value, before deductible and tax"],
+        ["Settlement if you keep it", exUSD(ex.netIfRetainedCents), "$9,800 minus the $2,400 salvage deduction"],
+        ["Median of the three auction sales", exUSD(ex.marketStats?.medianCents ?? 0), "The middle of $1,600, $1,750 and $1,900"],
+        ["Deduction above that median", exUSD(ex.gapVsMarketCents ?? 0), "$2,400 minus the median"],
+      ]}
+      note="All figures are invented. Here the deduction is more than 20% above the median, so the calculator flags it as worth asking about. Keeping the car also means a salvage title, inspection and repair costs, which the calculator can't price for you."
+    />
 
     <div class="disclaimer-box">
       <strong>Educational tool, not legal advice or an appraisal.</strong>
