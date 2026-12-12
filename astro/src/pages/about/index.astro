@@ -4,7 +4,7 @@ import { AUTHOR, authorSchema } from "@lib/site/author";
 
 const title = "About FairClaimCalculator | Who Runs This Site";
 const description =
-  "FairClaimCalculator is an independent educational site publishing free, transparent auto-claim calculators. Learn who runs it and what it is not.";
+  "Who runs FairClaimCalculator, how its calculators and guides are researched, sourced, tested and corrected, how it is funded, and what it is not.";
 const path = "/about/";
 
 const structuredData = [
@@ -44,6 +44,15 @@ const structuredData = [
         <a href="/sources/">source register</a> and <a href="/editorial-policy/">editorial policy</a>.
       </p>
 
+      <h2 class="section-heading">Who it is for</h2>
+      <p>
+        People in the U.S. whose car has been totaled or repaired after a crash and who want to check
+        an insurer's offer before accepting it: whether the comparable cars are really comparable,
+        whether the adjustments add up, whether sales tax and fees are included where the state
+        requires them, and whether the car has lost resale value. The site does not handle injury
+        claims.
+      </p>
+
       <h2 class="section-heading">What this site is not</h2>
       <ul>
         <li>Not a law firm, public adjuster, appraisal company, or insurance company.</li>
@@ -80,11 +89,66 @@ const structuredData = [
         licensed attorney or a qualified independent appraiser in your state.
       </p>
 
+      <h2 class="section-heading" id="how-we-work">How a page is made</h2>
+      <ol>
+        <li>
+          <strong>One question per page.</strong> Each guide answers one question a driver actually
+          has, such as "does insurance pay sales tax on a totaled car?" Pages written only to target
+          a keyword variant are not published.
+        </li>
+        <li>
+          <strong>Primary sources first.</strong> State laws, regulations, insurance-department
+          guidance and court decisions are read at the source and cited next to the claim. Every
+          source is listed in the <a href="/sources/">source register</a>. Where something is only
+          commonly repeated and cannot be traced to a primary source, the page says so.
+        </li>
+        <li>
+          <strong>Something you can use.</strong> Each page includes a worked example, a state
+          table, a calculator or a letter template, plus a section on what it cannot tell you.
+        </li>
+        <li>
+          <strong>Tested calculators.</strong> Calculators are versioned code with automated tests
+          for their arithmetic. Formula constants and state thresholds carry an effective date and a
+          reviewed date; the <a href="/methodology/">methodology page</a> shows every formula.
+        </li>
+        <li>
+          <strong>Dated and kept current.</strong> Guides show a reviewed date. State rules that
+          change are tracked on the
+          <a href="/guides/total-loss/total-loss-threshold-changes/">threshold changes tracker</a>,
+          and the pages that depend on them are updated.
+        </li>
+        <li>
+          <strong>Corrected in public.</strong> Errors readers report are checked against the source
+          or the test suite, fixed, and logged on the <a href="/corrections/">corrections page</a>.
+        </li>
+      </ol>
+      <p>
+        The full rules, including what is never published (invented credentials, reviews or
+        statistics), are in the <a href="/editorial-policy/">editorial policy</a>.
+      </p>
+
+      <h2 class="section-heading">Your privacy</h2>
+      <p>
+        Every calculator runs in your browser. What you type is not sent to this site or anyone
+        else, and there is no account, email sign-up or lead form. The
+        <a href="/my-claim/">claim tracker</a> saves only in your own browser. Cookies used for
+        analytics and advertising are explained in the <a href="/privacy/">privacy policy</a>.
+      </p>
+
       <h2 class="section-heading">How the site is funded</h2>
       <p>
-        The site is free and supported by Google AdSense display advertising. Advertisers have no
-        influence over the calculators or guides — see the
-        <a href="/advertising-disclosure/">advertising disclosure</a>.
+        The site is free. It is funded by Google AdSense display advertising, shown only where the
+        <a href="/advertising-disclosure/">advertising disclosure</a> describes: never inside a
+        calculator or its results. Advertisers are chosen by Google's auction, not by this site,
+        and have no influence over the calculators or guides. The site takes no payment from
+        insurers, law firms, appraisers or vendors, and uses no affiliate links.
+      </p>
+
+      <h2 class="section-heading">Get in touch</h2>
+      <p>
+        To report an error, suggest a source or ask about a page, use the
+        <a href="/contact/">contact page</a>. For help with your own claim, start with your
+        state's insurance department; the contact page explains where to go.
       </p>
     </div>
 

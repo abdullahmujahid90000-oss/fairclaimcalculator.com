@@ -1510,3 +1510,22 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   (0 broken links, 0 orphans; indexable 89 → 87, redirects 10 → 12); old URLs
   absent from sitemap and llms.txt; axe 0 violations (one empty table header
   fixed on the DV guide).
+
+### 2026-12-12 — Trust pages: About, Contact, Terms, Editorial Policy (queue step 2, item 3)
+
+- `/about/` 292 → 703 words: who the site is for, how a page is made (one
+  question per page, primary sources, worked example, tested calculators,
+  reviewed dates and change tracker, public corrections), privacy (calculators
+  run in the browser, no account), funding, and how to get in touch. New
+  description. No bio, credentials or profiles invented: `author.ts` fields
+  stay empty until the owner supplies real ones (owner task 6).
+- `/contact/` 139 → 412 words: what we can and cannot help with, what to
+  include, a warning not to email claim or policy numbers, how reports are
+  handled, and where to get help with a claim (insurer, state insurance
+  department via the NAIC directory already cited in the complaint guide,
+  appraiser or attorney). Title and description rewritten (description 103 → 153).
+- `/terms/` description 91 → 157 characters.
+- `/editorial-policy/` said the revenue model was "currently nonexistent",
+  contradicting About and the advertising disclosure (AdSense). Now consistent.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  0 descriptions under 110 characters; axe 0 violations on 199 pages.

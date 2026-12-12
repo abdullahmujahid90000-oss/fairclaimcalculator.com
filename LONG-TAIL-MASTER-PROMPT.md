@@ -321,7 +321,7 @@ Each session takes the first item not yet marked done, finishes it completely,
 marks it done with the date in this file, and logs it in BUILD-LOG.md.
 
 1. ☑ Phase 0 audit (section 3), with Keep/Improve/Merge/Noindex for every URL. Done 2026-12-10: `research/00-audit-2026-12-10.md`.
-2. ◐ Fix every "Noindex/Improve" item from the audit, worst first (state-page similarity first). 2026-12-10: 48 accident-reporting state pages noindexed; the two guide merges done. Next: About/Contact.
+2. ◐ Fix every "Noindex/Improve" item from the audit, worst first (state-page similarity first). 2026-12-10: 48 accident-reporting state pages noindexed; the two guide merges done; About/Contact expanded. Next: the 10 thin guides (3 per PR).
 3. ☐ Cluster A, P1 items (new: how long a total loss claim takes; appraisal clause).
 4. ☐ Cluster C, P1 items (estimate lower than body shop; supplements; file-or-pay-out-of-pocket calculator).
 5. ☐ Cluster D, P1: prompt-payment deadlines by state (51 rows, each one sourced).
@@ -361,3 +361,9 @@ preview succeeds. In the BUILD-LOG entry, say what changed and why, and which so
    message in AdSense → Privacy & messaging.
 5. **Off-page:** create the Qwoted and Featured.com profiles, and decide whether
    you want to do the Reddit and Quora answering yourself or have drafts written for you.
+6. **About page details (trust signals):** fill in `astro/src/lib/site/author.ts`
+   with real details only: a 2–4 sentence `bio` (who is behind the team, why
+   the site exists, how research is done), a `photo` or logo, and public
+   `profiles` (LinkedIn, X, a personal site). Each appears on `/about/` and in
+   the schema as soon as it has a value. Optionally add a mailing address to
+   `/contact/`. Never invent any of these.
