@@ -1,4 +1,8 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
 import { clusterHubSchema } from "@lib/seo/hub-schema";
@@ -20,11 +24,14 @@ const structuredData = [
   },
   clusterHubSchema("total-loss", "Totaled car guides", description, path),
 ];
+const hubFaqs = HUB_FAQS["/guides/total-loss/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Totaled cars</p>
     <h1 class="page-title">Totaled Car Guides</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       When an insurer says your car is a total loss, three questions follow: was it really totaled,
       is the offer fair, and what happens to the loan and the car itself? Everything on this page
@@ -65,6 +72,7 @@ const structuredData = [
     </p>
 
     <ClusterHubList clusterId="total-loss" />
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

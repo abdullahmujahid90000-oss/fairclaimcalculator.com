@@ -136,8 +136,13 @@ state-specific rules with their own state insurance department.
    (a) general commentary on CCC/Mitchell/Audatex-style report structure —
    *secondary/general*; (b) same NH DOI valuation-methods list as above —
    *primary*.
-3. **Finding Your Own Comparable Vehicles** — methodology note describing a
-   search technique; not tied to an external citation.
+3. **Finding Your Own Comparable Vehicles** (expanded 2026-12-12) —
+   [NAIC Model Regulation 902](https://content.naic.org/sites/default/files/model-law-902.pdf) §8A(1)–(2) — *primary*, read 2026-12-12: comparable-automobile
+   definition; two or more comparables in the local market within 90 days,
+   then proximate areas incl. closest major metro areas, then licensed dealer
+   quotes, or a statistically valid database. Matching rules and the worked
+   example are this site's method (same as the totaled car value calculator:
+   minimum 2, preferred 3); listings invented.
 4. **Common Valuation Report Errors to Check For** — checklist of
    factual/data-error categories drawn from consumer-facing guidance and
    litigation commentary about valuation systems generally; not a citation
@@ -149,20 +154,39 @@ state-specific rules with their own state insurance department.
    (a) Texas Comptroller, [Motor Vehicle Tax Guide — Insurance Settlement Transfers](https://comptroller.texas.gov/taxes/publications/96-254/insurance-settlement-transfers.php)
    — *primary*; (b) 34 Tex. Admin. Code § 3.62,
    [Insurance Settlements](https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-62)
-   via Cornell Law's LII — *primary*; (c) general multi-state summary
-   (roughly two-thirds of states require some form of sales-tax
-   reimbursement, typically after proof of replacement purchase) —
-   *secondary*, not independently verified against all 50 states.
-7. **Owner-Retained Total Loss & Salvage Titles** —
-   (a) Wikipedia, [Salvage title](https://en.wikipedia.org/wiki/Salvage_title)
-   — *secondary/general* overview, branding criteria differ by state;
+   via Cornell Law's LII — *primary*. Expanded 2026-12-12; the unverified
+   "roughly two-thirds of states" claim was removed from the page. Added,
+   all *primary* and read 2026-12-12: (c) NAIC Model 902 §8A(1)–(2)
+   (first-party total losses: taxes, license and transfer fees);
+   (d) [10 CCR § 2695.8(b)](https://www.law.cornell.edu/regulations/california/10-CCR-2695.8)
+   (taxes and one-time fees plus unexpired registration fees, whether or not
+   a replacement is bought); (e) [Ga. r. 120-2-52-.06](https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-120-2-52-.06)
+   (taxes and fees capped at what the totaled car would have paid);
+   (f) Georgia [Directive 22-EX-2](https://oci.georgia.gov/document/directive/directive-22-ex-2-calculation-taxes-when-auto-insurers-pay-first-party-claims/download)
+   (March 11, 2022: tax on agreed cash value from April 1, 2022);
+   (g) Washington OIC, [How insurers calculate taxes and fees when your car is totaled](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/how-insurers-calculate-taxes-and-fees-when-your-car-totaled)
+   (worked example reproduced with attribution).
+7. **Owner-Retained Total Loss & Salvage Titles** (expanded 2026-12-12;
+   Wikipedia source removed from the page) —
+   (a) 28 C.F.R. [§ 25.55](https://www.ecfr.gov/current/title-28/part-25/section-25.55)
+   — *primary*, read 2026-12-12 via the eCFR API: insurers report monthly to
+   NMVTIS automobiles of the current or four prior model years determined to
+   be a total loss;
+   (c) California DMV, VIRPM [19.045 Notice of Retention by Owner](https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/salvage-nonrepairable-junk-vehicles/notice-of-retention-by-owner-salvage-vehicle/)
+   (VC §11515) — *primary*, read 2026-12-12: insurer files REG 481; owner
+   applies for a salvage certificate within 10 days of settlement;
+   (d) Texas DMV, [Salvage Vehicles](https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/title-check-look-before-you-buy/salvage-brands)
+   — *primary*, read 2026-12-12: NMVTIS brands incl. "Owner Retained";
+   rebuilt and inspected before road use;
+   (e) NAIC Model 902 §8A(3) — salvage deduction itemized and explained;
    (b) New York State Department of Financial Services,
    [OGC Opinion No. 00-02-07: Salvage Vehicle Branding](https://www.dfs.ny.gov/insurance/ogco2000/rg000207.htm)
    — *primary*.
-8. **How to Dispute a Total-Loss Valuation Factually** — general description
-   of the appraisal-clause process (independent appraisers per side, neutral
-   umpire if they disagree); a common policy provision whose exact wording
-   varies by insurer/state — not tied to one external citation.
+8. **How to Dispute a Total-Loss Valuation** (expanded 2026-12-12) —
+   [NAIC Model Regulation 902](https://content.naic.org/sites/default/files/model-law-902.pdf) §6C, §7F, §7H, §8A(2), §8A(2)(e) right of recourse (35 days),
+   §8A(3) — *primary*, read 2026-12-12; Wash. Rev. Code
+   [§ 48.18.620](https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620) —
+   *primary*, appraisal clause example. Worked-example figures invented.
 17. **State Total-Loss Threshold Laws Explained** (added 2026-08-01) —
     (a) Brennan, R., "Total Loss Threshold by State," Policygenius, updated
     July 2026 — *secondary*, a dated, editorially-reviewed 50-state + DC
@@ -203,10 +227,23 @@ state-specific rules with their own state insurance department.
     *primary litigation record*, same citation as register entry #1 above;
     (b) Georgia Office of Insurance and Safety Fire Commissioner, Directive
     08-P&C-2 (December 2008) — *primary*, same citation as register entry
-    #1 above.
-12. **Building Diminished-Value Market Evidence** — methodology note
-    describing the clean-history vs. accident-history comparison technique;
-    not tied to an external legal source.
+    #1 above. Expanded 2026-12-12: (c) *State Farm Mut. Auto. Ins. Co. v.
+    Mabry*, 274 Ga. 498, 556 S.E.2d 114 (2001), Supreme Court of Georgia —
+    *primary*, opinion read 2026-12-12 via
+    [CourtListener PDF](https://storage.courtlistener.com/harvard_pdf/1418705.pdf):
+    DV can occur after a proper repair; the order required a suitable
+    methodology without mandating a procedure; (d) Insurance Journal,
+    [2008-12-09 report](https://www.insurancejournal.com/news/southeast/2008/12/09/96160.htm)
+    of Directive 08-P&C-2 — *secondary* (official OCI copy not found online).
+    The settlement-to-"17c" link remains *reported, not read*; the page says so.
+12. **Building Diminished-Value Market Evidence** (expanded 2026-12-12) —
+    (a) Washington State Office of the Insurance Commissioner, [Filing an auto insurance claim](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim) —
+    *primary*, read 2026-12-12: diminished value is not paid automatically
+    and is subject to proof that market value fell after repair; claims
+    usually go to the at-fault party's insurer. (b) Georgia Directive
+    08-P&C-2 and (c) N.C. Gen. Stat. § 20-279.21(d)(1), as in entry 16.
+    Matching rules and the worked example are this site's method (same as
+    the DV calculator, minimum 2 listings per group); listings are invented.
 16. **Does Your State Allow a First-Party Diminished Value Claim?** (added
     2026-08-01) —
     (a) Wells-Dietel, B., Erkan-Barlow, A., &amp; Walkowiak, W., "Automobile
@@ -260,11 +297,25 @@ state-specific rules with their own state insurance department.
     Insurance Commissioners (NAIC),
     [Unfair Claims Settlement Practices Act (Model Act #900)](https://content.naic.org/sites/default/files/model-law-900.pdf)
     — *primary*, a model law defining first-party/third-party claimants and
-    baseline claims-handling standards; most states have adopted some
-    version, but enacted text varies by state.
-14. **When to Consider an Independent Appraisal or Attorney** — same
-    general appraisal-clause description as guide #8 above; not tied to one
-    external citation.
+    baseline claims-handling standards; states enact their own versions.
+    Added 2026-12-12: NAIC [Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)](https://content.naic.org/sites/default/files/model-law-902.pdf), 1997 —
+    *primary*, text extracted from the official PDF and read 2026-12-12:
+    §3 definitions, §6A/6C 15-day acknowledgment and replies, §7A/7B 21-day
+    decision and 45-day status letters, §7D statute-of-limitations notice
+    (30 days first-party, 60 third-party), §7F 30-day payment, §7H
+    department-review notice, §8B no steering third-party claimants, §8D
+    deductible in subrogation demands, proportional sharing. Also the
+    Washington OIC page [Filing an auto insurance claim](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim) (deductible recovery, partial fault).
+14. **When to Consider an Independent Appraisal or Attorney** (expanded
+    2026-12-12) — (a) Wash. Rev. Code
+    [§ 48.18.620](https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620)
+    (2025 c 394 s 1) — *primary*, official text read 2026-12-12: required
+    appraisal clause for policies with first-party physical damage coverage
+    issued or renewed on or after 2026-01-01 (10-day appraiser selection,
+    15-day umpire, 30-day appraisal, any two agree binding, own appraiser
+    plus half the umpire). (b) NAIC Model 902 §8A(2)(e) right of recourse
+    (35 days) and §7D/§7H, as in entry 13. (c) N.C. Gen. Stat.
+    § 20-279.21(d)(1). Fees in the worked example are invented.
 15. **Auto Claim Evidence Checklist** — practical checklist compiled for
     this site, expanding on the Claim Letter Builder's own evidence
     checklist; not a citation to an external standard.
@@ -510,6 +561,27 @@ State", July 2026) as the basis for the threshold checker and state pages.
 | Virginia main test: repairs > ACV − salvage value; 75% for specific cases | Va. Code § 46.2-1600; Virginia DMV salvage law page |
 | Iowa 50% → 70% effective 2021-07-01; applies to vehicles worth $500+ | Iowa Code § 321.52(4); SF 230 (2021); Iowa DOT memo 21-27 |
 | Minnesota 80%; late-model / high-value brand rules; recovered-theft exclusion from 2023 | Minn. Stat. § 168A.01 subds. 6a, 8a, 17b; § 168A.151; Laws 2022 ch. 57 |
+
+## 8h. Forms batch 1 (2026-12-12)
+
+Read at the source on Cornell LII, 2026-12-12:
+- 10 CCR 2695.2 (definitions of notice of claim and proof of claim),
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.2
+- 10 CCR 2695.5 (a) 21 days to answer the Department; (b) 15 days to respond
+  to a claimant; (e) 15 days to acknowledge a claim,
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.5
+- 10 CCR 2695.7 (b) 40 days to accept or deny; (c)(1) written notice, then
+  every 30 days, https://www.law.cornell.edu/regulations/california/10-CCR-2695.7
+- 10 CCR 2695.8 (b) taxes and fees in a total-loss settlement; (b)(1)
+  comparable automobile, 90-day local market rule, itemized adjustments,
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.8
+- California Department of Insurance, Consumer Help,
+  https://www.insurance.ca.gov/01-consumers/101-help/ (online complaint forms;
+  paper forms may delay the process).
+
+Used on: the claim communication log, comparable vehicles worksheet,
+insurance complaint worksheet, and the sources of the Sales Tax & Title Fee
+Estimator and Total-Loss Offer Audit.
 
 ## 9. What is NOT yet in this register
 

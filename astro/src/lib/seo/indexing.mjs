@@ -52,3 +52,27 @@ export function isNoindexThresholdStatePage(urlOrPath) {
   const slug = path.slice(THRESHOLD_STATE_PATH.length).replace(/\/$/, "");
   return slug !== "" && !INDEXED_THRESHOLD_STATE_SLUGS.includes(slug);
 }
+
+// 2026-12-10 (Phase 0 audit, research/00-audit-2026-12-10.md): 48 of the 51
+// accident-reporting state pages measured 0.60–0.81 against their most
+// similar sibling (median 0.72), above the 0.60 line used for the threshold
+// pages, and 15 had under 400 words. They stay live and linked from the hub
+// (noindex,follow, out of the sitemap) until each is rewritten with
+// state-specific substance and measures under 0.60. Add a slug here once
+// its page passes.
+export const INDEXED_ACCIDENT_REPORTING_STATE_SLUGS = ["california", "florida", "ohio"];
+
+export const ACCIDENT_REPORTING_STATE_PATH = "/guides/accident-reporting/";
+
+/** True for a built URL or path of an accident-reporting state page that must stay out of search. */
+export function isNoindexAccidentReportingStatePage(urlOrPath) {
+  const path = urlOrPath.replace(/^https?:\/\/[^/]+/, "");
+  if (!path.startsWith(ACCIDENT_REPORTING_STATE_PATH)) return false;
+  const slug = path.slice(ACCIDENT_REPORTING_STATE_PATH.length).replace(/\/$/, "");
+  return slug !== "" && !INDEXED_ACCIDENT_REPORTING_STATE_SLUGS.includes(slug);
+}
+
+/** True for any templated state page that must stay out of search and the sitemap. */
+export function isNoindexStatePage(urlOrPath) {
+  return isNoindexThresholdStatePage(urlOrPath) || isNoindexAccidentReportingStatePage(urlOrPath);
+}

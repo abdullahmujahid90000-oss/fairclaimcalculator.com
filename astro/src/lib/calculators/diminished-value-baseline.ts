@@ -10,7 +10,7 @@
 export const DV_CONFIG = {
   version: "1.2",
   effectiveDate: "2026-07-29",
-  reviewedDate: "2026-10-29",
+  reviewedDate: "2026-12-12",
   baseCapPct: 0.1,
   damageMultipliers: [
     { key: "severe", label: "Severe — severe structural damage", value: 1 },
@@ -32,6 +32,7 @@ export const DV_CONFIG = {
   minimumMarketGroupSize: 2,
   sources: [
     "The multiplier table is the commonly published version of an insurer-style formula associated with a 2002 Muscogee County, Georgia class-settlement order in the Mabry litigation; it is not presented as a state or national legal standard.",
+    "State Farm Mutual Automobile Insurance Co. v. Mabry, 274 Ga. 498 (2001), Supreme Court of Georgia: diminished value can occur after a proper repair; State Farm was required to adopt a suitable method for assessing it, with no particular procedure mandated.",
     "Georgia Office of Insurance and Safety Fire Commissioner Directive 08-P&C-2 (December 2008) states that no formula was approved as determinative of diminished value.",
   ],
 } as const;

@@ -1,86 +1,200 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "How to Read a Total Loss Valuation Report (CCC, Mitchell)";
 const description =
-  "A plain-language walkthrough of a typical insurer total-loss valuation report — vehicle description, comparables, adjustments, and final value.";
+  "Read a total loss valuation report section by section: vehicle details, condition, comparable cars, adjustments, final value, and the errors to check in each.";
 const path = "/guides/total-loss/reading-your-total-loss-valuation-report/";
+
+// Illustrative worked example. Every figure is invented to show the arithmetic;
+// none describes a real insurer, report or vehicle.
+const comps = [
+  { label: "Comp 1", trim: "LE", miles: "41,000", price: 18_900, adj: -400 },
+  { label: "Comp 2", trim: "LE", miles: "52,000", price: 17_600, adj: 300 },
+  { label: "Comp 3", trim: "LE", miles: "47,000", price: 18_300, adj: 0 },
+];
+const fixed = [
+  { label: "Comp A", trim: "XLE", miles: "44,000", price: 19_800, adj: 0 },
+  { label: "Comp B", trim: "XLE", miles: "39,000", price: 20_400, adj: -500 },
+  { label: "Comp C", trim: "XLE", miles: "50,000", price: 19_300, adj: 200 },
+];
+const avg = (rows: { price: number; adj: number }[]) =>
+  Math.round(rows.reduce((t, r) => t + r.price + r.adj, 0) / rows.length);
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const signed = (n: number) => (n === 0 ? "$0" : `${n > 0 ? "+" : "−"}${usd(Math.abs(n))}`);
+const before = avg(comps);
+const after = avg(fixed);
+
+const faqs: FaqItem[] = [
+  {
+    question: "Am I entitled to see the full valuation report?",
+    answer:
+      "Ask for it in writing. Insurers often send a short settlement letter first, but the full report is the document that shows the comparable cars and adjustments behind the number, and you need it to check the offer.",
+  },
+  {
+    question: "Which errors change the value the most?",
+    answer:
+      "Errors that change which comparable cars are chosen, such as the wrong trim, engine or drivetrain, usually move the value more than a single adjustment line, because every comparable car is affected.",
+  },
+  {
+    question: "What if my report has no adjustments listed?",
+    answer:
+      "Ask the adjuster in writing for the adjustment lines and the arithmetic that turns each comparable car's price into the final value. A report you cannot recalculate is hard to check or dispute.",
+  },
+  {
+    question: "Does finding an error mean the insurer must pay more?",
+    answer:
+      "No. It means you have a specific, documented point to raise. Send the correction with proof, such as a window sticker, service record or odometer photo, and ask the insurer to rerun the valuation.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="How to Read Your Total-Loss Valuation Report"
+  h1="How to Read Your Total Loss Valuation Report and Spot Errors"
   cluster={{ name: "Total Loss", href: "/guides/total-loss/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="Most insurers generate total-loss valuations through CCC, Mitchell, or Audatex-based systems. The report layouts differ, but they all contain the same core sections — here's what to look for in each."
+  reviewedDate="2026-12-10"
+  summary="Most insurers value a totaled car with a CCC, Mitchell or Audatex-based system. The layouts differ, but every report has the same five parts. Check each one against your own paperwork: an error early in the report carries through to the final number."
   sources={[
-    'Report-structure and market-share descriptions are based on general industry commentary about these three widely used valuation platforms; the exact layout and terminology can vary by insurer and by product version. Ask your adjuster for the full report (not a one-page summary) if you were not sent one.',
-    'New Hampshire Insurance Department, <a href="https://www.insurance.nh.gov/about-us/property-casualty-division/list-accepted-valuation-methods-total-loss" target="_blank" rel="noopener">List of Accepted Valuation Methods for Total Loss</a>.',
+    'New Hampshire Insurance Department, <a href="https://www.insurance.nh.gov/about-us/property-casualty-division/list-accepted-valuation-methods-total-loss" target="_blank" rel="noopener">List of Accepted Valuation Methods for Total Loss</a>: an example of a regulator listing the valuation systems insurers may use.',
+    'CCC Intelligent Solutions, <a href="https://help.cccis.com/webhelp/insurance_company/thecccportal/Content/Insurance/Analytics/GlossariesPDF/Valuation_Glossary.pdf" target="_blank" rel="noopener">Valuation Glossary</a>: definitions of the condition adjustment and refurbishment adjustments.',
+    "Report structure: general descriptions of the widely used valuation platforms. Layout and terms vary by insurer and product version. The error checklist is a list of what to verify, not a finding about any insurer or product.",
   ]}
   relatedLinks={[
-    { label: "Total-Loss Offer Audit calculator", href: "/calculators/total-loss-offer-audit/" },
-    { label: "Common Valuation Report Errors", href: "/guides/total-loss/common-valuation-report-errors/" },
-    { label: "How to Dispute a Total-Loss Valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
-    { label: "GAP insurance after a total loss", href: "/guides/total-loss/gap-insurance-loan-lease-after-total-loss/" },
+    { label: "Totaled car value calculator", href: "/calculators/total-loss-offer-audit/" },
+    { label: "How insurance companies value a totaled car", href: "/guides/total-loss/how-insurers-value-a-total-loss-vehicle/" },
+    { label: "Finding your own comparable vehicles", href: "/guides/total-loss/finding-your-own-comparable-vehicles/" },
+    { label: "How to dispute a total loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
+    { label: "Total loss valuation dispute letter template", href: "/forms/total-loss-valuation-dispute-letter/" },
+    { label: "Sales tax and title fees on a total loss", href: "/guides/total-loss/sales-tax-title-fees-on-a-total-loss/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>Ask for the full report, not a summary letter</h2>
+  <h2>First, ask for the full report</h2>
   <p>
-    Many insurers first send a short settlement letter with just a final dollar figure. You are
-    generally entitled to request the underlying valuation report itself — the document that
-    actually shows the comparable vehicles and adjustments behind that number. Ask for it in
-    writing if you weren't sent one automatically (the
-    <a href="/calculators/claim-letter-builder/">Claim Letter Builder</a> has a template for
-    exactly this request).
+    Many insurers first send a short settlement letter with only a final figure. Ask in writing for
+    the full valuation report: the document that lists the comparable vehicles and the adjustments
+    behind that figure. The <a href="/calculators/claim-letter-builder/">claim letter builder</a>
+    has a template for the request. Have your title, registration, last service record and a photo
+    of the odometer beside you while you read it.
   </p>
 
-  <h2>The sections you'll typically find</h2>
-  <h3>1. Vehicle description</h3>
+  <h2>The five sections, and what to check in each</h2>
+
+  <h3 id="vehicle">1. Vehicle description</h3>
   <p>
-    Year, make, model, trim, engine/drivetrain, mileage, and factory-installed options. Check every
-    field against your actual vehicle and title — an error here (wrong trim, missing options,
-    wrong mileage) can throw off everything that follows.
+    Year, make, model, trim, engine, drivetrain, mileage and factory options. Everything after this
+    section is priced for the car described here, so check it first.
   </p>
-  <h3>2. Condition assessment</h3>
+  <ul>
+    <li><strong>Trim:</strong> a base trim recorded instead of your mid or upper trim.</li>
+    <li><strong>Options:</strong> missing factory options that add value, such as navigation, a sunroof, a tow package, leather or premium audio. Your window sticker or a VIN decoder lists them.</li>
+    <li><strong>Mileage:</strong> check it against your last service record or an odometer photo, not memory.</li>
+    <li><strong>Engine and drivetrain:</strong> for example, an all-wheel-drive car recorded as front-wheel drive.</li>
+  </ul>
+
+  <h3 id="condition">2. Condition assessment</h3>
   <p>
-    A grade or description of your vehicle's pre-accident condition (e.g., "average," "clean," or
-    a numeric scale), sometimes based on an inspection, sometimes on the adjuster's notes alone.
+    A grade of the car's condition before the crash, sometimes from an inspection, sometimes from
+    the adjuster's notes alone. Valuation systems turn this grade into a dollar condition adjustment
+    (see the CCC glossary under Sources).
   </p>
-  <h3>3. Comparable vehicles ("comps")</h3>
+  <ul>
+    <li>A below-average grade with no inspection or photos to support it.</li>
+    <li>Recent work that is not recorded. New tires, brakes or a replaced engine can count as refurbishments; send the receipts.</li>
+  </ul>
+
+  <h3 id="comparables">3. Comparable vehicles</h3>
   <p>
-    A list of similar vehicles for sale or recently sold nearby, each with its own price, mileage,
-    trim, and distance from you. This is usually the most important section to check line by line.
+    Similar cars for sale or recently sold near you, each with a price, mileage, trim and distance.
+    This is usually the section that matters most, so check it line by line.
   </p>
-  <h3>4. Adjustments</h3>
+  <ul>
+    <li>Cars far outside your local market with no reason given.</li>
+    <li>A different trim, engine or much higher mileage than your car, with no adjustment shown.</li>
+    <li>Stale listings that sat unsold for a long time, which may be priced unrealistically.</li>
+    <li>Too few cars: two or fewer is a thin sample for an average.</li>
+  </ul>
+
+  <h3 id="adjustments">4. Adjustments</h3>
   <p>
-    Dollar additions or deductions applied to each comp to account for differences from your car —
-    mileage, trim/options, and condition are the most common. This is also where valuation
-    critiques most often focus, since adjustment amounts aren't always itemized clearly.
+    Dollar additions or deductions applied to each comparable car for differences from yours, most
+    often mileage, options and condition.
   </p>
-  <h3>5. Final value calculation</h3>
+  <ul>
+    <li>Large deductions with no reason or rate shown.</li>
+    <li>Mileage adjustments that do not match the actual mileage gap between your car and the comparable.</li>
+    <li>A condition deduction applied to every comparable car on top of a low condition grade for yours. Ask how the two interact.</li>
+  </ul>
+
+  <h3 id="final-value">5. Final value</h3>
   <p>
-    How the adjusted comp prices were combined (commonly an average) into the stated ACV, sometimes
-    with taxes/fees or a base-vs-adjusted value shown separately.
+    How the adjusted prices were combined, commonly an average, into the actual cash value. Some
+    reports then add sales tax and fees, or show them separately; whether those are owed depends on
+    your state (see <a href="/guides/total-loss/sales-tax-title-fees-on-a-total-loss/">sales tax and title fees on a total loss</a>).
+    Recalculate the average yourself: if you cannot get to the report's figure from its own lines, ask why.
+  </p>
+
+  <h2>Worked example: one wrong trim, every comparable car affected</h2>
+  <p>
+    The figures below are invented to show the arithmetic. They are not from a real report.
+    The car is a 2019 sedan in the mid-level XLE trim with 45,000 miles, but the report records it
+    as the base LE trim.
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Worked example: comparable cars before and after the trim correction (scrolls sideways on small screens)">
+    <table>
+      <caption>Comparable cars as listed (wrong trim) and after the correction</caption>
+      <thead>
+        <tr><th scope="col">Comparable</th><th scope="col">Trim</th><th scope="col">Miles</th><th scope="col">Price</th><th scope="col">Adjustment</th><th scope="col">Adjusted price</th></tr>
+      </thead>
+      <tbody>
+        {comps.map((c) => (
+          <tr><th scope="row">{c.label}</th><td>{c.trim}</td><td>{c.miles}</td><td>{usd(c.price)}</td><td>{signed(c.adj)}</td><td>{usd(c.price + c.adj)}</td></tr>
+        ))}
+        <tr><th scope="row" colspan="5">Average, as reported (LE)</th><td><strong>{usd(before)}</strong></td></tr>
+        {fixed.map((c) => (
+          <tr><th scope="row">{c.label}</th><td>{c.trim}</td><td>{c.miles}</td><td>{usd(c.price)}</td><td>{signed(c.adj)}</td><td>{usd(c.price + c.adj)}</td></tr>
+        ))}
+        <tr><th scope="row" colspan="5">Average, corrected (XLE)</th><td><strong>{usd(after)}</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Every adjustment line in the first report may be arithmetically correct, and the value is still
+    {usd(after - before)} too low, because the wrong cars were chosen. That is why the vehicle
+    description comes first. To raise it, send the window sticker or a VIN decoder printout showing
+    the trim, list comparable XLE cars you found yourself
+    (<a href="/guides/total-loss/finding-your-own-comparable-vehicles/">how to find them</a>), and ask
+    the insurer to rerun the valuation.
   </p>
 
   <div class="example-box">
     <p>
-      <strong>What to actually do with this:</strong> pull every comp's year, mileage, trim,
-      distance, and adjusted price into the
-      <a href="/calculators/total-loss-offer-audit/">Total-Loss Offer Audit calculator</a>, add
-      your own comparables from the same listing sites, and let it show you the mean, median,
-      range, and a comparable-quality review — all without guessing at what any single number
-      "should" be.
+      <strong>Check your own report:</strong> enter each comparable car's year, mileage, trim,
+      distance and adjusted price in the
+      <a href="/calculators/total-loss-offer-audit/">totaled car value calculator</a>, add the cars
+      you found, and it shows the mean, median and range, and lists each mismatch as a question to
+      put to the adjuster. If the insurer will not correct the report, the
+      <a href="/forms/total-loss-valuation-dispute-letter/">valuation dispute letter</a> puts your
+      points in writing.
     </p>
   </div>
 
+  <FaqSection faqs={faqs} />
+
   <h2>What this guide cannot tell you</h2>
   <p>
-    Report formats vary by insurer, by state, and by which valuation product was used, so this
-    guide can't promise your report looks exactly like this. If a section is missing entirely — no
-    comps listed, no adjustments shown — that itself is worth raising with your adjuster in
-    writing.
+    Report formats vary by insurer, state and valuation product, so yours may not look exactly like
+    this. The guide cannot tell you whether an error occurred in your report or what it is worth;
+    only a comparison with your own paperwork and real comparable cars can. If a whole section is
+    missing, such as no comparable cars or no adjustments, raise that with the adjuster in writing.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

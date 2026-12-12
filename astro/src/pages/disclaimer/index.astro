@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Legal Disclaimer | FairClaimCalculator";
@@ -21,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Disclaimer</p>
     <h1 class="page-title">Legal Disclaimer</h1>
+    <PageDate date="2026-07-29" label="Last updated" />
 
     <div class="disclaimer-box">
       <strong>This site is an educational tool. It is not legal advice.</strong>
@@ -75,5 +78,6 @@ const structuredData = [
         independent appraiser before making a decision about your claim.
       </p>
     </div>
+    <PolicyLinks current="/disclaimer/" />
   </div>
 </BaseLayout>

@@ -1,4 +1,8 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { DOWNLOAD_PAGES } from "@lib/content/downloads";
 
@@ -29,11 +33,14 @@ const structuredData = [
     })),
   },
 ];
+const hubFaqs = HUB_FAQS["/forms/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Free Forms &amp; Templates</p>
     <h1 class="page-title">Free Car Insurance Claim Forms &amp; Templates</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Free, fillable PDFs for every stage of a car insurance claim, from the scene of the crash to
       disputing an offer. Fill them in on screen or print them. No email or sign-up.
@@ -75,6 +82,7 @@ const structuredData = [
       consider a licensed professional for complex or high-value claims. See the
       <a href="/disclaimer/">disclaimer</a>.
     </div>
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

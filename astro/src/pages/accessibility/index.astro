@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Accessibility Statement | FairClaimCalculator";
@@ -21,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Accessibility</p>
     <h1 class="page-title">Accessibility Statement</h1>
+    <PageDate date="2026-12-12" label="Last updated" />
     <p class="lead">
       FairClaimCalculator targets WCAG 2.1 Level AA. This page describes what is built in today and
       how to tell us if something doesn't work for you.
@@ -47,11 +50,32 @@ const structuredData = [
         part of this site's build process.
       </p>
 
-      <h2 class="section-heading">Known limitations</h2>
+      <h2 class="section-heading">How pages are tested</h2>
       <p>
-        As new calculators and pages are added, each is checked against the measures above before
-        publication, but accessibility is an ongoing process rather than a one-time checkbox. If you
-        find something that doesn't work with your assistive technology, please tell us — see below.
+        Every build runs axe-core, an open-source accessibility checker, over every HTML page on the
+        site. The most recent run checked 199 pages and found no violations. A build with a
+        violation is fixed before it is published.
+      </p>
+      <p>
+        Automated checks have limits. This one runs in a simulated browser with no screen layout,
+        so it cannot fully judge color contrast, zoom or reflow. Contrast was checked by hand
+        against the site's small, fixed color palette, and layouts are written to reflow rather
+        than scroll sideways. Automated tools also miss problems a person would notice, such as a
+        confusing reading order, which is why reports from readers matter.
+      </p>
+
+      <h2 class="section-heading">Known limitations</h2>
+      <ul>
+        <li><strong>PDF forms are not tagged.</strong> The free forms are fillable PDFs, but they are not tagged for screen readers. To make up for that, every form's page lists each field, row and checklist item from the PDF as ordinary text, under "What the form asks for". If you need a form in another format, ask through the contact page.</li>
+        <li><strong>Wide tables.</strong> Some comparison tables are wider than a phone screen. They scroll sideways inside their own box, which can take focus with the keyboard, and the page itself does not scroll sideways.</li>
+        <li><strong>New pages.</strong> Each new calculator and page goes through the same checks before it is published, but accessibility is ongoing work, not a box ticked once.</li>
+      </ul>
+
+      <h2 class="section-heading">Calculators</h2>
+      <p>
+        The calculators need no sign-in and have no time limits. They have no CAPTCHA, and what you
+        type stays in your browser. When you press calculate, focus moves to the result heading, so
+        a screen reader announces the result without you having to hunt for it.
       </p>
 
       <h2 class="section-heading">Report a problem</h2>
@@ -61,5 +85,6 @@ const structuredData = [
         issues promptly.
       </p>
     </div>
+    <PolicyLinks current="/accessibility/" />
   </div>
 </BaseLayout>

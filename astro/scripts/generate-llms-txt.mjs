@@ -18,13 +18,15 @@ async function pageInfo(route) {
   const html = await readFile(join(dist, route, "index.html"), "utf-8");
   const title = decode(html.match(/<title>([^<]*)/)?.[1] ?? route).replace(/ \| FairClaimCalculator$/, "");
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+  // Pages kept out of search (noindex) and redirect stubs stay out of llms.txt.
+  if (/<meta name="robots" content="[^"]*noindex/.test(html) || /http-equiv="refresh"/.test(html)) return null;
   return `- [${title}](${SITE}/${route}/): ${description}`;
 }
 
 async function section(dir) {
   const entries = await readdir(join(dist, dir), { withFileTypes: true });
   const routes = entries.filter((e) => e.isDirectory()).map((e) => `${dir}/${e.name}`).sort();
-  return Promise.all(routes.map(pageInfo));
+  return (await Promise.all(routes.map(pageInfo))).filter(Boolean);
 }
 
 const lines = [

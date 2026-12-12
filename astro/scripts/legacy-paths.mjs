@@ -31,6 +31,10 @@ export const REDIRECT_STUBS = [
   { oldFile: "claim-letter-builder/index.html", newPath: "/calculators/claim-letter-builder/" },
   // Retired in July 2026, then given a real equivalent on 2026-10-29.
   { oldFile: "articles/what-to-do-after-a-car-accident.html", newPath: "/guides/claim-process/what-to-do-after-a-car-accident/" },
+  // Merged 2026-12-10 (Phase 0 audit, research/00-audit-2026-12-10.md §2b):
+  // two thin guides that competed with a sibling for the same search.
+  { oldFile: "guides/total-loss/common-valuation-report-errors/index.html", newPath: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
+  { oldFile: "guides/diminished-value/inherent-vs-repair-related-diminished-value/index.html", newPath: "/guides/diminished-value/what-is-diminished-value/" },
 ];
 
 // Old personal-injury-era URLs that have no new equivalent (out of scope —

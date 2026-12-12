@@ -19,9 +19,10 @@
 export const SALVAGE_VALUE_CONFIG = {
   version: "1.0",
   effectiveDate: "2026-08-08",
-  reviewedDate: "2026-08-08",
+  reviewedDate: "2026-12-12",
   sources: [
-    'Wikipedia, "Salvage title" — general overview of owner-retained salvage and branded titles; branding criteria differ by state and should be confirmed with your state DMV.',
+    "Texas Department of Motor Vehicles, \"Salvage Vehicles\" — NMVTIS title brands including Owner Retained; a salvage vehicle must be rebuilt and inspected before road use. Branding rules differ by state; confirm with your state's motor vehicle agency.",
+    "California DMV, Vehicle Industry Registration Procedures Manual 19.045, Notice of Retention by Owner (VC §11515) — the insurer notifies DMV and the owner applies for a salvage certificate within 10 days of settlement.",
     "New York State Department of Financial Services, OGC Opinion No. 00-02-07: Salvage Vehicle Branding — a real regulator opinion letter on salvage-title branding.",
   ],
   /** Matches the 20% possible-outlier heuristic already used in the

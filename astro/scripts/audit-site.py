@@ -19,6 +19,11 @@ SITE = "https://www.fairclaimcalculator.com"
 # Legal pages are linked from the footer on every page; that is their normal
 # home, so they are exempt from the body-link orphan check (reported in warns).
 FOOTER_ONLY = {"/privacy/", "/terms/", "/accessibility/", "/disclaimer/", "/advertising-disclosure/"}
+# Legal, policy and contact pages: they don't target a search and their
+# length is set by what they need to say, so the 700-word content rule does
+# not apply. They are still listed (policy_pages_short) so they stay visible.
+POLICY_PAGES = {"/privacy/", "/terms/", "/accessibility/", "/disclaimer/", "/advertising-disclosure/",
+                "/corrections/", "/editorial-policy/", "/contact/"}
 PLACEHOLDER = re.compile(r"\b(TODO|TBD|lorem ipsum|FIXME|XXX)\b", re.I)
 
 
@@ -137,7 +142,7 @@ def main():
     warns = {
         "dup_titles": dup("title"),
         "desc_under_110": [(u, r["desc_len"]) for u, r in idx.items() if r["desc_len"] < 110],
-        "thin_lt700": [(u, r["words"]) for u, r in idx.items() if r["words"] < 700],
+        "thin_lt700": [(u, r["words"]) for u, r in idx.items() if r["words"] < 700 and u not in POLICY_PAGES],
         "in_lt4": [(u, r["in"]) for u, r in idx.items() if r["in"] < 4],
         "footer_only_pages": [(u, r["in"]) for u, r in idx.items() if u in FOOTER_ONLY and r["in"] < 3],
         "out_lt3": [(u, r["out"]) for u, r in idx.items() if r["out"] < 3],
@@ -164,6 +169,8 @@ def main():
             best = max((difflib.SequenceMatcher(None, a, texts[v].split(), autojunk=False).ratio(), v)
                        for v in grp if v != u)
             print(f"{best[0]:.2f} {u} ~ {best[1]}")
+    print("info policy_pages_short (exempt from thin_lt700): "
+          + ", ".join(f"{u} {r['words']}" for u, r in sorted(idx.items()) if u in POLICY_PAGES and r["words"] < 700))
     print(f"pages {len(rows)} | live {len(live)} | indexable {len(idx)} | noindex {len(live)-len(idx)} | redirects {sum(r['redirect'] for r in rows.values())}")
     bad = False
     for k, v in fails.items():

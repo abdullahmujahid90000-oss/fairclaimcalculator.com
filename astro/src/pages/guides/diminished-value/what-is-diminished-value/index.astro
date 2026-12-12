@@ -1,84 +1,153 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "What Is Diminished Value? Car Value Lost After a Repair";
 const description =
-  "Diminished value is the drop in a repaired vehicle's resale value from having an accident on its history, even after a quality repair.";
+  "Diminished value is the resale value a car loses after an accident, even after a good repair. Inherent vs repair-related value loss, with a worked example.";
 const path = "/guides/diminished-value/what-is-diminished-value/";
+
+const faqs: FaqItem[] = [
+  {
+    question: "Can I claim diminished value from my own insurer?",
+    answer:
+      "It depends on your state. Claims against the at-fault driver's insurer (third-party) are widely recognized. Claims against your own insurer (first-party) are not: Georgia's Supreme Court allowed them in Mabry (2001), while Florida, Texas and California courts reached the opposite result under standard policy language. See the state-by-state guide.",
+  },
+  {
+    question: "Is the 17c formula the official way to calculate diminished value?",
+    answer:
+      "No. It is a commonly used convention. Georgia's insurance regulator stated in Directive 08-P&C-2 (2008) that no specific calculation method has been approved as determinative of diminished value. Treat it as a baseline and back it with market evidence.",
+  },
+  {
+    question: "Does a car lose value if the accident is not on its history report?",
+    answer:
+      "Inherent diminished value comes from buyers knowing about the accident, so it is largest when a history report shows it. Repair-related diminished value can exist either way, because it comes from the condition of the car itself.",
+  },
+  {
+    question: "What evidence do I need?",
+    answer:
+      "For inherent diminished value: comparable listings or sales of the same model with and without accident history. For repair-related diminished value: an inspection or appraisal that documents what falls short of factory standard, such as aftermarket parts or paint mismatch.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="What Is Diminished Value?"
+  h1="What Is Diminished Value? Inherent vs Repair-Related"
   cluster={{ name: "Diminished Value", href: "/guides/diminished-value/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="Diminished value (DV) is the idea that a vehicle is worth less after being in an accident and repaired — even if the repair is perfect — simply because buyers pay less for a car with an accident on its record."
+  reviewedDate="2026-12-10"
+  summary="Diminished value (DV) is the resale value a car loses because it has been in an accident and repaired. Even a perfect repair leaves some, because buyers pay less for a car with an accident on its history. A poor repair adds more on top."
   sources={[
-    "General concept explanation; the specific 17c-style formula and its origin are covered in a separate guide with its own primary sources — see below.",
+    '<em>State Farm Mut. Auto. Ins. Co. v. Mabry</em>, 274 Ga. 498 (2001): Georgia Supreme Court holding that first-party coverage includes diminished value.',
+    '<em>Siegle v. Progressive Consumers Ins. Co.</em>, 819 So. 2d 732 (Fla. 2002); <em>American Manufacturers Mutual Insurance Co. v. Schaefer</em>, 124 S.W.3d 154 (Tex. 2003); <em>Ray v. Farmers Ins. Exchange</em>, 200 Cal. App. 3d 1411 (Cal. Ct. App. 1988): courts declining a first-party diminished value obligation under standard policy language.',
+    "Georgia Office of Insurance and Safety Fire Commissioner, Directive 08-P&amp;C-2 (December 2008): no specific diminished value calculation method has been approved as determinative.",
+    "The split between inherent and repair-related diminished value is a common distinction in claims and appraisal practice, not a legal definition; courts and policies may use other terms.",
   ]}
   relatedLinks={[
-    { label: "Diminished Value Baseline calculator", href: "/calculators/diminished-value-baseline/" },
-    { label: "Inherent vs. Repair-Related Diminished Value", href: "/guides/diminished-value/inherent-vs-repair-related-diminished-value/" },
-    { label: "The 17c Formula's Real History, Calculation, and Limits", href: "/guides/diminished-value/the-17c-formula-history-calculation-and-limits/" },
-    { label: "Does Your State Allow a First-Party Diminished Value Claim?", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
-    { label: "Diminished Value vs. Total Loss: Which Claim Do I Have?", href: "/guides/claim-process/diminished-value-vs-total-loss-which-claim/" },
-    { label: "Diminished value on a leased vehicle", href: "/guides/diminished-value/leased-vehicle-diminished-value/" },
+    { label: "Diminished value calculator", href: "/calculators/diminished-value-baseline/" },
+    { label: "The 17c formula: history, calculation and limits", href: "/guides/diminished-value/the-17c-formula-history-calculation-and-limits/" },
+    { label: "Diminished value by state: first-party vs third-party", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
+    { label: "How to prove diminished value with market evidence", href: "/guides/diminished-value/building-diminished-value-market-evidence/" },
+    { label: "Diminished value vs total loss: which claim do I have?", href: "/guides/claim-process/diminished-value-vs-total-loss-which-claim/" },
+    { label: "Diminished value on a leased car", href: "/guides/diminished-value/leased-vehicle-diminished-value/" },
     { label: "Diminished value claim letter template", href: "/forms/diminished-value-claim-letter/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
   <h2>The basic idea</h2>
   <p>
-    Two identical cars, same year/mileage/trim — except one has a clean title history and one has
-    an accident and repair on its vehicle-history report (Carfax, AutoCheck, etc.). Buyers and
-    dealers routinely pay less for the second one, even when the repair was done perfectly. That
-    gap is diminished value.
+    Take two cars of the same year, mileage and trim. One has a clean history; the other has an
+    accident and repair on its vehicle history report (Carfax, AutoCheck and similar). Buyers and
+    dealers usually pay less for the second one, even when the repair was done well. That gap is
+    diminished value.
   </p>
 
-  <h2>Two different kinds of DV</h2>
+  <h2 id="types">Inherent vs repair-related diminished value</h2>
   <p>
-    "Diminished value" gets used loosely, but it actually describes two different situations — see
-    <a href="/guides/diminished-value/inherent-vs-repair-related-diminished-value/">Inherent vs.
-    Repair-Related Diminished Value</a> for the full distinction. In short: <strong>inherent DV</strong>
-    is the value lost just from having an accident on the record, regardless of repair quality.
-    <strong>Repair-related DV</strong> is additional value lost from a repair that was incomplete,
-    used non-OEM parts, or wasn't done to the vehicle's original standard.
+    The term is used loosely, but it covers two different losses with different causes and
+    different evidence.
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Inherent vs repair-related diminished value (scrolls sideways on small screens)">
+    <table>
+      <caption>The two kinds of diminished value</caption>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Inherent</th><th scope="col">Repair-related</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Cause</th><td>The accident is now part of the car's history</td><td>How the repair was done</td></tr>
+        <tr><th scope="row">Exists after a perfect repair?</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Typical examples</th><td>Accident listed on a history report; buyers discount for it</td><td>Aftermarket instead of original (OEM) parts; frame not restored to factory specification; paint mismatch; uneven panel gaps; unresolved warning lights</td></tr>
+        <tr><th scope="row">Evidence</th><td>Prices of the same model with and without accident history</td><td>An inspection or appraisal documenting what falls short of factory standard</td></tr>
+        <tr><th scope="row">What the 17c formula estimates</th><td>This one</td><td>Not this one</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If the repair itself is the problem, you may also be able to ask the insurer or shop to fix it
+    (a supplement or re-repair) instead of, or as well as, claiming the lost value. A car that
+    cannot be repaired to standard at a sensible cost may be a total loss instead; see
+    <a href="/guides/claim-process/diminished-value-vs-total-loss-which-claim/">diminished value vs total loss</a>.
   </p>
 
-  <h2>Two ways to think about measuring it</h2>
-  <p>
-    There are two genuinely different approaches, and this site deliberately keeps them
-    separate rather than blending them into one number:
-  </p>
+  <h2>Two ways to measure it</h2>
+  <p>This site keeps the two approaches separate and never blends them into one number.</p>
   <ul>
     <li>
-      <strong>A disclosed formula baseline</strong> — a transparent, published calculation (the
-      "17c-style" formula) that starts from your car's pre-accident value and applies fixed
-      percentage caps and multipliers for damage severity and mileage. See
-      <a href="/guides/diminished-value/the-17c-formula-history-calculation-and-limits/">the 17c
-      formula guide</a> for its real origin and limits.
+      <strong>A disclosed formula baseline.</strong> The "17c" formula starts from the car's
+      pre-accident value, caps diminished value at 10% of it, then multiplies by factors for damage
+      severity and mileage. See <a href="/guides/diminished-value/the-17c-formula-history-calculation-and-limits/">the
+      17c formula guide</a> for where it came from and its limits.
     </li>
     <li>
-      <strong>Real market evidence</strong> — actual sale prices of comparable clean-title vs.
-      accident-history vehicles, which shows what buyers in your specific market actually pay for
-      the difference. See
-      <a href="/guides/diminished-value/building-diminished-value-market-evidence/">building market
-      evidence</a>.
+      <strong>Market evidence.</strong> Real prices of comparable cars with and without accident
+      history in your area, which show what buyers actually pay for the difference. See
+      <a href="/guides/diminished-value/building-diminished-value-market-evidence/">building market evidence</a>.
     </li>
   </ul>
+
+  <h2>Worked example: one accident, both kinds of loss</h2>
+  <p>
+    The figures are invented to show the arithmetic. A car worth $24,000 before the crash has
+    moderate damage and is repaired with aftermarket bumper and fender parts, leaving a visible
+    paint mismatch.
+  </p>
+  <ol>
+    <li><strong>Inherent, 17c baseline:</strong> 10% cap of $24,000 = $2,400. Moderate damage multiplier 0.50 = $1,200. Mileage multiplier 0.80 = <strong>$960</strong>.</li>
+    <li><strong>Inherent, market evidence:</strong> you find five clean-history listings of the same model averaging $24,300 and four accident-history listings averaging $22,900, a gap of <strong>$1,400</strong>. This disagrees with the formula, which is normal; present both.</li>
+    <li><strong>Repair-related:</strong> an appraiser documents the non-OEM parts and paint mismatch and estimates the cost of putting them right. That is a separate item, backed by the inspection report, not by either figure above.</li>
+  </ol>
   <div class="limits-note">
-    <strong>Why we never average these two numbers:</strong> the formula baseline and real market
-    evidence measure different things and can disagree significantly. Averaging them would produce
-    a number that represents neither — the
-    <a href="/calculators/diminished-value-baseline/">Diminished Value Baseline calculator</a> always
-    shows both, side by side, never combined.
+    <strong>Why we never average the formula and the market figure:</strong> they measure different
+    things, and an average of $960 and $1,400 represents neither. The
+    <a href="/calculators/diminished-value-baseline/">diminished value calculator</a> shows both
+    side by side.
   </div>
+
+  <h2>Who pays: first-party vs third-party</h2>
+  <p>
+    Claiming from the at-fault driver's insurer (third-party) is the usual route. Claiming from your
+    own insurer (first-party) depends on your state: Georgia's Supreme Court allowed it in
+    <em>Mabry</em> (2001), while courts in Florida, Texas and California declined to read it into
+    standard policy language. Check your state in
+    <a href="/guides/diminished-value/state-laws-first-party-diminished-value-claims/">diminished value by state</a>,
+    then put the claim in writing with the
+    <a href="/forms/diminished-value-claim-letter/">diminished value claim letter</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you whether your state recognizes first-party diminished-value claims (some do
-    not, or limit them significantly), or what your specific vehicle's diminished value actually is.
-    Both depend on your state's law and real market evidence for your car.
+    It cannot tell you what your car's diminished value is, whether your repair has a quality
+    problem (only an inspection can show that), or whether your policy and state allow a
+    first-party claim. Those depend on market evidence for your car, an inspection, and your
+    state's law and policy wording.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

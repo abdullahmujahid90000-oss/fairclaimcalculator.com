@@ -1,4 +1,8 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { AUTHOR } from "@lib/site/author";
 
@@ -69,12 +73,15 @@ const structuredData = [
     description: "Free tools and guides for U.S. drivers handling a car insurance claim: total loss, payouts, diminished value and claim tracking.",
   },
 ];
+const hubFaqs = HUB_FAQS["/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">Free for U.S. drivers · all 50 states</p>
       <h1>Free car insurance claim calculators, with every step shown</h1>
+      <PageDate date="2026-11-16" label="Last updated" />
       <p class="hero-lead">
         Dealing with a totaled or damaged car? Find out where you stand in minutes: whether your car
         is totaled, what the insurer should pay, and what to say if the offer is wrong. No sign-up,
@@ -178,6 +185,9 @@ const structuredData = [
       <a href="/disclaimer/">full disclaimer</a>.
     </div>
   </section>
+  <div class="container">
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
+  </div>
 </BaseLayout>
 
 <style>

@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import FaqSection from "@components/FaqSection.astro";
 import { STEPS } from "@lib/tracker/claim-tracker";
@@ -62,6 +63,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / My Claim</p>
     <h1 class="page-title">My Claim: Your Car Insurance Claim Tracker</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Keep your claim number, adjuster, every call and every email in one place, see what to do
       next, and get reminded when the insurer goes quiet. It saves automatically in this browser.

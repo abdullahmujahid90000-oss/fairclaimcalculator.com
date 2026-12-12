@@ -7,7 +7,7 @@ import re, os
 P = "src/pages/"
 G = "/guides/"
 L = {
- "dv_inherent":  (G+"diminished-value/inherent-vs-repair-related-diminished-value/", "Inherent vs. repair-related diminished value"),
+ "dv_inherent":  (G+"diminished-value/what-is-diminished-value/", "What is diminished value? Inherent vs repair-related"),
  "dv_leased":    (G+"diminished-value/leased-vehicle-diminished-value/", "Diminished value on a leased vehicle"),
  "tl_salestax":  (G+"total-loss/sales-tax-title-fees-on-a-total-loss/", "Sales tax and title fees on a total loss"),
  "tl_retained":  (G+"total-loss/owner-retained-total-loss-and-salvage-titles/", "Keeping a totaled car: owner-retained and salvage titles"),
@@ -24,7 +24,7 @@ L = {
 }
 # source page (relative to src/pages) -> link keys to add
 PLAN = {
- "guides/diminished-value/what-is-diminished-value": ["dv_inherent","dv_leased","f_dvletter"],
+ "guides/diminished-value/what-is-diminished-value": ["dv_leased","f_dvletter"],
  "guides/diminished-value/the-17c-formula-history-calculation-and-limits": ["dv_inherent","f_dvletter"],
  "guides/diminished-value/building-diminished-value-market-evidence": ["dv_inherent","f_dvletter","f_comps"],
  "guides/diminished-value/state-laws-first-party-diminished-value-claims": ["dv_leased","dv_17c","f_dvletter"],
@@ -38,8 +38,7 @@ PLAN = {
  "guides/total-loss/how-insurers-value-a-total-loss-vehicle": ["tl_reading","tl_salestax","tl_retained"],
  "guides/total-loss/how-to-dispute-a-total-loss-valuation": ["tl_reading","tl_salestax","tl_gap","f_dispute","f_comps"],
  "guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price": ["tl_gap","tl_salestax","tl_retained"],
- "guides/total-loss/common-valuation-report-errors": ["tl_reading","f_dispute","tl_salestax"],
- "guides/total-loss/finding-your-own-comparable-vehicles": ["tl_reading","f_comps"],
+  "guides/total-loss/finding-your-own-comparable-vehicles": ["tl_reading","f_comps"],
  "guides/total-loss/reading-your-total-loss-valuation-report": ["tl_gap"],
  "guides/total-loss/state-total-loss-threshold-laws": ["tl_retained","tl_salestax"],
  "guides/total-loss/gap-insurance-loan-lease-after-total-loss": ["tl_retained","tl_salestax"],

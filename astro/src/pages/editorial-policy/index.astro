@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Editorial Policy | FairClaimCalculator";
@@ -21,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Editorial Policy</p>
     <h1 class="page-title">Editorial Policy</h1>
+    <PageDate date="2026-12-12" label="Last updated" />
     <p class="lead">
       This page explains how calculators and guides on this site are researched, written, reviewed,
       and corrected.
@@ -42,6 +45,35 @@ const structuredData = [
         <li>Calculators are built as versioned, tested code. Formula constants, thresholds, and bands are documented with an effective date and a reviewed date, shown on the <a href="/methodology/">methodology page</a> and inside each tool.</li>
       </ul>
 
+      <h2 class="section-heading">Worked examples and invented figures</h2>
+      <p>
+        Most guides and forms include a worked example, because a rule is easier to follow with
+        numbers in it. Where the people, cars, dates or prices in an example are made up, the page
+        says so next to the example. Where an example comes from an official source, such as a
+        state insurance department's own sample settlement, the page credits that source and the
+        figures are checked against it.
+      </p>
+      <p>
+        Where a guide shows a calculator's formula, the table is built from the same settings the
+        calculator uses, so the two cannot quietly drift apart.
+      </p>
+
+      <h2 class="section-heading">When a source can't be found</h2>
+      <p>
+        Sometimes the original document behind a widely repeated claim isn't publicly available.
+        When that happens the page says so plainly. It names what was read instead and labels it
+        as a report rather than the record itself. The guide to the 17c diminished-value formula is
+        an example: the settlement documents behind the formula's origin could not be found, and
+        the guide says that rather than repeating the usual story as fact.
+      </p>
+
+      <h2 class="section-heading">Reviewed and updated dates</h2>
+      <p>
+        Guides and calculators show a "last reviewed" date: the day their sources and figures were
+        last checked. Policy and index pages show a "last updated" date: the day their content last
+        changed. A date is only moved forward when that check or change actually happened.
+      </p>
+
       <h2 class="section-heading">What is never published</h2>
       <ul>
         <li>No fabricated reviews, testimonials, awards, or statistics.</li>
@@ -59,8 +91,9 @@ const structuredData = [
       <h2 class="section-heading">Independence</h2>
       <p>
         This site is not sponsored by, and has no financial relationship with, any insurance company,
-        law firm, or appraisal company. See the <a href="/advertising-disclosure/">advertising
-        disclosure</a> for the site's current (currently nonexistent) revenue model.
+        law firm, or appraisal company. It is funded by Google AdSense display advertising; see the
+        <a href="/advertising-disclosure/">advertising disclosure</a> for where ads may appear and
+        why they cannot influence content.
       </p>
     </div>
 
@@ -68,5 +101,6 @@ const structuredData = [
       <strong>Educational tool, not legal advice.</strong>
       See the <a href="/disclaimer/">full disclaimer</a> for more.
     </div>
+    <PolicyLinks current="/editorial-policy/" />
   </div>
 </BaseLayout>

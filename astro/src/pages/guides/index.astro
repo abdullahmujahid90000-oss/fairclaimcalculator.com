@@ -1,4 +1,8 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { TOPIC_CLUSTERS } from "@lib/seo/topic-clusters";
 import { STATE_THRESHOLDS } from "@lib/calculators/total-loss-threshold";
@@ -24,11 +28,14 @@ const structuredData = [
     ],
   },
 ];
+const hubFaqs = HUB_FAQS["/guides/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Guides</p>
     <h1 class="page-title">Car Insurance Claim Guides</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Guides for U.S. drivers dealing with a car insurance claim for damage to their vehicle: a totaled
       car, a repaired car that is now worth less, a rental, a low offer, or a crash that has to be
@@ -77,6 +84,7 @@ const structuredData = [
       <a href="/editorial-policy/">editorial policy</a>, <a href="/sources/">source register</a>,
       and <a href="/disclaimer/">full disclaimer</a>.
     </div>
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

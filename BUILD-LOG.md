@@ -1453,3 +1453,201 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Still open: Alaska and Hawaii accident pages have 3 inbound links (no
   bordering states); accident-reporting similarity (batch 2); 37 pages without
   a visible reviewed date (batch 7).
+
+### 2026-12-10 — Phase 0 audit with verdicts (LONG-TAIL-MASTER-PROMPT queue step 1)
+
+- Built `main` at `f10fcff6` (`npm ci` was needed: local node_modules lacked
+  `pdf-lib`), ran `audit-site.py --csv` and `--similarity` on both state sets.
+- Every live URL marked Keep / Improve / Merge / Noindex:
+  `research/00-audit-2026-12-10.md` and `.csv`. 55 Keep, 31 Improve, 3 Merge,
+  100 Noindex (52 already noindex).
+- Main finding: 48 of 51 accident-reporting state pages are indexed at
+  0.60–0.81 similarity (median 0.72), above the repo's 0.60 line. Recommended:
+  noindex them now and rewrite in batches. Threshold pages comply (21 indexed,
+  0.49–0.59).
+- Merges: valuation-report errors → reading the valuation report; inherent vs
+  repair DV → what is DV; claim checklist form vs guide (retitle).
+- Gates: all pass (0 broken links, orphans, bad JSON-LD; titles/descriptions in limits).
+- No site files changed in this step.
+
+### 2026-12-10 — Accident-reporting state pages: 48 set to noindex (queue step 2, item 1)
+
+- `src/lib/seo/indexing.mjs`: new `INDEXED_ACCIDENT_REPORTING_STATE_SLUGS`
+  (california, florida, ohio: the three under 0.60 similarity) and
+  `isNoindexAccidentReportingStatePage`; `isNoindexStatePage` covers both state
+  sets. The page template sets `noindex,follow` from it; the sitemap filter
+  uses `isNoindexStatePage`; `generate-llms-txt.mjs` now skips any noindex page.
+- The 48 pages stay live and linked from the hub `/guides/accident-reporting/`
+  (still indexed, 1,557 words). Re-index a state by adding its slug once its
+  rewrite measures under 0.60 with 500+ words.
+- Why: audit `research/00-audit-2026-12-10.md` §2a (median similarity 0.72,
+  15 pages under 400 words): scaled-content risk for Google and AdSense.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; sitemap has only
+  CA/FL/OH of the state set; Texas carries `noindex,follow`, Ohio and the hub
+  do not; llms.txt 51 → 3 accident pages; audit gates all pass (indexable
+  137 → 89, 0 orphans, 0 broken links).
+
+### 2026-12-10 — Two guide merges (queue step 2, item 2)
+
+- `/guides/total-loss/common-valuation-report-errors/` (488 words) merged into
+  `/guides/total-loss/reading-your-total-loss-valuation-report/` (now 1,231
+  words): each of the five report sections is followed by the errors to check
+  in it, plus a worked example (illustrative figures, labelled as such) showing
+  how one wrong trim lowers every comparable car, and 4 FAQs with FAQPage schema.
+  Sources: NH Insurance Department accepted valuation methods; CCC Valuation Glossary.
+- `/guides/diminished-value/inherent-vs-repair-related-diminished-value/` (510)
+  merged into `/guides/diminished-value/what-is-diminished-value/` (now 1,136):
+  inherent vs repair-related comparison table, worked example (17c baseline vs
+  market evidence vs repair-related item, illustrative figures), first-party vs
+  third-party section, 4 FAQs. Sources: Mabry (Ga. 2001), Siegle (Fla. 2002),
+  Schaefer (Tex. 2003), Ray (Cal. 1988), Georgia Directive 08-P&C-2 (all
+  already in the DV state-law and 17c guides).
+- Old URLs: meta-refresh + canonical redirect stubs (`legacy-paths.mjs`,
+  generated into the git-ignored `public/guides/`). Internal links repointed in
+  6 pages, `downloads.ts`, `topic-clusters.ts` and `add-related-links.py`.
+  `generate-llms-txt.mjs` now also skips redirect stubs.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass
+  (0 broken links, 0 orphans; indexable 89 → 87, redirects 10 → 12); old URLs
+  absent from sitemap and llms.txt; axe 0 violations (one empty table header
+  fixed on the DV guide).
+
+### 2026-12-12 — Trust pages: About, Contact, Terms, Editorial Policy (queue step 2, item 3)
+
+- `/about/` 292 → 703 words: who the site is for, how a page is made (one
+  question per page, primary sources, worked example, tested calculators,
+  reviewed dates and change tracker, public corrections), privacy (calculators
+  run in the browser, no account), funding, and how to get in touch. New
+  description. No bio, credentials or profiles invented: `author.ts` fields
+  stay empty until the owner supplies real ones (owner task 6).
+- `/contact/` 139 → 412 words: what we can and cannot help with, what to
+  include, a warning not to email claim or policy numbers, how reports are
+  handled, and where to get help with a claim (insurer, state insurance
+  department via the NAIC directory already cited in the complaint guide,
+  appraiser or attorney). Title and description rewritten (description 103 → 153).
+- `/terms/` description 91 → 157 characters.
+- `/editorial-policy/` said the revenue model was "currently nonexistent",
+  contradicting About and the advertising disclosure (AdSense). Now consistent.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  0 descriptions under 110 characters; axe 0 violations on 199 pages.
+
+### 2026-12-12 — Thin guides batch 1 (queue step 2, item 4)
+
+- `/guides/claim-process/first-party-vs-third-party-auto-claims/` 530 → 1,292
+  words: which claim to file, a table of the NAIC Model 902 deadlines (15-day
+  acknowledgment, 21-day decision, 45-day status letters, 30-day payment,
+  statute-of-limitations notice) with section numbers, deductible recovery
+  through subrogation with a worked example, no steering third-party claimants
+  (8B), 4 FAQs.
+- `/guides/diminished-value/building-diminished-value-market-evidence/` 549 →
+  1,168: why proof is needed (WA OIC), matching rules table, median comparison
+  worked example consistent with the calculator (minimum 2 per group), weak-spot
+  checks, evidence packet, 4 FAQs.
+- `/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/`
+  559 → 1,275: route table (letter, appraisal, complaint, attorney), appraisal
+  steps from Washington's new required clause, Model 902 right of recourse
+  (8A(2)(e)) and 7H/7D notices, cost-benefit worked example, 4 FAQs.
+- New primary sources, each read at the source: NAIC Model Regulation 902
+  (text extracted from the official PDF); RCW 48.18.620 (official text, 2025 c
+  394 s 1, policies issued or renewed on or after 2026-01-01); Washington OIC
+  "Filing an auto insurance claim" (deductible recovery, diminished value).
+  Existing sources reused: Georgia Directive 08-P&C-2; N.C. Gen. Stat.
+  § 20-279.21(d)(1). Worked-example figures are invented and labelled.
+- Not used: California DOI auto guide pages (URLs now redirect to an unrelated
+  page); a Maryland DV advisory PDF (returned 403).
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  axe 0 violations on 199 pages. SOURCE-REGISTER.md entries 12–14 updated.
+
+### 2026-12-12 — Thin guides batch 2 (queue step 2, item 4)
+
+- `/guides/total-loss/owner-retained-total-loss-and-salvage-titles/` 565 →
+  1,232 words: salvage deduction and how to challenge it (Model 902 §8A(3)),
+  keep-vs-surrender worked example table, step-by-step title process
+  (California 10-day salvage certificate, NMVTIS reporting, Texas "Owner
+  Retained" brand and rebuild-and-inspect rule), title types, 4 FAQs.
+  Wikipedia source replaced by primary sources.
+- `/guides/total-loss/finding-your-own-comparable-vehicles/` 591 → 1,159:
+  what "comparable" means under Model 902 §8A (local market, 90 days, then
+  proximate areas, then dealer quotes), 5-step search method, strong/weak
+  table, worked example with five listings, 4 FAQs.
+- `/guides/total-loss/how-to-dispute-a-total-loss-valuation/` 636 → 1,198:
+  6-point check list incl. taxes and fees, specific-request wording, worked
+  example of two documented corrections, escalation ladder (35-day right of
+  recourse, appraisal, complaint, attorney), loans and GAP, 4 FAQs.
+- New primary sources read at the source: 28 C.F.R. § 25.55 (eCFR API);
+  California DMV VIRPM 19.045; Texas DMV Salvage Vehicles page. Reused: NAIC
+  Model 902, RCW 48.18.620, NY DFS OGC 00-02-07. SOURCE-REGISTER entries 3, 7, 8 updated.
+- Salvage value calculator: Wikipedia source replaced by the Texas and
+  California DMV pages above; reviewed date 2026-12-12 (also on /sources/).
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  axe 0 violations on 199 pages.
+
+### 2026-12-12 — Thin guides batch 3 (queue step 2, item 5)
+
+- `/guides/total-loss/sales-tax-title-fees-on-a-total-loss/` 650 → 1,180
+  words: why tax and fees belong in the settlement (Model 902 §8A,
+  first-party); four-state table (California 10 CCR 2695.8, Georgia rule
+  120-2-52-.06 and Directive 22-EX-2, Washington OIC, Texas Comptroller);
+  Washington OIC's own worked example as a settlement sheet; 5-step check;
+  4 FAQs. Removed the unverified "two-thirds of states" claim.
+- `/guides/diminished-value/the-17c-formula-history-calculation-and-limits/`
+  691 → 1,073: history from the Mabry opinion itself and the 2008
+  directive; multiplier tables rendered from `DV_CONFIG` (cannot drift from
+  the calculator); three worked examples; limits; 4 FAQs.
+- Diminished value calculator: Mabry opinion added to sources; reviewed date
+  2026-12-12.
+- Model 902 §8A scope fixed on the dispute and comparables guides: it is
+  written for first-party total losses.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
+  pass; example figures checked in the built HTML ($2,400, $720, $0;
+  $16,169.75 matches the OIC page); axe 0 violations on 199 pages.
+
+## 2026-12-12 — Forms batch 1 and two calculator reviews
+
+- The form template (`/forms/[slug]/`) now takes optional `sections`,
+  `example` (a filled-in table, labelled invented), `sources` and a per-page
+  `reviewed` date. The DigitalDocument `dateModified` uses that date.
+- Claim communication log: California deadlines (10 CCR 2695.5(b), (e);
+  2695.7(b), (c)(1)), how to write the "what was said" column, a 6-row
+  example, 1 new FAQ.
+- Comparable vehicles worksheet: California's comparable rule
+  (10 CCR 2695.8(b)(1)), how to turn the list into a number, a worked
+  example (average $20,882 vs $19,400), 1 new FAQ.
+- Rental and loss-of-use log: own policy vs at-fault insurer, days that are
+  easy to miss, a worked example ($1,535.70; $1,120 covered at $40/day),
+  1 new FAQ.
+- Insurance complaint worksheet: the 21-day rule for answering the
+  department (10 CCR 2695.5(a)), CDI's online-filing note, an example
+  timeline, 1 new FAQ.
+- Sales tax and title fee estimator and Total-Loss Offer Audit: reviewed
+  2026-12-12, California § 2695.8(b) added as a source.
+- Not done: the Penal Code 632 page (call recording) was blocked to bots,
+  so the recording FAQ was left as it was, with no statute cited.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
+  pass, thin pages 42 → 38; example figures checked in the built HTML;
+  axe 0 violations on 199 pages.
+
+## 2026-12-12 — Clearing audit warnings
+
+- New `PageDate` component: a visible "Last reviewed" (calculators, from
+  their config) or "Last updated" (policy and hub pages, from the date their
+  content last changed) line on 29 pages. no_last_reviewed 37 → 0.
+- New `PolicyLinks` block in the body of the nine policy pages. in_lt4,
+  footer_only_pages and out_lt3 all → 0.
+- Corrections page now has a real log (three corrections from this month);
+  accessibility and editorial policy pages expanded with what the site
+  actually does (axe on every page, untagged PDFs, invented-figure labels).
+- `audit-site.py`: legal, policy and contact pages (POLICY_PAGES) are
+  reported on an info line instead of thin_lt700; their length is set by
+  what they need to say.
+- Forms: the remaining four (dispute letter, DV letter, checklist,
+  accident worksheet) expanded with sources and examples. All 8 forms > 700.
+- Calculators: `WorkedExample` component; sales tax (Washington OIC's own
+  example), loss of use, salvage and gap examples computed at build time by
+  each calculator's function. All 4 > 700.
+- Hubs: `hub-faqs.ts` with short FAQs (and FAQPage schema) on the home page
+  and seven hub pages. All > 700.
+- thin_lt700 42 → 14. Left: 11 threshold state pages and 3 accident-reporting
+  state pages, which need state-specific facts read from each statute.
+- Verified each step: 221/221 tests, typecheck 0 errors, build OK, gates
+  all 0, axe 0 violations on 199 pages.
+

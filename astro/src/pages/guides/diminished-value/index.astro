@@ -1,4 +1,8 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
 import { clusterHubSchema } from "@lib/seo/hub-schema";
@@ -20,11 +24,14 @@ const structuredData = [
   },
   clusterHubSchema("diminished-value", "Diminished value guides", description, path),
 ];
+const hubFaqs = HUB_FAQS["/guides/diminished-value/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Diminished value</p>
     <h1 class="page-title">Diminished Value Guides</h1>
+    <PageDate date="2026-12-10" label="Last updated" />
     <p class="lead">
       Diminished value is the drop in what your car is worth because it now has an accident on its
       history, even after a good repair. These guides explain who can claim it, how it is estimated
@@ -35,10 +42,8 @@ const structuredData = [
     <ul class="start-list">
       <li>
         <strong>New to the idea?</strong> Start with
-        {" "}<a href="/guides/diminished-value/what-is-diminished-value/">what diminished value is</a>, then
-        the difference between
-        {" "}<a href="/guides/diminished-value/inherent-vs-repair-related-diminished-value/">inherent and
-        repair-related loss</a>.
+        {" "}<a href="/guides/diminished-value/what-is-diminished-value/">what diminished value is</a>, which also
+        explains the difference between inherent and repair-related loss.
       </li>
       <li>
         <strong>Want a number?</strong> The <a href="/calculators/diminished-value-baseline/">diminished value
@@ -67,6 +72,7 @@ const structuredData = [
     </p>
 
     <ClusterHubList clusterId="diminished-value" />
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

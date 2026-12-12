@@ -1,0 +1,36 @@
+---
+/**
+ * A worked example on a calculator page. Pages compute the figures at build
+ * time with the calculator's own function, so the example can't drift from
+ * what the tool does.
+ */
+interface Props {
+  heading?: string;
+  intro: string;
+  caption: string;
+  rows: [string, string, string][];
+  note: string;
+}
+const { heading = "A worked example", intro, caption, rows, note } = Astro.props;
+---
+<section class="worked-example">
+  <h2>{heading}</h2>
+  <p>{intro}</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={caption}>
+    <table>
+      <caption>{caption}</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">How it's worked out</th></tr></thead>
+      <tbody>{rows.map(([label, amount, how]) => <tr><td>{label}</td><td>{amount}</td><td>{how}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="example-note">{note}</p>
+</section>
+
+<style>
+  .worked-example { margin: 28px 0; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+  th, td { border: 1px solid var(--color-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .example-note { font-size: 0.85rem; color: var(--color-text-muted); }
+</style>

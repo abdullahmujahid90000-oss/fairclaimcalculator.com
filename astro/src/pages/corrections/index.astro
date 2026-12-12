@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Corrections | FairClaimCalculator";
@@ -21,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Corrections</p>
     <h1 class="page-title">Corrections</h1>
+    <PageDate date="2026-12-12" label="Last updated" />
     <p class="lead">
       If a calculator's arithmetic, a formula constant, or a factual statement on this site is
       wrong, we want to know and fix it.
@@ -41,10 +44,54 @@ const structuredData = [
         <li>Substantive corrections (anything affecting arithmetic, a formula constant, or a legal/factual claim) are logged below with a plain description of what changed and why.</li>
       </ul>
 
+      <h2 class="section-heading">What counts as a correction</h2>
+      <p>
+        A correction is a change to something that was wrong when it was published: a number, a
+        rule, a source, or a statement that went further than its source. Routine updates, such as
+        a new reviewed date, a rewritten paragraph or an added example, are not corrections and are
+        not logged here. If you are unsure which one you have found, report it anyway.
+      </p>
+
+      <h2 class="section-heading">How a report is checked</h2>
+      <ol>
+        <li>The page or calculator result you named is reproduced exactly as you describe it.</li>
+        <li>For a legal or factual statement, the cited source is read again in full, not a summary of it. If you name a different source, that one is read too.</li>
+        <li>For a calculator, the inputs are run through the same code the site uses, and the automated tests that cover that calculator are checked. A confirmed arithmetic error gets a new test so it cannot come back.</li>
+        <li>If the statement was right, you get an explanation with the source. If it was wrong, the page is fixed and the change is logged below.</li>
+      </ol>
+      <p>
+        Results are not changed because an insurer or a reader disagrees with them. They are
+        changed when a source or the arithmetic shows they are wrong.
+      </p>
+
       <h2 class="section-heading">Correction log</h2>
-      <div class="notice">
-        No corrections have been logged yet. This log will list the date, page, and a plain-language
-        description of each substantive correction once one occurs.
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Correction log">
+        <table>
+          <caption>Substantive corrections, newest first</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Page</th><th scope="col">What was wrong</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-12-12</td>
+              <td><a href="/guides/total-loss/sales-tax-title-fees-on-a-total-loss/">Sales tax and title fees on a total loss</a></td>
+              <td>The sources said "roughly two-thirds of states" require sales tax to be paid, "typically only after proof of a replacement purchase." That figure came from secondary sources and could not be traced to an official one, and California's rule pays tax whether or not you buy a replacement.</td>
+              <td>The claim was removed. The guide now gives the actual rules of four states, each read at the official source.</td>
+            </tr>
+            <tr>
+              <td>2026-12-12</td>
+              <td><a href="/calculators/salvage-value/">Salvage value calculator</a></td>
+              <td>The salvage-title source was a Wikipedia article, not a primary source.</td>
+              <td>Replaced with the Texas and California DMV pages on salvage titles.</td>
+            </tr>
+            <tr>
+              <td>2026-12-12</td>
+              <td><a href="/guides/total-loss/how-to-dispute-a-total-loss-valuation/">Disputing a total-loss valuation</a> and <a href="/guides/total-loss/finding-your-own-comparable-vehicles/">finding comparables</a></td>
+              <td>The national model regulation on total-loss valuations was described without saying it is written for claims under your own policy.</td>
+              <td>Both guides now say it covers first-party claims only.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -53,5 +100,13 @@ const structuredData = [
       Reporting a correction does not create any professional or legal relationship. See the
       <a href="/disclaimer/">full disclaimer</a>.
     </div>
+    <PolicyLinks current="/corrections/" />
   </div>
 </BaseLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+  th, td { border: 1px solid var(--color-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+</style>

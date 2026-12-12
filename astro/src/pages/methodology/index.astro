@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { SETTLEMENT_BREAKDOWN_CONFIG } from "@lib/calculators/settlement-breakdown";
 import { TOTAL_LOSS_AUDIT_CONFIG } from "@lib/calculators/total-loss-audit";
@@ -72,6 +73,7 @@ const tools = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Methodology</p>
     <h1 class="page-title">How the Calculators Work</h1>
+    <PageDate date="2026-11-20" label="Last updated" />
     <p class="lead">
       Every calculator is a small, versioned piece of arithmetic. This page explains what each one
       computes, what it is reviewed against, and what it deliberately leaves for you to verify.

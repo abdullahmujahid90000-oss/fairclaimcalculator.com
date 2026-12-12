@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import { isNoindexThresholdStatePage } from "./src/lib/seo/indexing.mjs";
+import { isNoindexStatePage } from "./src/lib/seo/indexing.mjs";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -55,7 +55,7 @@ export default defineConfig({
     sitemap({
       // Never list the error page, and never list a route that isn't
       // finished — noindex pages must not appear in the sitemap either.
-      filter: (page) => !page.includes("/404") && !isNoindexThresholdStatePage(page),
+      filter: (page) => !page.includes("/404") && !isNoindexStatePage(page),
       serialize(item) {
         item.lastmod = pageDateModified(item.url) ?? siteLastModified;
         return item;

@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { SETTLEMENT_BREAKDOWN_CONFIG } from "@lib/calculators/settlement-breakdown";
 import { TOTAL_LOSS_AUDIT_CONFIG } from "@lib/calculators/total-loss-audit";
@@ -45,6 +46,7 @@ const groups = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Sources</p>
     <h1 class="page-title">Source Register</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Every source actually relied on for a calculator's arithmetic or a guide's factual claims is
       listed here, grouped by the page that cites it. See the <a href="/editorial-policy/">editorial
