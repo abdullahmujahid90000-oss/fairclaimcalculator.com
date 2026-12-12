@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
 import { clusterHubSchema } from "@lib/seo/hub-schema";
@@ -25,6 +26,7 @@ const structuredData = [
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Totaled cars</p>
     <h1 class="page-title">Totaled Car Guides</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       When an insurer says your car is a total loss, three questions follow: was it really totaled,
       is the offer fair, and what happens to the loan and the car itself? Everything on this page

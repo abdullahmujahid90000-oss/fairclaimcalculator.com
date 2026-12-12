@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ErrorSummary from "@components/ErrorSummary.astro";
 
@@ -22,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Check My Offer</p>
     <h1 class="page-title">Find the Right Tool for Your Situation</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Answer two routing questions — no claim number, VIN, name, or financial details. This page
       recommends where to start; it does not evaluate your claim.

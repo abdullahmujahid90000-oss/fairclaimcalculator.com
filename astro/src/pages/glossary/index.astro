@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Car Insurance Claim Terms: Glossary of Definitions";
@@ -150,6 +151,7 @@ const terms: Term[] = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Glossary</p>
     <h1 class="page-title">Claim Terms Glossary</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Plain-language definitions of the terms used across this site's calculators and guides — each
       one links back to where it's used in context. This is a reference page, not legal advice.

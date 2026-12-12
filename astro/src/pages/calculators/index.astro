@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import CalculatorCard from "@components/CalculatorCard.astro";
 
@@ -22,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Calculators</p>
     <h1 class="page-title">Ten Free Auto Claim Calculators</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Free calculators for U.S. drivers with a car insurance claim. Each one answers a single
       question, runs entirely in your browser and shows every step of its math, so you can check the

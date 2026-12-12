@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Contact FairClaimCalculator | Report an Error";
@@ -23,6 +25,7 @@ const contactEmail = "info@fairclaimcalculator.com";
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Contact</p>
     <h1 class="page-title">Contact</h1>
+    <PageDate date="2026-12-12" label="Last updated" />
     <p class="lead">
       Use this address to report a factual or arithmetic error, ask a question, raise an
       accessibility concern, or flag a broken link.
@@ -97,5 +100,6 @@ const contactEmail = "info@fairclaimcalculator.com";
       For anything case-specific, contact a licensed attorney, your state insurance department, or a
       qualified independent appraiser. See the <a href="/disclaimer/">full disclaimer</a>.
     </div>
+    <PolicyLinks current="/contact/" />
   </div>
 </BaseLayout>

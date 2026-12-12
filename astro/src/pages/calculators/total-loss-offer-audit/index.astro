@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ErrorSummary from "@components/ErrorSummary.astro";
 import FaqSection from "@components/FaqSection.astro";
@@ -92,6 +93,7 @@ const statusOptions = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Totaled Car Value</p>
     <h1 class="page-title">Totaled Car Value Calculator: What Will Insurance Pay?</h1>
+    <PageDate date={TOTAL_LOSS_AUDIT_CONFIG.reviewedDate} />
     <p class="lead">
       When your car is totaled, the insurer pays what it was worth just before the crash, not what
       you paid or what you owe. Start with a quick estimate of your check, then check the insurer's

@@ -1,0 +1,27 @@
+---
+/** "Other site policies" block for the policy pages, so each one is
+ * reachable from the page body, not only from the footer. */
+interface Props { current: string }
+const { current } = Astro.props;
+const POLICIES = [
+  { href: "/about/", label: "About this site" },
+  { href: "/editorial-policy/", label: "How pages are researched and reviewed" },
+  { href: "/corrections/", label: "Corrections policy" },
+  { href: "/disclaimer/", label: "Legal disclaimer" },
+  { href: "/terms/", label: "Terms of service" },
+  { href: "/privacy/", label: "Privacy policy" },
+  { href: "/advertising-disclosure/", label: "Advertising disclosure" },
+  { href: "/accessibility/", label: "Accessibility statement" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+<nav class="policy-links" aria-label="Other site policies">
+  <h2>Other site policies</h2>
+  <ul>{POLICIES.filter((p) => p.href !== current).map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+</nav>
+
+<style>
+  .policy-links { margin-top: 32px; }
+  .policy-links ul { padding-left: 22px; columns: 2; }
+  @media (max-width: 480px) { .policy-links ul { columns: 1; } }
+</style>

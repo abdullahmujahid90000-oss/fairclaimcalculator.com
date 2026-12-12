@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Advertising Disclosure | FairClaimCalculator";
@@ -21,6 +23,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Advertising Disclosure</p>
     <h1 class="page-title">Advertising Disclosure</h1>
+    <PageDate date="2026-09-28" label="Last updated" />
 
     <p class="lead">
       FairClaimCalculator is free to use and is supported by display advertising from Google
@@ -56,5 +59,6 @@ const structuredData = [
       <strong>Questions about this disclosure?</strong>
       Use the <a href="/contact/">contact page</a>.
     </div>
+    <PolicyLinks current="/advertising-disclosure/" />
   </div>
 </BaseLayout>

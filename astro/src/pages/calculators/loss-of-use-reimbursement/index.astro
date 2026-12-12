@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import { webApplicationSchema } from "@lib/seo/app-schema";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ErrorSummary from "@components/ErrorSummary.astro";
@@ -69,6 +70,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Rental / Loss-of-Use Reimbursement</p>
     <h1 class="page-title">Check Your Rental / Loss-of-Use Reimbursement</h1>
+    <PageDate date={LOSS_OF_USE_CONFIG.reviewedDate} />
     <p class="lead">
       Enter the daily rate you were offered, any policy caps, and what you actually spent (if
       anything), and this tool lays out the arithmetic — including whether a total cap would run out

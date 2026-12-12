@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { DOWNLOAD_PAGES } from "@lib/content/downloads";
 
@@ -34,6 +35,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Free Forms &amp; Templates</p>
     <h1 class="page-title">Free Car Insurance Claim Forms &amp; Templates</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Free, fillable PDFs for every stage of a car insurance claim, from the scene of the crash to
       disputing an offer. Fill them in on screen or print them. No email or sign-up.

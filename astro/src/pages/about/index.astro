@@ -1,4 +1,6 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { AUTHOR, authorSchema } from "@lib/site/author";
 
@@ -28,6 +30,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / About</p>
     <h1 class="page-title">About FairClaimCalculator</h1>
+    <PageDate date="2026-12-12" label="Last updated" />
     <p class="lead">
       FairClaimCalculator is an independent, free educational website. It helps U.S. vehicle owners
       check the facts, comparables, and arithmetic behind a total-loss or diminished-value auto
@@ -157,6 +160,7 @@ const structuredData = [
       See the <a href="/disclaimer/">full disclaimer</a> and <a href="/methodology/">methodology</a>
       for what the calculators can and cannot tell you.
     </div>
+    <PolicyLinks current="/about/" />
   </div>
 </BaseLayout>
 

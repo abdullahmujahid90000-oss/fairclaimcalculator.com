@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ErrorSummary from "@components/ErrorSummary.astro";
 import FaqSection from "@components/FaqSection.astro";
@@ -84,6 +85,7 @@ const structuredData = [
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Is My Car Totaled?</p>
     <h1 class="page-title">Is My Car Totaled? Total Loss Calculator</h1>
+    <PageDate date={TOTAL_LOSS_THRESHOLD_CONFIG.reviewedDate} />
     <p class="lead">
       Your car is usually totaled when the repair bill gets close to what the car was worth before
       the crash. Each state draws that line differently. Enter your numbers below to see your state's

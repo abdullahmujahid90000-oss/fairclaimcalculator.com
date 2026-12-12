@@ -1,4 +1,5 @@
 ---
+import PolicyLinks from "@components/PolicyLinks.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 const title = "Terms of Service | FairClaimCalculator";
@@ -75,5 +76,6 @@ const structuredData = [
       <h2 class="section-heading">Contact</h2>
       <p>Questions about these terms can be sent through the <a href="/contact/">contact page</a>.</p>
     </div>
+    <PolicyLinks current="/terms/" />
   </div>
 </BaseLayout>

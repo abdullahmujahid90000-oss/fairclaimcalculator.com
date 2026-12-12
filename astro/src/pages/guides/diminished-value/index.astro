@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
 import { clusterHubSchema } from "@lib/seo/hub-schema";
@@ -25,6 +26,7 @@ const structuredData = [
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Diminished value</p>
     <h1 class="page-title">Diminished Value Guides</h1>
+    <PageDate date="2026-12-10" label="Last updated" />
     <p class="lead">
       Diminished value is the drop in what your car is worth because it now has an accident on its
       history, even after a good repair. These guides explain who can claim it, how it is estimated

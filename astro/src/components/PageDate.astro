@@ -1,0 +1,19 @@
+---
+/**
+ * Visible "Last reviewed" / "Last updated" line under a page's H1.
+ * Calculators pass their config's reviewedDate; policy and hub pages pass
+ * the date their content last changed.
+ */
+import { AUTHOR } from "@lib/site/author";
+
+interface Props {
+  date: string;
+  label?: "Last reviewed" | "Last updated";
+}
+const { date, label = "Last reviewed" } = Astro.props;
+---
+<p class="page-date">{label} {date} by <a href={AUTHOR.aboutHref}>{AUTHOR.name}</a></p>
+
+<style>
+  .page-date { font-size: 0.85rem; color: var(--color-text-muted); margin: 4px 0 12px; }
+</style>

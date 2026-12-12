@@ -1,4 +1,5 @@
 ---
+import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
 import { clusterHubSchema } from "@lib/seo/hub-schema";
@@ -25,6 +26,7 @@ const structuredData = [
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Claims and disputes</p>
     <h1 class="page-title">Car Insurance Claim Guides</h1>
+    <PageDate date="2026-11-21" label="Last updated" />
     <p class="lead">
       Most of a car insurance claim happens after the tow truck leaves: deciding whose insurer to
       claim from, getting a rental, checking the offer and, sometimes, pushing back. These guides
