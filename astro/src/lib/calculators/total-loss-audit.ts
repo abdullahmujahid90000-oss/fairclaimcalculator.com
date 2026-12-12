@@ -11,12 +11,13 @@
 export const TOTAL_LOSS_AUDIT_CONFIG = {
   version: "2.0",
   effectiveDate: "2026-07-29",
-  reviewedDate: "2026-07-29",
+  reviewedDate: "2026-12-12",
   outlierThresholdPct: 0.2,
   minimumGroupSize: 2,
   preferredGroupSize: 3,
   sources: [
     "The mean, median, range, and 20% possible-outlier check are descriptive arithmetic only. The outlier threshold is a disclosed review heuristic, not a legal or professional appraisal standard.",
+    'One state rule the quality prompts mirror: California Code of Regulations, title 10, § 2695.8(b)(1) requires comparables of the same or newer model year with similar options and mileage, available in the local market area within 90 days of the final offer, with itemized adjustments. Read at the source 2026-12-12.',
     "Comparable-quality prompts do not assign dollar weights. They surface year, mileage, trim/configuration, distance, listing status/date, seller type, condition, and adjustment differences for the user to verify.",
   ],
 } as const;

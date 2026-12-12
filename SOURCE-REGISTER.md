@@ -562,6 +562,27 @@ State", July 2026) as the basis for the threshold checker and state pages.
 | Iowa 50% → 70% effective 2021-07-01; applies to vehicles worth $500+ | Iowa Code § 321.52(4); SF 230 (2021); Iowa DOT memo 21-27 |
 | Minnesota 80%; late-model / high-value brand rules; recovered-theft exclusion from 2023 | Minn. Stat. § 168A.01 subds. 6a, 8a, 17b; § 168A.151; Laws 2022 ch. 57 |
 
+## 8h. Forms batch 1 (2026-12-12)
+
+Read at the source on Cornell LII, 2026-12-12:
+- 10 CCR 2695.2 (definitions of notice of claim and proof of claim),
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.2
+- 10 CCR 2695.5 (a) 21 days to answer the Department; (b) 15 days to respond
+  to a claimant; (e) 15 days to acknowledge a claim,
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.5
+- 10 CCR 2695.7 (b) 40 days to accept or deny; (c)(1) written notice, then
+  every 30 days, https://www.law.cornell.edu/regulations/california/10-CCR-2695.7
+- 10 CCR 2695.8 (b) taxes and fees in a total-loss settlement; (b)(1)
+  comparable automobile, 90-day local market rule, itemized adjustments,
+  https://www.law.cornell.edu/regulations/california/10-CCR-2695.8
+- California Department of Insurance, Consumer Help,
+  https://www.insurance.ca.gov/01-consumers/101-help/ (online complaint forms;
+  paper forms may delay the process).
+
+Used on: the claim communication log, comparable vehicles worksheet,
+insurance complaint worksheet, and the sources of the Sales Tax & Title Fee
+Estimator and Total-Loss Offer Audit.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as

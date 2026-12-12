@@ -20,9 +20,10 @@
 export const SALES_TAX_TITLE_FEE_CONFIG = {
   version: "1.0",
   effectiveDate: "2026-08-14",
-  reviewedDate: "2026-08-14",
+  reviewedDate: "2026-12-12",
   sources: [
     'Texas Comptroller, <a href="https://comptroller.texas.gov/taxes/publications/96-254/insurance-settlement-transfers.php" target="_blank" rel="noopener">Motor Vehicle Tax Guide — Insurance Settlement Transfers</a> — same primary state-government source cited in the companion guide, as one real example of how a state handles this.',
+    'California Code of Regulations, title 10, <a href="https://www.law.cornell.edu/regulations/california/10-CCR-2695.8" target="_blank" rel="noopener">§ 2695.8(b)</a>: a total-loss cash settlement must include applicable taxes, one-time transfer fees and the unused part of the registration, whether or not a replacement is bought. Read at the source 2026-12-12.',
     "This tool intentionally does not include a built-in state tax-rate table — see the companion guide for why. Enter your own known or looked-up rate.",
   ],
 } as const;

@@ -1600,3 +1600,28 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
   pass; example figures checked in the built HTML ($2,400, $720, $0;
   $16,169.75 matches the OIC page); axe 0 violations on 199 pages.
+
+## 2026-12-12 — Forms batch 1 and two calculator reviews
+
+- The form template (`/forms/[slug]/`) now takes optional `sections`,
+  `example` (a filled-in table, labelled invented), `sources` and a per-page
+  `reviewed` date. The DigitalDocument `dateModified` uses that date.
+- Claim communication log: California deadlines (10 CCR 2695.5(b), (e);
+  2695.7(b), (c)(1)), how to write the "what was said" column, a 6-row
+  example, 1 new FAQ.
+- Comparable vehicles worksheet: California's comparable rule
+  (10 CCR 2695.8(b)(1)), how to turn the list into a number, a worked
+  example (average $20,882 vs $19,400), 1 new FAQ.
+- Rental and loss-of-use log: own policy vs at-fault insurer, days that are
+  easy to miss, a worked example ($1,535.70; $1,120 covered at $40/day),
+  1 new FAQ.
+- Insurance complaint worksheet: the 21-day rule for answering the
+  department (10 CCR 2695.5(a)), CDI's online-filing note, an example
+  timeline, 1 new FAQ.
+- Sales tax and title fee estimator and Total-Loss Offer Audit: reviewed
+  2026-12-12, California § 2695.8(b) added as a source.
+- Not done: the Penal Code 632 page (call recording) was blocked to bots,
+  so the recording FAQ was left as it was, with no statute cited.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
+  pass, thin pages 42 → 38; example figures checked in the built HTML;
+  axe 0 violations on 199 pages.
