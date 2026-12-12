@@ -1,4 +1,7 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
 import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { TOPIC_CLUSTERS } from "@lib/seo/topic-clusters";
@@ -25,8 +28,10 @@ const structuredData = [
     ],
   },
 ];
+const hubFaqs = HUB_FAQS["/guides/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Guides</p>
     <h1 class="page-title">Car Insurance Claim Guides</h1>
@@ -79,6 +84,7 @@ const structuredData = [
       <a href="/editorial-policy/">editorial policy</a>, <a href="/sources/">source register</a>,
       and <a href="/disclaimer/">full disclaimer</a>.
     </div>
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

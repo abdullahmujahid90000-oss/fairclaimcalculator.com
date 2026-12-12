@@ -1,4 +1,7 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
 import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ErrorSummary from "@components/ErrorSummary.astro";
@@ -18,8 +21,10 @@ const structuredData = [
     ],
   },
 ];
+const hubFaqs = HUB_FAQS["/check-my-offer/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Check My Offer</p>
     <h1 class="page-title">Find the Right Tool for Your Situation</h1>
@@ -137,6 +142,7 @@ const structuredData = [
 
     <p class="browse-link"><a href="/calculators/">Prefer to choose yourself? Browse all ten calculators →</a></p>
     <p class="browse-link"><a href="/guides/claim-process/diminished-value-vs-total-loss-which-claim/">Prefer to read it instead of answering questions? Diminished Value vs. Total Loss: Which Claim Do I Have? →</a></p>
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

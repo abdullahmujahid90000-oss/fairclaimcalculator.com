@@ -1,4 +1,7 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
 import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ClusterHubList from "@components/ClusterHubList.astro";
@@ -21,8 +24,10 @@ const structuredData = [
   },
   clusterHubSchema("diminished-value", "Diminished value guides", description, path),
 ];
+const hubFaqs = HUB_FAQS["/guides/diminished-value/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container hub-container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Diminished value</p>
     <h1 class="page-title">Diminished Value Guides</h1>
@@ -67,6 +72,7 @@ const structuredData = [
     </p>
 
     <ClusterHubList clusterId="diminished-value" />
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 

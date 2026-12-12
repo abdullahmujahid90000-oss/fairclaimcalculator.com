@@ -1,4 +1,7 @@
 ---
+import FaqSection from "@components/FaqSection.astro";
+import { HUB_FAQS } from "@lib/content/hub-faqs";
+import { buildFaqSchema } from "@lib/seo/faq-schema";
 import PageDate from "@components/PageDate.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import CalculatorCard from "@components/CalculatorCard.astro";
@@ -18,8 +21,10 @@ const structuredData = [
     ],
   },
 ];
+const hubFaqs = HUB_FAQS["/calculators/"];
+const pageSchema = [...structuredData, buildFaqSchema(hubFaqs)];
 ---
-<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+<BaseLayout title={title} description={description} path={path} structuredData={pageSchema}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / Calculators</p>
     <h1 class="page-title">Ten Free Auto Claim Calculators</h1>
@@ -122,6 +127,7 @@ const structuredData = [
       Use the results as an organized list of arithmetic and questions to verify. See the
       <a href="/methodology/">methodology</a> and <a href="/disclaimer/">full disclaimer</a>.
     </div>
+    <FaqSection faqs={hubFaqs} heading="Common questions" />
   </div>
 </BaseLayout>
 
