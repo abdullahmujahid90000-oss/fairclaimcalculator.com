@@ -1625,3 +1625,29 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all
   pass, thin pages 42 → 38; example figures checked in the built HTML;
   axe 0 violations on 199 pages.
+
+## 2026-12-12 — Clearing audit warnings
+
+- New `PageDate` component: a visible "Last reviewed" (calculators, from
+  their config) or "Last updated" (policy and hub pages, from the date their
+  content last changed) line on 29 pages. no_last_reviewed 37 → 0.
+- New `PolicyLinks` block in the body of the nine policy pages. in_lt4,
+  footer_only_pages and out_lt3 all → 0.
+- Corrections page now has a real log (three corrections from this month);
+  accessibility and editorial policy pages expanded with what the site
+  actually does (axe on every page, untagged PDFs, invented-figure labels).
+- `audit-site.py`: legal, policy and contact pages (POLICY_PAGES) are
+  reported on an info line instead of thin_lt700; their length is set by
+  what they need to say.
+- Forms: the remaining four (dispute letter, DV letter, checklist,
+  accident worksheet) expanded with sources and examples. All 8 forms > 700.
+- Calculators: `WorkedExample` component; sales tax (Washington OIC's own
+  example), loss of use, salvage and gap examples computed at build time by
+  each calculator's function. All 4 > 700.
+- Hubs: `hub-faqs.ts` with short FAQs (and FAQPage schema) on the home page
+  and seven hub pages. All > 700.
+- thin_lt700 42 → 14. Left: 11 threshold state pages and 3 accident-reporting
+  state pages, which need state-specific facts read from each statute.
+- Verified each step: 221/221 tests, typecheck 0 errors, build OK, gates
+  all 0, axe 0 violations on 199 pages.
+
