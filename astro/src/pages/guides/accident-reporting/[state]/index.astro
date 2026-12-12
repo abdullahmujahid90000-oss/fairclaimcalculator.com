@@ -86,6 +86,7 @@ const structuredData = [buildFaqSchema(faqs)];
   summary={answerSentence[entry.kind]}
   sources={[
     `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${CRASH_REPORTING_CHECKED}.`,
+    ...(entry.moreSources ?? []).map((m) => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a> — official text.`),
     ...(copy ? [`<a href="${copy.sourceUrl}" target="_blank" rel="noopener">${copy.sourceLabel}</a> — crash report copies, checked ${CRASH_REPORT_COPIES_CHECKED}.`] : []),
   ]}
   relatedLinks={[
@@ -111,6 +112,13 @@ const structuredData = [buildFaqSchema(faqs)];
   </div>
 
   {entry.note && <p>{entry.note}</p>}
+
+  {entry.details && entry.details.length > 0 && (
+    <>
+      <h2>More on the rules in {s}</h2>
+      <ul>{entry.details.map((d) => <li>{d}</li>)}</ul>
+    </>
+  )}
 
   {mustFileOwn && (
     <p class="file-own">

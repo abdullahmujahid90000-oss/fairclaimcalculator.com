@@ -583,6 +583,38 @@ Used on: the claim communication log, comparable vehicles worksheet,
 insurance complaint worksheet, and the sources of the Sales Tax & Title Fee
 Estimator and Total-Loss Offer Audit.
 
+## 8i. State pages batch (2026-12-12)
+
+Read at the source, 2026-12-12:
+- 31 Pa. Code § 62.3(e) (Cornell LII): three valuation methods; higher of two
+  if the replacement isn't like kind; deductions limited.
+- 2 AAC 92.170 (Cornell LII): actual vs constructive total loss; lost-title
+  affidavit; bill of sale.
+- N.D.C.C. ch. 39-05 (ndlegis.gov PDF): § 39-05-17.2 damage disclosure
+  ($10,000 or 25%, current + 7 model years; $35 flat-rate labor);
+  § 39-05-20.2 salvage certificate.
+- Va. Code § 46.2-1600 (law.lis.virginia.gov): ACV, rebuilt vehicle 75%
+  excluding engine/transmission/drive axle, diminished value compensation.
+- RCW 46.04.514 (app.leg.wa.gov): 20-model-year cap on the market-value
+  exception.
+- N.J.A.C. 13:21-22 (nj.gov MVC PDF): economically impractical to repair,
+  highest bona fide estimate, fair market value from approved guides.
+- 10 CCR 2695.8(b) (Cornell LII): taxes, fees, salvage deduction for
+  California.
+- 212 CMR 2.04 (Cornell LII): appraisal copies; supplemental appraisal
+  within three business days.
+- Conn. Gen. Stat. §§ 38a-353, 38a-354 (cga.ct.gov): two-guide average,
+  non-public report, choice of repair shop.
+- California DMV, Accident Reporting (SR-1) page.
+- Fla. Stat. §§ 316.065, 316.066 (2026 Florida Statutes, leg.state.fl.us)
+  and Laws of Florida ch. 2026-39 (SB 488), section 7: reporting line raised
+  from $500 to $2,000, effective October 1, 2026.
+- Ohio BMV form 3303 (9/25): uninsured accident report details.
+
+Not reachable (bot protection or connection refused): Michigan legislature
+and Secretary of State, Arkansas code (Justia), Arkansas DFA and Attorney
+General, Ohio Revised Code (codes.ohio.gov), Massachusetts legislature.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as

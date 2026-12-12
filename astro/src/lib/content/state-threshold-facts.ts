@@ -45,6 +45,8 @@ export interface StateLawFacts {
   cite: Link;
   /** State-specific limits, exclusions and quirks. */
   details: string[];
+  /** Other laws or rules a detail comes from, beyond `cite`. */
+  moreSources?: Link[];
   /** Keeping the car: what the owner has to do. */
   keeping: string;
   /** Title brands the state uses. */
@@ -96,6 +98,9 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "The test compares the repair cost alone with the car's worth. There is no salvage-value term, so it is stricter than the Total Loss Formula.",
       "A car restored to street-legal condition gets a \"reconstructed\" brand on its title and registration.",
+      "An \"actual total loss\" is a car that is wrecked, dismantled or destroyed; the repair-cost test above is the \"constructive\" total loss.",
+      "If the title is lost, stolen or destroyed, the insurer can still junk the title using your signed affidavit and its own letter certifying the car as junk.",
+      "The insurer may sell the car on a bill of sale showing that the title was surrendered to the DMV.",
     ],
     keeping:
       "You can keep the car. Since August 1, 2025 the DMV can issue a \"Salvage\" title for a junk-branded car that has not been rebuilt, which makes it easier to sell or move. Once it is restored, it is retitled as reconstructed.",
@@ -160,6 +165,11 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "An unrecovered stolen car is not a total loss salvage vehicle under DMV guidance.",
       "If you sell a car with total loss salvage status, you must tell the buyer.",
+      "Under California's claim regulations, a cash settlement must include sales tax, one-time transfer fees and the unused part of the registration, whether or not you buy a replacement.",
+      "If you keep the car, the insurer may deduct its salvage value: what a salvage pool, licensed salvage dealer, wholesale auction or dismantler will pay. If you ask, the insurer must tell you who that buyer is.",
+    ],
+    moreSources: [
+      { name: "Cal. Code Regs. tit. 10, § 2695.8", url: "https://www.law.cornell.edu/regulations/california/10-CCR-2695.8" },
     ],
     keeping:
       "You can keep the car; the DMV record shows it as salvage retained. To drive it again you go through the revived salvage process, which includes a CHP vehicle verification and, since 2024, a Bureau of Automotive Repair safety systems inspection. The title is then branded salvage.",
@@ -213,6 +223,12 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "If 10 or more major component parts are beyond repair, the title is stamped \"SALVAGE PARTS ONLY\" instead.",
       "The insurer must show you how it calculated the settlement and tell you in writing that you can dispute it with the Insurance Department.",
+      "The insurer must value the car at no less than the average of its retail values in the NADA guide (or another approved public source) and one other approved source.",
+      "By the day it pays you, the insurer must also give you any non-public valuation report it relied on.",
+      "Insurers can't require you to use a particular repair shop, and every appraisal written for an insurer must say you have the right to choose a licensed shop (§ 38a-354).",
+    ],
+    moreSources: [
+      { name: "Conn. Gen. Stat. § 38a-354", url: "https://www.cga.ct.gov/current/pub/chap_700.htm#sec_38a-354" },
     ],
     keeping:
       "You can keep the car, but its registration is cancelled and it cannot be driven. After repairs it must pass a DMV salvage inspection before it gets a title printed \"Rebuilt\".",
@@ -547,6 +563,11 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "A licensed appraiser must inspect or appraise the car before it can be declared a total loss, and it cannot be moved to a holding area without your consent.",
       "The insurer decides whether a totaled car is branded \"parts only\", meaning it can never be rebuilt.",
+      "The appraiser must give you a copy of the completed appraisal, as well as the insurer and the repair shop.",
+      "If the shop finds more damage after repairs start, you or the shop can ask for a supplemental appraisal. The insurer's appraiser must inspect the car within three business days.",
+    ],
+    moreSources: [
+      { name: "212 CMR 2.04", url: "https://www.law.cornell.edu/regulations/massachusetts/212-CMR-2-04" },
     ],
     keeping:
       "You can keep the car. The insurer notifies the Registry of Motor Vehicles and you apply for an owner-retained title. If the car instead gets a salvage title, it must pass a salvage inspection before it can be registered again.",
@@ -729,6 +750,9 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "The Motor Vehicle Commission treats a car as salvage when the insurer considers it uneconomical to repair.",
       "You must surrender the title within 10 working days of settling a total-loss claim.",
+      "Under the MVC's salvage rule, a car eight or fewer model years old is salvage when a repair estimate equals or exceeds its fair market value just before the damage.",
+      "If there is more than one repair estimate, the highest is used. Estimates must come from a licensed body shop or an insurance adjuster; one you write yourself doesn't count.",
+      "Fair market value is the average of the valuation guides approved by the Department of Banking and Insurance.",
     ],
     keeping:
       "The insurer does not have to let you keep the car. If it does, it deducts the salvage value. A salvage car must pass an MVC salvage inspection before it can be titled for the road again.",
@@ -801,6 +825,12 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "Hail and glass damage are left out of the 75% calculation.",
       "No age exemption was found; the salvage rules apply to all model years.",
+      "A separate rule covers resale: a car from the current model year or the seven before it must carry a damage disclosure when sold if its body damage reached $10,000 or 25% of its pre-damage NADA retail value, whichever is greater. Hail, glass and normal wear don't count.",
+      "For those cars, the repair shop must give you a written damage statement, and must tell you about the 75% salvage rule when damage passes that line.",
+      "Damage is the retail cost of all labor, parts and materials. If you do the work yourself, your labor is valued at the repair time in a standard flat-rate manual multiplied by $35.",
+    ],
+    moreSources: [
+      { name: "N.D.C.C. § 39-05-17.2 (damage disclosure)", url: "https://ndlegis.gov/cencode/t39c05.pdf" },
     ],
     keeping: "After reconstruction, you can get a regular title by presenting the salvage title and an inspection certificate. The new title carries a \"previously salvaged\" brand.",
     brands: ["Salvage", "Previously salvaged"],
@@ -883,6 +913,9 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "The Vehicle Code separately defines a salvage vehicle as one whose repair cost would be more than its value once repaired.",
       "Antique and classic cars that only need restoration are not salvage vehicles.",
+      "The same rule sets three ways to work out the car's value: the average of two state-approved pricing guides, adjusted for equipment and mileage; the actual cost of a like-kind car that the appraiser identifies in writing; or the average of at least two dealer quotes.",
+      "If the insurer prices a real replacement car and you show it isn't of the same kind and quality, it must also run the pricing-guide method and offer you the higher of the two figures.",
+      "Under the pricing-guide method, the only deductions allowed are for damage that was there before the accident, and for salvage only if you keep the car.",
     ],
     keeping:
       "If you keep a car that qualifies for a total-loss payment, you must apply for a certificate of salvage right away. After repair it must pass an Enhanced Vehicle Safety Inspection by someone other than you before it can get a reconstructed title.",
@@ -1061,6 +1094,9 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
       "\"Late model\" means the current model year plus the five before it, or any car worth at least $10,000 before the damage.",
       "When no insurer sets a salvage value, the law uses 25% of the car's actual cash value.",
       "Any owner may declare a car salvage voluntarily.",
+      "A late-model car repaired after damage estimated at more than 75% of its actual cash value counts as a \"rebuilt vehicle\". Repairs to the engine, transmission or drive axle are left out of that 75%.",
+      "Actual cash value means the car's retail value before the damage, set by the insurer from recognized valuation sources, or by the DMV when no insurer is paying.",
+      "The same law defines diminished value compensation: what an insurer pays a third-party owner, on top of repairs, for the car's reduced value.",
     ],
     keeping:
       "You can keep the car. A repaired salvage car needs a DMV rebuilt-vehicle examination before it gets a rebuilt title.",
@@ -1079,6 +1115,8 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     details: [
       "Cars six or more model years old are generally excluded unless their value before the loss met the state's market value threshold, which is adjusted every year.",
       "Since June 11, 2026, the papers transferring a car to the insurer do not need a notary and may be signed electronically.",
+      "The market-value exception only reaches cars up to 20 model years old. An older car is not a salvage vehicle under this definition, whatever it was worth.",
+      "A car is also a salvage vehicle once its title has been surrendered to the Department of Licensing because it was destroyed or declared a total loss.",
     ],
     keeping: "You can keep the car; the total loss is still reported to the Department of Licensing. A rebuilt car can be retitled with a \"WA REBUILT\" brand.",
     brands: ["Salvage", "WA rebuilt"],

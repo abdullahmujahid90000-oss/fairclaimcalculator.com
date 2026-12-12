@@ -1651,3 +1651,23 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Verified each step: 221/221 tests, typecheck 0 errors, build OK, gates
   all 0, axe 0 violations on 199 pages.
 
+## 2026-12-12 — State pages batch
+
+- Threshold pages: new state-specific details for Pennsylvania, Alaska, North
+  Dakota, Virginia, Washington, New Jersey, California, Massachusetts and
+  Connecticut, each read from the state's own law (see SOURCE-REGISTER 8i).
+  New optional `moreSources` field shows the extra laws in each page's sources.
+- Accident-reporting pages: new optional `details` and `moreSources` fields;
+  California, Florida and Ohio filled in.
+- Correction: Florida's reporting line is $2,000 since October 1, 2026
+  (ch. 2026-39), not $500. Fixed on the Florida page and the accident
+  worksheet, logged on /corrections/.
+- Open question: Ohio's BMV 3303 says the insured party "may file" it to get
+  the uninsured driver suspended, which reads as optional; the page still
+  frames it as required in one situation. Needs Ohio Revised Code 4509
+  (unreachable today) before changing the page's answer.
+- Left thin: Michigan (609) and Arkansas (627); their official sources were
+  unreachable, and the November notes say they were never read in full.
+- Verified: 221/221 tests; typecheck 0 errors; build OK; gates all 0;
+  thin_lt700 14 → 2; axe 0 violations.
+

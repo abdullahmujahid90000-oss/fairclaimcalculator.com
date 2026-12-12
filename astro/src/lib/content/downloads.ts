@@ -122,7 +122,7 @@ export const DOWNLOAD_PAGES: DownloadPage[] = [
         ],
         [
           "Florida",
-          "Only if police didn't report a crash with apparent damage of $500 or more",
+          "Drivers must tell police right away about a crash with injury or apparent damage of $2,000 or more (since October 1, 2026); you file your own report only if police didn't",
           "Your own report when police didn't file one"
         ],
         [

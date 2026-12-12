@@ -49,6 +49,10 @@ export interface StateCrashReporting {
   note?: string;
   sourceUrl: string;
   sourceLabel: string;
+  /** More state-specific facts, each from `sourceUrl` or `moreSources`. */
+  details?: string[];
+  /** Other official sources the details come from. */
+  moreSources?: { label: string; url: string }[];
 }
 
 export const CRASH_REPORTING_CHECKED = "2026-09-29";
@@ -107,6 +111,12 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
     note: "Required in addition to any police, CHP, or insurance report. You, your insurance agent, broker, or legal representative can file it, including online. DMV can suspend your license for not filing.",
     sourceUrl: "https://www.dmv.ca.gov/portal/dmv-virtual-office/accident-reporting/",
     sourceLabel: "California DMV — Accident Reporting (SR-1)",
+    details: [
+      "Before you start, have your driver's license, your car's plate number or VIN, your insurance details, and the other driver's vehicle and insurance details if there was another car.",
+      "You can file online or on the printable SR-1 form, which also comes in Spanish. The DMV warns that paper reports usually take longer to process.",
+      "The 10-day clock and the $1,000 line apply even when police or the CHP came and wrote their own report.",
+      "Keep a copy of the report you file and a note of the date you sent it. If you file on paper, send it well inside the 10 days, since paper reports take longer to process.",
+    ],
   },
   {
     state: "Colorado",
@@ -144,13 +154,24 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
   {
     state: "Florida",
     kind: "driver-report-if-no-police",
-    trigger: "Crashes with apparent damage of at least $500 are reportable. If law enforcement did not write a report and you are eligible, you can file your own.",
+    trigger: "Since October 1, 2026, a crash with injury, death or apparent property damage of at least $2,000 must be reported to police right away (the line was $500 before). If law enforcement did not write a report and you are eligible, you can file your own.",
     reportTo: "Florida Department of Highway Safety and Motor Vehicles (FLHSMV)",
     deadline: null,
     formName: "Driver Report of Traffic Crash (Self Report), HSMV 90011S",
     note: "Complete and sign the form and email it to SelfReportCrashes@flhsmv.gov.",
     sourceUrl: "https://www.flhsmv.gov/traffic-crash-reports/",
     sourceLabel: "FLHSMV — Traffic Crash Reports",
+    details: [
+      "Florida's notice rule is in section 316.065 of its statutes. A 2026 law (ch. 2026-39, Senate Bill 488) raised the damage line from $500 to $2,000 for crashes on or after October 1, 2026. Not notifying police when you must is a noncriminal traffic infraction.",
+      "An officer who investigates must file a long-form crash report within 10 days when someone was hurt or complained of pain, a car had to be towed, the crash involved a hit-and-run or impaired driving, or a commercial vehicle was involved.",
+      "For other crashes on public roads, the officer completes a short-form report or gives the drivers an exchange-of-information form to fill in.",
+      "Every driver must show the officer proof of insurance. If you can't at the scene, you have 24 hours to show the agency proof that was valid at the time of the crash.",
+    ],
+    moreSources: [
+      { label: "Fla. Stat. \u00a7 316.065 (2026)", url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.065.html" },
+      { label: "Fla. Stat. \u00a7 316.066 (2026)", url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.066.html" },
+      { label: "Laws of Florida ch. 2026-39 (SB 488)", url: "http://laws.flrules.org/2026/39" },
+    ],
   },
   {
     state: "Georgia",
@@ -428,6 +449,13 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
     note: "Police forward their own crash reports (form OH-1) for crashes with injury, death, or property damage over $1,000.",
     sourceUrl: "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/bmv3303.pdf",
     sourceLabel: "Ohio BMV — Form BMV 3303",
+    details: [
+      "The BMV 3303 is filed by the owner or driver of the insured car, or by their insurer. Its purpose is to suspend the uninsured party's driving privileges.",
+      "The BMV must receive it within six months of the crash. It needs at least three details about the uninsured party that match BMV records (such as name, address, date of birth or license number), plus their plate number or VIN.",
+      "Include a copy of the police report if one was taken, and the repair estimate or injury documents that show the amounts.",
+      "If your insurer is handling the claim, it files the form, not you. If you handle the claim yourself, your contact details are passed to the other party so they can pay you back.",
+      "Send it by mail to the BMV Compliance Unit or by email to BMV3303@dps.ohio.gov. The BMV writes back by mail with the outcome of the request.",
+    ],
   },
   {
     state: "Oklahoma",

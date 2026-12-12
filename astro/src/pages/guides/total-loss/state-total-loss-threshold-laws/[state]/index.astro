@@ -130,7 +130,7 @@ const structuredData = [buildFaqSchema(faqs), datasetLd];
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 const link = (l: { name: string; url: string }) =>
   `${l.name} (<a href="${l.url}" target="_blank" rel="noopener">${host(l.url)}</a>)`;
-const sources = [link(facts.cite), link(facts.titleAgency), link(facts.regulator), ...facts.changes.map((c) => link(c.source))].filter(
+const sources = [link(facts.cite), ...(facts.moreSources ?? []).map(link), link(facts.titleAgency), link(facts.regulator), ...facts.changes.map((c) => link(c.source))].filter(
   (v, i, a) => a.indexOf(v) === i,
 );
 ---
