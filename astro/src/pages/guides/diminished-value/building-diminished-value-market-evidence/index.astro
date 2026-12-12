@@ -1,80 +1,164 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "How to Prove Diminished Value With Market Evidence";
 const description =
-  "How to build real market evidence for a diminished-value claim by comparing clean-history and accident-history vehicle listings.";
+  "Prove diminished value with real listings: match clean-history and accident-history cars, compare the medians, and build the evidence packet.";
 const path = "/guides/diminished-value/building-diminished-value-market-evidence/";
+
+// Worked example: invented listings to show the method.
+const clean = [21_900, 21_400, 20_950, 22_300, 21_100];
+const accident = [19_900, 19_300, 20_200, 19_000];
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const cleanMedian = median(clean);
+const accidentMedian = median(accident);
+const gap = cleanMedian - accidentMedian;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "How many listings do I need?",
+    answer:
+      "There is no legal minimum. The site's calculator reports a gap only when each group has at least two listings and labels small samples as limited. Four or more per group, closely matched, makes a far more convincing comparison.",
+  },
+  {
+    question: "Where do I find accident-history listings?",
+    answer:
+      "Many used-car listing sites show a vehicle history summary or let you open the history report. Record the listing only when the report shows an accident or damage event, and save a copy, because listings disappear.",
+  },
+  {
+    question: "Should I hire a diminished value appraiser instead?",
+    answer:
+      "An appraisal can strengthen a claim, especially for a large loss, but insurers may argue with it too. Washington's insurance regulator notes that some owners document the loss themselves and others hire a company, and that an insurer may still dispute it. Your own matched listings are useful either way.",
+  },
+  {
+    question: "Can I use the 17c formula result as my evidence?",
+    answer:
+      "It is a disclosed baseline, not proof of your car's actual loss. Georgia's insurance regulator stated in Directive 08-P&C-2 that no calculation method has been approved as determinative. Market evidence shows what buyers near you actually pay.",
+  },
+];
 ---
 <GuideLayout
   title={title}
   description={description}
   path={path}
-  h1="Building Diminished-Value Market Evidence"
+  h1="How to Prove Diminished Value With Market Evidence"
   cluster={{ name: "Diminished Value", href: "/guides/diminished-value/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="Real market evidence compares what buyers actually pay for clean-history vehicles versus otherwise-identical accident-history vehicles in your specific market — a stronger complement to a disclosed formula baseline."
+  reviewedDate="2026-12-12"
+  summary="Insurers do not pay diminished value automatically: you have to show that your car's market value fell even after repair. The most direct evidence is a matched comparison of what buyers near you pay for the same car with and without an accident history."
   sources={[
-    "Methodology note describing a comparison technique (clean-history vs. accident-history comparable groups), not a citation to an external legal source.",
+    'Washington State Office of the Insurance Commissioner, <a href="https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim" target="_blank" rel="noopener">Filing an auto insurance claim</a> (section "Filing a diminished value claim after an accident"): diminished value is not paid automatically and is subject to proof that market value decreased after repair; claims usually go to the at-fault party\'s insurer.',
+    "Georgia Office of Insurance and Safety Fire Commissioner, Directive 08-P&amp;C-2 (December 2008): no specific diminished value calculation method has been approved as determinative.",
+    'N.C. Gen. Stat. § 20-279.21(d)(1): North Carolina appraisal process for diminished value disagreements above $2,000 or 25% of fair market value (see the <a href="/guides/diminished-value/state-laws-first-party-diminished-value-claims/">state-law guide</a>).',
+    "Matching rules and the worked example are this site's method, the same one the diminished value calculator uses; the listings in the example are invented.",
   ]}
   relatedLinks={[
-    { label: "Diminished Value Baseline calculator", href: "/calculators/diminished-value-baseline/" },
-    { label: "The 17c Formula's Real History, Calculation, and Limits", href: "/guides/diminished-value/the-17c-formula-history-calculation-and-limits/" },
-    { label: "Finding Your Own Comparable Vehicles", href: "/guides/total-loss/finding-your-own-comparable-vehicles/" },
+    { label: "Diminished value calculator", href: "/calculators/diminished-value-baseline/" },
     { label: "What is diminished value? Inherent vs repair-related", href: "/guides/diminished-value/what-is-diminished-value/" },
+    { label: "The 17c formula: history, calculation and limits", href: "/guides/diminished-value/the-17c-formula-history-calculation-and-limits/" },
+    { label: "Finding your own comparable vehicles", href: "/guides/total-loss/finding-your-own-comparable-vehicles/" },
     { label: "Diminished value claim letter template", href: "/forms/diminished-value-claim-letter/" },
     { label: "Comparable vehicles worksheet", href: "/forms/comparable-vehicles-worksheet/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
-  <h2>The core idea</h2>
+  <h2>Why you need evidence</h2>
   <p>
-    Instead of relying only on a formula, gather two groups of real listings for your same
-    year/make/model/trim: vehicles with a <strong>clean title history</strong>, and vehicles with a
-    <strong>disclosed accident/repair history</strong> (visible on a Carfax/AutoCheck-style report).
-    Compare the two groups' prices directly — the gap between them is real market evidence of
-    diminished value for your specific vehicle, in your specific market.
+    Washington's insurance regulator puts it plainly: the insurer does not automatically pay for
+    diminished value, and payment is subject to proof that your car's market value decreased even
+    after repair. Georgia's regulator has said no formula is determinative. So the strongest claim
+    shows, with real listings, what the accident history costs a car like yours in your area.
   </p>
 
-  <h2>How to build a usable comparison</h2>
-  <ol>
-    <li>Search for 4 or more listings in each group if possible — clean-history and accident-history.</li>
-    <li>Match year, mileage range, and trim as closely as you can between the two groups.</li>
-    <li>Record price, mileage, and a link/date-checked for every listing.</li>
-    <li>Enter both groups into the <a href="/calculators/diminished-value-baseline/">Diminished Value Baseline calculator</a>'s market-evidence worksheet.</li>
-  </ol>
+  <h2>Step 1: Define your car precisely</h2>
+  <p>
+    Write down year, make, model, trim, engine, drivetrain, mileage at the time of the crash, and
+    your ZIP code. Every listing you collect is matched against this. A different trim or a big
+    mileage gap is a different car, and an insurer will discard the comparison.
+  </p>
 
+  <h2>Step 2: Collect two matched groups</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Matching rules for diminished value comparables (scrolls sideways on small screens)"><table>
+    <caption>How closely each listing should match your car</caption>
+    <thead><tr><th scope="col">Detail</th><th scope="col">Aim for</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Year, make, model, trim</th><td>Exact match</td><td>Trim alone can move price by thousands</td></tr>
+      <tr><th scope="row">Mileage</th><td>As close as you can; note the difference</td><td>Higher-mileage cars sell for less regardless of history</td></tr>
+      <tr><th scope="row">Location</th><td>Your local market first, then the nearest wider area</td><td>Prices vary by region; local listings are hardest to dispute</td></tr>
+      <tr><th scope="row">History</th><td>Clean group: no accidents shown. Accident group: an accident or damage event shown</td><td>The history is the only difference you want between the groups</td></tr>
+      <tr><th scope="row">Date</th><td>Listed around the date of your crash</td><td>Prices move over time</td></tr>
+      <tr><th scope="row">Seller type</th><td>The same in both groups (dealer vs dealer)</td><td>Dealer prices are usually higher than private-party prices</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    For each listing, save the link, the date you checked it, price, mileage, trim, location and a
+    screenshot or PDF of the listing and its history summary. Listings are taken down, and an
+    insurer may ask for them weeks later. The
+    <a href="/forms/comparable-vehicles-worksheet/">comparable vehicles worksheet</a> has a column for each.
+  </p>
+
+  <h2>Step 3: Compare the medians</h2>
+  <p>
+    Use the median (the middle price) of each group, not the average, so one unusual listing does not
+    skew the result. Enter both groups in the
+    <a href="/calculators/diminished-value-baseline/">diminished value calculator</a>'s market
+    evidence worksheet; it reports the gap only when each group has at least two listings and marks
+    small samples as limited.
+  </p>
   <div class="example-box">
+    <p><strong>Worked example (invented listings).</strong></p>
+    <ul>
+      <li>Clean history, 5 listings: {clean.map(usd).join(", ")}. Median <strong>{usd(cleanMedian)}</strong>.</li>
+      <li>Accident history, 4 listings: {accident.map(usd).join(", ")}. Median <strong>{usd(accidentMedian)}</strong>.</li>
+      <li>Market gap: {usd(cleanMedian)} − {usd(accidentMedian)} = <strong>{usd(gap)}</strong>.</li>
+    </ul>
     <p>
-      <strong>Worked example.</strong> Clean-history group: 5 listings, median $21,400. Accident-history
-      group: 4 listings, median $19,600. The median gap of $1,800 is real evidence for your specific
-      market — distinct from, and potentially different than, a 17c-style formula result for the
-      same car. The calculator only reports a median gap when both groups have a sufficient sample
-      size; with fewer listings, it labels the comparison as limited rather than presenting a false
-      sense of precision.
+      A 17c-style baseline for the same car (value {usd(cleanMedian)}, moderate damage, 20,000–39,999 miles) is {usd(cleanMedian)} × 10% × 0.50 × 0.80 = {usd(Math.round(cleanMedian * 0.1 * 0.5 * 0.8))}. Present both numbers, each labeled.
+      Do not average them: they measure different things.
     </p>
   </div>
 
-  <h2>Why sample size matters</h2>
+  <h2>Step 4: Check for weak spots before the insurer does</h2>
+  <ul>
+    <li>Is the accident on the history report of the cars in your accident group comparable in severity to yours? A minor scrape is weak evidence for a structural repair.</li>
+    <li>Are the mileages similar across both groups? If the accident group has much higher mileage, part of the gap is mileage, not history.</li>
+    <li>Is one group mostly dealer listings and the other private sellers? Rebalance or note it.</li>
+    <li>Are any listings stale, unsold for months at an unrealistic price? Leave them out or flag them.</li>
+  </ul>
+
+  <h2>Step 5: Build the packet</h2>
+  <ol>
+    <li>Repair invoice and photos showing the damage and repair.</li>
+    <li>Your car's history report showing the accident.</li>
+    <li>Both listing groups, with saved copies and the median calculation.</li>
+    <li>Any appraisal you paid for.</li>
+    <li>A short demand letter stating the amount and how you reached it; the <a href="/forms/diminished-value-claim-letter/">diminished value claim letter</a> is a template.</li>
+  </ol>
   <p>
-    A comparison built from one listing in each group could easily reflect those two sellers'
-    pricing quirks rather than a real market pattern. More listings per group make the median and
-    range more representative — which is why the calculator flags small samples as limited evidence
-    rather than a confident conclusion.
+    Send it to the at-fault driver's insurer, which is the usual route. Whether you can claim from
+    your own insurer depends on your state; see
+    <a href="/guides/diminished-value/state-laws-first-party-diminished-value-claims/">diminished value by state</a>.
+    North Carolina has a statutory appraisal process for larger disagreements, described in that guide.
   </p>
 
-  <h2>Why this is never averaged with the 17c-style baseline</h2>
-  <p>
-    The formula baseline and the market-evidence comparison answer different questions — one is a
-    disclosed, standardized calculation; the other is what your specific local market actually
-    shows. Averaging them would produce a number that misrepresents both. The calculator always
-    displays them as two separate, clearly labeled outputs.
-  </p>
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you how many comparable listings are "enough" for your specific insurer's
-    process, or guarantee that a market gap you find will be accepted as your claim's value — only
-    that it's stronger evidence than an unsupported assertion.
+    It cannot tell you how much evidence your insurer will accept, or guarantee that a market gap
+    becomes your settlement. It also does not measure repair-related loss, such as aftermarket parts
+    or a paint mismatch, which needs an inspection; see
+    <a href="/guides/diminished-value/what-is-diminished-value/">inherent vs repair-related diminished value</a>.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

@@ -1,10 +1,44 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "Independent Appraiser or Attorney for a Car Claim?";
 const description =
-  "Signs a factual dispute alone may not be enough, and when an independent appraiser, your policy's appraisal clause, or an attorney may be worth involving.";
+  "When a letter is enough, when to invoke your policy's appraisal clause, how appraisal works step by step, and when a car claim needs an attorney.";
 const path = "/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/";
+
+// Worked example: invented figures to show the cost-benefit check.
+const offer = 14_000;
+const evidence = 16_200;
+const yourAppraiser = 450;
+const umpireTotal = 600;
+const gap = evidence - offer;
+const yourCost = yourAppraiser + umpireTotal / 2;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "Does every auto policy have an appraisal clause?",
+    answer:
+      "No. It depends on the policy and the state. Washington requires one for policies with first-party physical damage coverage issued or renewed on or after January 1, 2026 (RCW 48.18.620). Elsewhere, read the conditions section of your own policy.",
+  },
+  {
+    question: "Is the appraisal result binding?",
+    answer:
+      "Usually, on the amount of loss. Under Washington's required wording, an agreement of any two of the two appraisers and the umpire is binding. Appraisal decides how much, not whether the policy covers the loss.",
+  },
+  {
+    question: "Can I use appraisal against the other driver's insurer?",
+    answer:
+      "Generally no. An appraisal clause is part of your own policy, so it applies to first-party claims. A third-party claim is resolved by negotiation, a complaint, or a lawsuit. North Carolina is an exception for some diminished value disputes.",
+  },
+  {
+    question: "Does it cost anything to complain to the state insurance department?",
+    answer:
+      "No. Filing a complaint is free, and it can be done alongside an appraisal or a consultation with an attorney.",
+  },
+];
 ---
 <GuideLayout
   title={title}
@@ -13,59 +47,117 @@ const path = "/guides/claim-process/when-to-consider-an-independent-appraisal-or
   h1="When to Consider an Independent Appraisal or Attorney"
   cluster={{ name: "Claim Process", href: "/guides/claim-process/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="Most factual disputes can be raised directly with your insurer using your own evidence. Some situations call for a qualified independent appraiser, your policy's appraisal clause, or a licensed attorney instead."
+  reviewedDate="2026-12-12"
+  summary="Most disputes over a car claim are about facts and numbers, and a written letter with evidence is the right first step. When that fails, your policy's appraisal clause settles disagreements over the amount; an attorney is for disputes over your rights, coverage or how the claim was handled."
   sources={[
-    "General description of the appraisal-clause process (independent appraisers per side, resolved by an umpire if they disagree) — a common auto-policy provision whose exact wording and scope varies by insurer and state; always read your own policy.",
+    'Wash. Rev. Code § <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620" target="_blank" rel="noopener">48.18.620</a> (2025 c 394 s 1): required appraisal clause for auto policies with first-party physical damage coverage issued or renewed on or after January 1, 2026, including the 10-day, 15-day and 30-day steps, the binding agreement of any two, and cost sharing.',
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>: Section 8A(2)(e), right of recourse within 35 days if you cannot buy a comparable car for the settlement amount, which may be concluded through the policy\'s appraisal section; Section 7H, notice that the insurance department can review a rejected claim. States adopt their own versions.',
+    'N.C. Gen. Stat. § 20-279.21(d)(1): North Carolina appraisal process for diminished value disagreements above $2,000 or 25% of fair market value.',
+    "Appraiser and umpire fees in the worked example are invented; ask any appraiser for the fee in writing before hiring.",
   ]}
   relatedLinks={[
-    { label: "How to Dispute a Total-Loss Valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
-    { label: "Claim Letter & Evidence Packet Builder", href: "/calculators/claim-letter-builder/" },
-    { label: "Filing a Complaint with Your State Insurance Department", href: "/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/" },
+    { label: "How to dispute a total loss valuation", href: "/guides/total-loss/how-to-dispute-a-total-loss-valuation/" },
+    { label: "Claim letter builder", href: "/calculators/claim-letter-builder/" },
+    { label: "How to file a complaint against an insurance company", href: "/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/" },
     { label: "How to read your total loss valuation report", href: "/guides/total-loss/reading-your-total-loss-valuation-report/" },
-    { label: "Diminished value vs. total loss: which claim fits?", href: "/guides/claim-process/diminished-value-vs-total-loss-which-claim/" },
+    { label: "First-party vs third-party claims", href: "/guides/claim-process/first-party-vs-third-party-auto-claims/" },
+    { label: "Diminished value vs total loss: which claim fits?", href: "/guides/claim-process/diminished-value-vs-total-loss-which-claim/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
+  <h2>Pick the right tool for the dispute</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Which route fits which dispute (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Your situation</th><th scope="col">Start with</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A checkable error: wrong trim, mileage, missing option, a stale comparable</th><td>A written letter with proof (<a href="/calculators/claim-letter-builder/">claim letter builder</a>)</td></tr>
+      <tr><th scope="row">You and your insurer still disagree on the value after exchanging evidence</th><td>Your policy's appraisal clause</td></tr>
+      <tr><th scope="row">No reply, missed deadlines, or a denial with no reason given</th><td>A complaint to your state insurance department</td></tr>
+      <tr><th scope="row">A denial of coverage, a fault dispute, an injury, or a large third-party claim</th><td>A licensed attorney in your state</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    These can overlap: a complaint can run alongside an appraisal, and an attorney can advise
+    before you invoke one.
+  </p>
+
   <h2>When a factual letter is usually enough</h2>
   <p>
-    If your dispute is about specific, checkable facts — a wrong trim, a stale comparable, a
-    mileage error, a missing adjustment explanation — a clear, evidence-backed letter to your
-    adjuster (see the <a href="/calculators/claim-letter-builder/">Claim Letter Builder</a>) is
-    usually the right first step, and often resolves things without needing outside help.
+    If the dispute is about facts you can check, put them in writing with proof: the window sticker
+    for the trim, a service record for the mileage, your own comparable listings. Ask the adjuster to
+    correct the report or explain each number. Many disputes end here. See
+    <a href="/guides/total-loss/how-to-dispute-a-total-loss-valuation/">how to dispute a total loss valuation</a>.
   </p>
 
-  <h2>Signs it may be time for more help</h2>
-  <ul>
-    <li>You've sent a specific, well-documented factual dispute and received no substantive response.</li>
-    <li>The insurer disagrees with your comparables but won't explain their own methodology or adjustments.</li>
-    <li>The dollar gap between the offer and your evidence is large relative to the vehicle's value.</li>
-    <li>Your policy is denying a claim type entirely (e.g., refusing to consider a diminished-value claim your state may actually permit).</li>
-    <li>You suspect the claims-handling process itself is unreasonably slow or unresponsive, not just the number.</li>
-  </ul>
-
-  <h2>The policy's appraisal clause</h2>
+  <h2 id="appraisal">How the appraisal clause works</h2>
   <p>
-    Many auto policies include an appraisal clause specifically for value disagreements: each side
-    selects an independent appraiser, and if the two appraisers can't agree, a neutral umpire
-    resolves the difference (an agreement between any two of the three is typically binding). This
-    can be faster and less costly than litigation, but its availability, trigger conditions, and
-    exact process depend entirely on your policy's actual wording — read yours, or ask your insurer
-    directly whether it applies to your claim.
+    An appraisal clause lets you or the insurer demand an independent valuation when you cannot agree
+    on the amount of loss. Wording differs by policy, but Washington now requires a standard version
+    for auto policies with first-party physical damage coverage issued or renewed on or after
+    January 1, 2026 (RCW 48.18.620). It shows the typical steps:
   </p>
+  <ol>
+    <li><strong>Demand in writing.</strong> Either side makes a written demand for appraisal.</li>
+    <li><strong>Pick appraisers within 10 days.</strong> Each side selects a competent, disinterested appraiser (one with no direct financial interest in the outcome) and tells the other.</li>
+    <li><strong>Appraise within 30 days.</strong> Each appraiser values the actual cash value and amount of loss, item by item, and they exchange findings. An appraiser who needs longer must give a reason before day 25.</li>
+    <li><strong>Umpire if they disagree.</strong> The two appraisers appoint an umpire. In Washington, if they do not within 15 days, the insurance commissioner identifies one.</li>
+    <li><strong>Any two agree, it is binding.</strong> Agreement of the two appraisers, or one appraiser and the umpire, sets the amount.</li>
+    <li><strong>Costs.</strong> Each side pays its own appraiser and half the umpire.</li>
+  </ol>
+  <p>
+    Appraisal settles how much the loss is, not whether the policy covers it. It is generally for
+    first-party claims under your own policy. The NAIC model regulation also gives a total loss
+    claimant who cannot buy a comparable car for the settlement amount a right of recourse if the
+    insurer is told within 35 days of receiving the payment; one way the insurer may conclude it is
+    through the policy's appraisal section (Model 902, Section 8A(2)(e)). Check whether your state
+    adopted that rule.
+  </p>
+
+  <h2>Is appraisal worth it? A quick check</h2>
+  <div class="example-box">
+    <p><strong>Worked example (invented figures).</strong></p>
+    <ul>
+      <li>Insurer's offer: {usd(offer)}. Your documented comparables support {usd(evidence)}. Gap: <strong>{usd(gap)}</strong>.</li>
+      <li>Your appraiser's fee: {usd(yourAppraiser)}. Half of a {usd(umpireTotal)} umpire fee: {usd(umpireTotal / 2)}. Your likely cost: <strong>{usd(yourCost)}</strong>.</li>
+      <li>If appraisal lands halfway, you gain {usd(gap / 2)} before costs, {usd(gap / 2 - yourCost)} after.</li>
+    </ul>
+    <p>
+      A gap of a few hundred dollars rarely justifies appraisal; a gap of thousands, backed by solid
+      comparables, often does. Get each fee in writing first, and check whether your policy requires
+      the demand within a set time.
+    </p>
+  </div>
 
   <h2>When a licensed attorney may help</h2>
+  <ul>
+    <li>The insurer denies coverage, not just the amount, and you think the policy covers it.</li>
+    <li>Fault is disputed in a third-party claim and the at-fault insurer will not move.</li>
+    <li>Someone was injured. This site covers vehicle property claims only.</li>
+    <li>You believe the insurer broke your state's claims-handling rules and want to know your remedies.</li>
+    <li>A legal deadline, such as a statute of limitations, is close. Under the NAIC model, an insurer negotiating with someone who has no lawyer must give written notice 30 days (first-party) or 60 days (third-party) before such a limit expires (Model 902, Section 7D).</li>
+  </ul>
   <p>
-    An attorney is worth considering when the dispute involves your legal rights and remedies
-    rather than just facts and arithmetic — for example, a denied claim you believe violates your
-    state's claims-handling rules, a significant unresolved diminished-value dispute in a state
-    where the law is unclear, or any situation where you're unsure of your legal options. A
-    consultation doesn't obligate you to litigate; it's a way to understand your position.
+    A consultation does not commit you to a lawsuit. Ask how the attorney charges before you start.
   </p>
+
+  <h2>And the state insurance department</h2>
+  <p>
+    If the problem is how the claim is being handled, such as no response, missed deadlines or an
+    unexplained denial, a complaint to your state insurance department is free. Under the NAIC model
+    regulation, an insurer that rejects a claim must tell you in writing, if you object, that the
+    department can review it (Section 7H). See
+    <a href="/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/">how to file a complaint</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you whether your specific situation warrants an appraisal clause or an attorney,
-    what either will cost, or what outcome to expect — those depend on your policy, your state, and
-    the specifics of your dispute.
+    It cannot tell you whether your policy has an appraisal clause, what it requires, what an
+    appraiser or attorney will charge, or how your dispute will end. Read your policy's conditions
+    section, and confirm your state's rules with its insurance department.
   </p>
 </GuideLayout>
+
+<style>
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+</style>

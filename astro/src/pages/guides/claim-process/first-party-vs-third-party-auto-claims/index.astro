@@ -1,10 +1,44 @@
 ---
 import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "First-Party vs. Third-Party Car Insurance Claims";
 const description =
-  "The difference between filing with your own insurer (first-party) versus the at-fault driver's insurer (third-party), and why it changes your rights.";
+  "Filing with your own insurer or the at-fault driver's: how each works, the model claim deadlines, getting your deductible back, and which to choose.";
 const path = "/guides/claim-process/first-party-vs-third-party-auto-claims/";
+
+// Worked example: illustrative figures only.
+const repair = 8_000;
+const deductible = 1_000;
+const yourFaultPct = 30;
+const insurerPaid = repair - deductible;
+const recoveredShare = (100 - yourFaultPct) / 100;
+const deductibleBack = Math.round(deductible * recoveredShare);
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const faqs: FaqItem[] = [
+  {
+    question: "Can I file with my own insurer even if the other driver was at fault?",
+    answer:
+      "Yes, if you have collision coverage. You pay your deductible, your insurer pays the rest and then tries to recover from the at-fault driver's insurer (subrogation). Under the NAIC model regulation, your insurer includes your deductible in that demand if you ask and shares what it recovers with you in proportion.",
+  },
+  {
+    question: "Can the other driver's insurer tell me to use my own insurance?",
+    answer:
+      "It can suggest it, but the NAIC model regulation says that where liability and damages are reasonably clear, an insurer should not recommend that third-party claimants claim under their own policies solely to avoid paying. Check your state's version of the rule.",
+  },
+  {
+    question: "Do the 15-day and 21-day deadlines apply in my state?",
+    answer:
+      "Only if your state adopted them. They come from a model regulation that states adopt in their own form, so the deadlines and who they protect can differ. Your state insurance department can tell you the rule that applies.",
+  },
+  {
+    question: "Which claim gets me diminished value?",
+    answer:
+      "Usually the third-party claim. Washington's insurance regulator, for example, says you typically file a diminished value claim against the at-fault party's insurer, not your own. Whether your own policy pays it depends on your state and policy.",
+  },
+];
 ---
 <GuideLayout
   title={title}
@@ -13,64 +47,111 @@ const path = "/guides/claim-process/first-party-vs-third-party-auto-claims/";
   h1="First-Party vs. Third-Party Auto Claims"
   cluster={{ name: "Claim Process", href: "/guides/claim-process/" }}
   publishedDate="2026-07-29"
-  reviewedDate="2026-07-29"
-  summary="A first-party claim is against your own insurer, under your own policy's contract terms. A third-party claim is against another driver's insurer, based on their legal liability to you — and the two follow meaningfully different rules."
+  reviewedDate="2026-12-12"
+  summary="A first-party claim is against your own insurer, under your own policy. A third-party claim is against the at-fault driver's insurer, based on that driver's legal liability to you. The rules, the deductible and what you can recover differ, so which one you file matters."
   sources={[
-    'National Association of Insurance Commissioners (NAIC), <a href="https://content.naic.org/sites/default/files/model-law-900.pdf" target="_blank" rel="noopener">Unfair Claims Settlement Practices Act (Model Act #900)</a> — a model law defining first-party and third-party claimants and setting baseline claims-handling standards; most states have adopted some version of it, but the specific text enacted varies by state.',
+    'National Association of Insurance Commissioners (NAIC), <a href="https://content.naic.org/sites/default/files/model-law-902.pdf" target="_blank" rel="noopener">Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)</a>, 1997: Section 3 (definitions of first-party and third-party claimant), Section 6 (15-day acknowledgment and replies), Section 7 (21-day decision, 45-day status letters, 30-day payment, statute-of-limitations notice), Section 8B (no steering third-party claimants to their own policy) and 8D (deductible in subrogation demands). States adopt their own versions.',
+    'NAIC, <a href="https://content.naic.org/sites/default/files/model-law-900.pdf" target="_blank" rel="noopener">Unfair Claims Settlement Practices Act (Model 900)</a>: the model law behind state unfair claims practices statutes.',
+    'Washington State Office of the Insurance Commissioner, <a href="https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim" target="_blank" rel="noopener">Filing an auto insurance claim</a>: deductible recovery through subrogation, partial recovery when you share fault, and diminished value claims against the at-fault party\'s insurer.',
   ]}
   relatedLinks={[
-    { label: "Settlement Check Breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
-    { label: "When to Consider an Independent Appraisal or Attorney", href: "/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/" },
+    { label: "Settlement check breakdown calculator", href: "/calculators/settlement-check-breakdown/" },
+    { label: "Independent appraiser or attorney for a car claim?", href: "/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/" },
     { label: "Car insurance claim checklist", href: "/guides/claim-process/auto-claim-evidence-checklist/" },
-    { label: "Does Your State Allow a First-Party Diminished Value Claim?", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
-    { label: "Rental Car & Loss-of-Use Reimbursement", href: "/guides/claim-process/rental-car-loss-of-use-reimbursement/" },
-    { label: "Diminished value vs. total loss: which claim fits?", href: "/guides/claim-process/diminished-value-vs-total-loss-which-claim/" },
+    { label: "Diminished value by state: first-party vs third-party", href: "/guides/diminished-value/state-laws-first-party-diminished-value-claims/" },
+    { label: "Rental car and loss of use reimbursement", href: "/guides/claim-process/rental-car-loss-of-use-reimbursement/" },
+    { label: "How to file a complaint against an insurance company", href: "/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/" },
   ]}
+  structuredData={[buildFaqSchema(faqs)]}
 >
   <h2>The core distinction</h2>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="First-party vs third-party claims comparison"><table>
-    <thead><tr><th><span class="visually-hidden">Comparison aspect</span></th><th>First-party claim</th><th>Third-party claim</th></tr></thead>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="First-party vs third-party claims comparison (scrolls sideways on small screens)"><table>
+    <thead><tr><th scope="col">Question</th><th scope="col">First-party claim</th><th scope="col">Third-party claim</th></tr></thead>
     <tbody>
-      <tr><td><strong>Who you claim against</strong></td><td>Your own insurer</td><td>Another driver's insurer</td></tr>
-      <tr><td><strong>Basis of the claim</strong></td><td>Your own policy's contract terms</td><td>Their legal liability for the accident</td></tr>
-      <tr><td><strong>Fault typically matters?</strong></td><td>Often less (depends on coverage type)</td><td>Central — liability usually must be established</td></tr>
-      <tr><td><strong>Deductible?</strong></td><td>Yours may apply (collision/comprehensive)</td><td>Generally none — you're not the policyholder</td></tr>
+      <tr><th scope="row">Who you claim against</th><td>Your own insurer</td><td>The at-fault driver's insurer</td></tr>
+      <tr><th scope="row">Basis</th><td>Your policy's terms (collision, comprehensive, uninsured motorist)</td><td>The other driver's legal liability for the crash</td></tr>
+      <tr><th scope="row">Does fault matter?</th><td>Not for collision coverage to pay; it affects whether your deductible is recovered later</td><td>Yes. Liability usually has to be accepted or shown first</td></tr>
+      <tr><th scope="row">Deductible</th><td>You pay it, then may get some or all back through subrogation</td><td>None: you are not their policyholder</td></tr>
+      <tr><th scope="row">Diminished value</th><td>Depends on your state and policy; often not covered</td><td>The usual route</td></tr>
+      <tr><th scope="row">Speed</th><td>Can be faster, since your insurer does not have to wait for a fault decision</td><td>Can stall while fault is disputed</td></tr>
     </tbody>
   </table></div>
 
-  <h2>Why the NAIC model act matters here</h2>
+  <h2>Which one should you file?</h2>
+  <ul>
+    <li><strong>Third-party</strong> usually makes sense when the other driver is clearly at fault, is insured, and their insurer accepts liability. You pay no deductible and can claim diminished value and loss of use.</li>
+    <li><strong>First-party</strong> usually makes sense when fault is disputed, the other driver is uninsured or unidentified (uninsured motorist coverage), their insurer is slow, or you need the car fixed now. Your insurer can recover from the other side later.</li>
+    <li><strong>Both</strong> is common: repairs through your own collision coverage, then a third-party claim for what your policy does not pay, such as diminished value. Tell each insurer about the other claim.</li>
+  </ul>
+
+  <h2 id="deadlines">The model claim-handling deadlines</h2>
   <p>
-    The National Association of Insurance Commissioners' Unfair Claims Settlement Practices Act is
-    a model law — a template most states have adopted in some form — that defines a "first party
-    claimant" as someone asserting a right to payment under their own policy, and sets baseline
-    standards insurers must meet for prompt, reasonable claims handling for both first- and
-    third-party claimants. Because it's a <em>model</em> act, the specific rules that actually apply
-    to you depend on how your state enacted (and possibly modified) it.
+    Many states base their claims-handling rules on two NAIC models: the Unfair Claims Settlement
+    Practices Act (Model 900) and its regulation (Model 902). Model 902 sets these deadlines. They
+    count calendar days, and each state adopts its own version, so check yours.
   </p>
-  <p class="state-note">
-    <strong>What varies by state:</strong> exactly which claims-handling standards apply, how
-    strictly they're enforced, and whether they create a private right to sue for violations, all
-    differ by state. Check your own state insurance department's consumer resources for your
-    state's specific rules.
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Model claim-handling deadlines (scrolls sideways on small screens)"><table>
+    <caption>Deadlines in NAIC Model Regulation 902</caption>
+    <thead><tr><th scope="col">What the insurer must do</th><th scope="col">Deadline</th><th scope="col">Applies to</th><th scope="col">Section</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Acknowledge your claim (unless it pays within that time)</th><td>15 days from notice</td><td>All claimants</td><td>6A</td></tr>
+      <tr><th scope="row">Reply to your other messages that expect a response</th><td>15 days</td><td>All claimants</td><td>6C</td></tr>
+      <tr><th scope="row">Accept or deny the claim</th><td>21 days after proof of loss</td><td>First-party</td><td>7A</td></tr>
+      <tr><th scope="row">If more time is needed, say why</th><td>Within 21 days, then every 45 days</td><td>First-party</td><td>7B</td></tr>
+      <tr><th scope="row">Pay an amount that is settled and not disputed</th><td>30 days after accepting liability</td><td>All claimants</td><td>7F</td></tr>
+      <tr><th scope="row">Warn an unrepresented claimant that a legal time limit is near</th><td>30 days before (first-party), 60 days before (third-party)</td><td>Both</td><td>7D</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    Model 902 also says a denial must be in writing and cite the policy provision relied on
+    (Section 7A), and that if you object to a rejection, the insurer must tell you in writing that
+    the state insurance department can review it (Section 7H). If an insurer misses these, see
+    <a href="/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/">how to file a complaint</a>.
   </p>
 
-  <h2>Why the distinction affects your total-loss or DV claim</h2>
+  <h2 id="deductible">Getting your deductible back</h2>
   <p>
-    A first-party total-loss claim runs through your own policy's ACV/deductible/loan-payoff
-    mechanics — exactly what the
-    <a href="/calculators/settlement-check-breakdown/">Settlement Check Breakdown calculator</a>
-    traces. A third-party diminished-value claim instead depends on the other driver's liability and
-    your state's rules on whether first-party or third-party DV claims are even recognized — which
-    varies significantly and should be confirmed with your state insurance department or an
-    attorney.
+    When your own insurer pays and the other driver was at fault, it can recover what it paid from
+    the at-fault driver's insurer. This is subrogation. Model 902 Section 8D says the insurer shall,
+    if you ask, include your deductible in its demand, and share what it recovers with you in
+    proportion. Washington's insurance regulator states that your company must include your
+    deductible in its demand, and that if you were partly at fault you recover only a percentage of it.
   </p>
+  <div class="example-box">
+    <p>
+      <strong>Worked example (invented figures).</strong> Repairs cost {usd(repair)}. You pay your
+      {usd(deductible)} deductible and your insurer pays {usd(insurerPaid)}. The investigation finds
+      you {yourFaultPct}% at fault, so your insurer recovers {100 - yourFaultPct}% from the other side,
+      and you get {100 - yourFaultPct}% of your deductible back: <strong>{usd(deductibleBack)}</strong>.
+      Under Section 8D, no collection costs may be taken from your deductible share unless an
+      outside attorney is hired to collect it.
+    </p>
+  </div>
+  <p>
+    Your insurer expects you to cooperate while it recovers. Tell it before you settle anything
+    directly with the at-fault driver or their insurer, so you do not cut off its right to recover.
+  </p>
+
+  <h2>Why it matters for a total loss or diminished value claim</h2>
+  <p>
+    A first-party total loss runs through your own policy: actual cash value, minus your deductible,
+    with any loan paid first. The
+    <a href="/calculators/settlement-check-breakdown/">settlement check breakdown calculator</a>
+    traces that. A diminished value claim usually goes to the at-fault driver's insurer, and whether
+    your own insurer must pay it depends on your state; see
+    <a href="/guides/diminished-value/state-laws-first-party-diminished-value-claims/">diminished value by state</a>.
+    Model 902 Section 8B also says that where liability and damages are reasonably clear, an insurer
+    should not tell a third-party claimant to claim under their own policy just to avoid paying.
+  </p>
+
+  <FaqSection faqs={faqs} />
 
   <h2>What this guide cannot tell you</h2>
   <p>
-    It cannot tell you which type of claim applies to your specific accident, or what your state's
-    specific claims-handling timeline requirements are. For the diminished-value question
-    specifically, see <a href="/guides/diminished-value/state-laws-first-party-diminished-value-claims/">Does
-    Your State Allow a First-Party Diminished Value Claim?</a>
+    It cannot tell you which claim fits your accident, which deadlines your state adopted, or
+    whether your policy covers diminished value. The deadlines above are the model's; your state's
+    version may be shorter, longer or different in scope. Your state insurance department can
+    confirm the rules that apply to you.
   </p>
 </GuideLayout>
 

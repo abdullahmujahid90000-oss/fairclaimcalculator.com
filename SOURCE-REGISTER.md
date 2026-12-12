@@ -204,9 +204,14 @@ state-specific rules with their own state insurance department.
     (b) Georgia Office of Insurance and Safety Fire Commissioner, Directive
     08-P&C-2 (December 2008) — *primary*, same citation as register entry
     #1 above.
-12. **Building Diminished-Value Market Evidence** — methodology note
-    describing the clean-history vs. accident-history comparison technique;
-    not tied to an external legal source.
+12. **Building Diminished-Value Market Evidence** (expanded 2026-12-12) —
+    (a) Washington State Office of the Insurance Commissioner, [Filing an auto insurance claim](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim) —
+    *primary*, read 2026-12-12: diminished value is not paid automatically
+    and is subject to proof that market value fell after repair; claims
+    usually go to the at-fault party's insurer. (b) Georgia Directive
+    08-P&C-2 and (c) N.C. Gen. Stat. § 20-279.21(d)(1), as in entry 16.
+    Matching rules and the worked example are this site's method (same as
+    the DV calculator, minimum 2 listings per group); listings are invented.
 16. **Does Your State Allow a First-Party Diminished Value Claim?** (added
     2026-08-01) —
     (a) Wells-Dietel, B., Erkan-Barlow, A., &amp; Walkowiak, W., "Automobile
@@ -260,11 +265,25 @@ state-specific rules with their own state insurance department.
     Insurance Commissioners (NAIC),
     [Unfair Claims Settlement Practices Act (Model Act #900)](https://content.naic.org/sites/default/files/model-law-900.pdf)
     — *primary*, a model law defining first-party/third-party claimants and
-    baseline claims-handling standards; most states have adopted some
-    version, but enacted text varies by state.
-14. **When to Consider an Independent Appraisal or Attorney** — same
-    general appraisal-clause description as guide #8 above; not tied to one
-    external citation.
+    baseline claims-handling standards; states enact their own versions.
+    Added 2026-12-12: NAIC [Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)](https://content.naic.org/sites/default/files/model-law-902.pdf), 1997 —
+    *primary*, text extracted from the official PDF and read 2026-12-12:
+    §3 definitions, §6A/6C 15-day acknowledgment and replies, §7A/7B 21-day
+    decision and 45-day status letters, §7D statute-of-limitations notice
+    (30 days first-party, 60 third-party), §7F 30-day payment, §7H
+    department-review notice, §8B no steering third-party claimants, §8D
+    deductible in subrogation demands, proportional sharing. Also the
+    Washington OIC page [Filing an auto insurance claim](https://www.insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/filing-auto-insurance-claim) (deductible recovery, partial fault).
+14. **When to Consider an Independent Appraisal or Attorney** (expanded
+    2026-12-12) — (a) Wash. Rev. Code
+    [§ 48.18.620](https://app.leg.wa.gov/RCW/default.aspx?cite=48.18.620)
+    (2025 c 394 s 1) — *primary*, official text read 2026-12-12: required
+    appraisal clause for policies with first-party physical damage coverage
+    issued or renewed on or after 2026-01-01 (10-day appraiser selection,
+    15-day umpire, 30-day appraisal, any two agree binding, own appraiser
+    plus half the umpire). (b) NAIC Model 902 §8A(2)(e) right of recourse
+    (35 days) and §7D/§7H, as in entry 13. (c) N.C. Gen. Stat.
+    § 20-279.21(d)(1). Fees in the worked example are invented.
 15. **Auto Claim Evidence Checklist** — practical checklist compiled for
     this site, expanding on the Claim Letter Builder's own evidence
     checklist; not a citation to an external standard.

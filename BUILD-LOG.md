@@ -1529,3 +1529,30 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   contradicting About and the advertising disclosure (AdSense). Now consistent.
 - Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
   0 descriptions under 110 characters; axe 0 violations on 199 pages.
+
+### 2026-12-12 — Thin guides batch 1 (queue step 2, item 4)
+
+- `/guides/claim-process/first-party-vs-third-party-auto-claims/` 530 → 1,292
+  words: which claim to file, a table of the NAIC Model 902 deadlines (15-day
+  acknowledgment, 21-day decision, 45-day status letters, 30-day payment,
+  statute-of-limitations notice) with section numbers, deductible recovery
+  through subrogation with a worked example, no steering third-party claimants
+  (8B), 4 FAQs.
+- `/guides/diminished-value/building-diminished-value-market-evidence/` 549 →
+  1,168: why proof is needed (WA OIC), matching rules table, median comparison
+  worked example consistent with the calculator (minimum 2 per group), weak-spot
+  checks, evidence packet, 4 FAQs.
+- `/guides/claim-process/when-to-consider-an-independent-appraisal-or-attorney/`
+  559 → 1,275: route table (letter, appraisal, complaint, attorney), appraisal
+  steps from Washington's new required clause, Model 902 right of recourse
+  (8A(2)(e)) and 7H/7D notices, cost-benefit worked example, 4 FAQs.
+- New primary sources, each read at the source: NAIC Model Regulation 902
+  (text extracted from the official PDF); RCW 48.18.620 (official text, 2025 c
+  394 s 1, policies issued or renewed on or after 2026-01-01); Washington OIC
+  "Filing an auto insurance claim" (deductible recovery, diminished value).
+  Existing sources reused: Georgia Directive 08-P&C-2; N.C. Gen. Stat.
+  § 20-279.21(d)(1). Worked-example figures are invented and labelled.
+- Not used: California DOI auto guide pages (URLs now redirect to an unrelated
+  page); a Maryland DV advisory PDF (returned 403).
+- Verified: 221/221 tests; typecheck 0 errors; build OK; audit gates all pass;
+  axe 0 violations on 199 pages. SOURCE-REGISTER.md entries 12–14 updated.
