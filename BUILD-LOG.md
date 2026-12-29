@@ -1703,3 +1703,13 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - State pages with no percentage: title now "Threshold and Formula", with a
   link to that section. Oklahoma's title says 70% since Nov. 2026.
 - Recheck clicks and positions in Search Console about 4 weeks after deploy.
+
+### 2026-12-29 — Short accident pages, batch 1
+
+- Sourced detail for Rhode Island, Alaska, New Hampshire, Michigan, Nebraska,
+  Tennessee and Massachusetts. New optional `sourceChecked` and source `note`
+  fields, so pages don't claim an official page was re-read when it wasn't.
+- Corrections: Alaska (no driver report when an officer investigated) and
+  Tennessee (immediate police notice at $50).
+- To recheck on official sites: all FindLaw-based details, Tennessee's $50 line
+  and Nebraska's post-July 2026 text first.

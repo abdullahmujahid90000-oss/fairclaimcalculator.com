@@ -88,8 +88,8 @@ const structuredData = [buildFaqSchema(faqs)];
   reviewedDate={checked}
   summary={answer}
   sources={[
-    `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${checked}.`,
-    ...(entry.moreSources ?? []).map((m) => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a> — official text.`),
+    `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${entry.sourceChecked ?? checked}.`,
+    ...(entry.moreSources ?? []).map((m) => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a> — ${m.note ?? "official text"}.`),
     ...(copy ? [`<a href="${copy.sourceUrl}" target="_blank" rel="noopener">${copy.sourceLabel}</a> — crash report copies, checked ${CRASH_REPORT_COPIES_CHECKED}.`] : []),
   ]}
   relatedLinks={[

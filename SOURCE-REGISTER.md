@@ -631,6 +631,19 @@ General, Ohio Revised Code (codes.ohio.gov), Massachusetts legislature.
   Insurance Department.
 - Refused or timed out: HI, AK, MA, NH, NE, RI, TN, MI official crash pages.
 
+Second batch, same day (accident-reporting details). The official legislature
+sites timed out or refused, so statutes were read in FindLaw's copies; each
+page states the copy's date:
+- R.I. Gen. Laws §§ 31-26-3, -3.1, -4, -6, -7, -9, -13 (to Jan 1, 2026).
+- AS 28.35.080 (to Jan 1, 2025); UAF Police vehicle safety page.
+- MCL 257.619-.622, .624; 500.3135, .3145 (to Jan 1, 2025).
+- Tenn. Code §§ 55-10-106, -107, -108, -111, -114; 55-12-104 (to Jan 2, 2024);
+  tn.gov Owner Operator Report page (read directly).
+- M.G.L. c. 90 §§ 26, 29 (to Jan 1, 2025).
+- Neb. Rev. Stat. §§ 60-695, -696, -697, -699 (to Jan 1, 2024; predates the
+  $2,000 change, which rests on the NDOT page read in September).
+- New Hampshire form DSMV 400 (rev. 04/14), copy on the Town of Ashland site.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as
