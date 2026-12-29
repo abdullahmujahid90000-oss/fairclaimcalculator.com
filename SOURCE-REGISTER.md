@@ -615,6 +615,22 @@ Not reachable (bot protection or connection refused): Michigan legislature
 and Secretary of State, Arkansas code (Justia), Arkansas DFA and Attorney
 General, Ohio Revised Code (codes.ohio.gov), Massachusetts legislature.
 
+### 2026-12-29 additions
+
+- Indiana: BMV proof of financial responsibility page; Driver's Manual ch. 8
+  (PDF read); Ind. Code § 9-26-1-1.1 (FindLaw copy, current to Jan 1, 2026).
+- Virginia: Va. Code §§ 46.2-371, -372, -373 (law.lis.virginia.gov); DMV
+  "Reporting a Crash to DMV".
+- Washington: RCW 46.52.030; WAC 446-85-010.
+- Kentucky State Police civilian collision reports; Arkansas DFA Safety
+  Responsibility.
+- Ark. Code § 27-14-2301 (2025, Justia) and Arkansas Attorney General
+  "Salvage Titles": read from copies saved by the site owner.
+- Insurer-notice guide: NY DFS "Filing Claims Under Your Own Policy"; 11 NYCRR
+  65-1.1; 10 CCR § 2695.4; Fla. Stat. § 627.736; TDI cb020; NAIC; Utah
+  Insurance Department.
+- Refused or timed out: HI, AK, MA, NH, NE, RI, TN, MI official crash pages.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as

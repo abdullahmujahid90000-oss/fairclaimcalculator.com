@@ -51,6 +51,10 @@ export interface StateCrashReporting {
   sourceLabel: string;
   /** More state-specific facts, each from `sourceUrl` or `moreSources`. */
   details?: string[];
+  /** Replaces the standard answer sentence where the state's rule doesn't fit it. */
+  answer?: string;
+  /** Date this entry was last checked, when later than CRASH_REPORTING_CHECKED. */
+  checked?: string;
   /** Other official sources the details come from. */
   moreSources?: { label: string; url: string }[];
 }
@@ -98,6 +102,14 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
     reportTo: "Arkansas Department of Finance and Administration (DFA), Safety Responsibility",
     deadline: "Within 30 days",
     formName: "SR-1 Motor Vehicle Accident Report",
+    checked: "2026-12-29",
+    details: [
+      "The SR-1 is about insurance, not blame. DFA asks for it regardless of who was at fault, and the rules can apply even if nobody got a ticket.",
+      "DFA's Safety Responsibility office uses the report to check that the people involved can pay for the damage. A driver without coverage can be told to post security or face suspension.",
+      "If you get a notice about security or suspension, a written request for a hearing must reach DFA within 20 days.",
+      "The form is linked from DFA's Safety Responsibility page. The office's phone number is (501) 682-7100.",
+      "DFA warns about scam text messages that ask for payment. Don't pay from a text; call the office instead.",
+    ],
     sourceUrl: "https://www.dfa.arkansas.gov/office/driver-services/safety-responsibility-2/",
     sourceLabel: "Arkansas DFA — Safety Responsibility",
   },
@@ -216,14 +228,27 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
   },
   {
     state: "Indiana",
-    kind: "driver-report",
-    trigger: "Injury, death, or total property damage of $1,000 or more.",
-    reportTo: "Indiana Bureau of Motor Vehicles (BMV)",
-    deadline: "Within 10 days",
-    formName: "Indiana Operator's Proof of Insurance/Crash Report (SR21)",
-    note: "Failure to report can lead to suspension of your license and registration.",
+    kind: "police-notice",
+    trigger: "Any crash that injures or kills someone.",
+    reportTo: "Local police, the county sheriff, the nearest state police post, or 911",
+    deadline: "Immediately",
+    formName: null,
+    checked: "2026-12-29",
+    answer: "Yes, if anyone was hurt or killed: tell police immediately, by the quickest means available. The Indiana law, driver's manual chapter and BMV page we read do not mention a separate crash report that drivers file with the BMV, although many websites still describe a 10-day one.",
+    note: "What the BMV asks for after a crash is proof of insurance. If it receives an accident report that involves you, it mails a request, and your insurer has to answer it.",
+    details: [
+      "Your insurer answers the BMV electronically with a Certificate of Compliance. The BMV must receive it within 90 days of mailing the request, or your driving privileges are suspended.",
+      "Showing your insurance card to the officer is not enough. The BMV says that information is not passed on to it, so watch your mail after a crash and send any request to your insurer the same day.",
+      "If you hit an unattended car or other property, take reasonable steps to find the owner. If you can't, contact a law enforcement agency and give your information.",
+      "In every crash you must stop, stay at the scene, give your name, address and registration number, and show your license.",
+      "Older guides tell Indiana drivers to file an Operator's Proof of Insurance/Crash Report (SR21) within 10 days when damage reaches $1,000. Neither the BMV's current proof-of-insurance page nor its driver's manual chapter mentions it. If you receive a form or letter that asks for one, follow the letter and call the BMV.",
+    ],
     sourceUrl: "https://www.in.gov/bmv/licenses-permits-ids/suspension-and-reinstatement/proof-of-financial-responsibility",
     sourceLabel: "Indiana BMV — Proof of Financial Responsibility",
+    moreSources: [
+      { label: "Indiana Code § 9-26-1-1.1 (FindLaw copy, current to January 1, 2026)", url: "https://codes.findlaw.com/in/title-9-motor-vehicles/in-code-sect-9-26-1-1-1/" },
+      { label: "Indiana BMV Driver's Manual, Chapter 8", url: "https://www.in.gov/bmv/licenses-permits-ids/files/Drivers_Manual_Chapter_8.pdf" },
+    ],
   },
   {
     state: "Iowa",
@@ -255,6 +280,14 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
     deadline: "Within 10 days",
     formName: "Commonwealth of Kentucky Civilian Traffic Collision Report",
     note: "Kentucky State Police has an online civilian collision reporting site. Do not file one if an officer investigated.",
+    checked: "2026-12-29",
+    details: [
+      "The report is filed online, through the Kentucky State Police portal. You get a report number when you submit it, which your insurer may ask for.",
+      "Add as much as you know. Where you don't know something, such as the other driver's name, Kentucky State Police says to enter \"UNK\".",
+      "If an officer came and is writing the report, you don't need a second one. Allow about 10 days for the officer's report to appear.",
+      "Kentucky State Police does not investigate civilian reports, check anyone's insurance, or release the other people's identifying information. It is a record of your account, not a finding of fault.",
+      "Submitted reports are kept for up to two years and can be requested through an open records request, so save your own copy.",
+    ],
     sourceUrl: "https://www.kentuckystatepolice.ky.gov/civilian-collision-reports",
     sourceLabel: "Kentucky State Police — Civilian Collision Reports",
   },
@@ -566,13 +599,26 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
   {
     state: "Virginia",
     kind: "police-notice",
-    trigger: "Police report crashes that cause injury, death, or property damage of $1,500 or more on a public road (form FR300P). A driver, owner or representative can also report a crash to DMV voluntarily, e.g. one police did not report.",
-    reportTo: "Police; Virginia DMV",
-    deadline: null,
-    formName: "FR200 accident report (with CRD-93 request form)",
-    note: "Virginia DMV's FR200 is a voluntary driver report, mailed to DMV's Insurance Verification Division with the CRD-93 request form and an $8 fee. Copies of police crash reports cost $8.",
-    sourceUrl: "https://www.dmv.virginia.gov/vehicles/general/crash-dmv",
-    sourceLabel: "Virginia DMV — Reporting a Crash to DMV",
+    trigger: "Any crash that injures or kills someone.",
+    reportTo: "A law enforcement officer (a report to Virginia DMV is optional)",
+    deadline: "Immediately",
+    formName: "FR200 accident report, optional (sent with form CRD-93)",
+    checked: "2026-12-29",
+    answer: "Yes, if anyone was hurt or killed: Virginia law says the driver must immediately notify a law enforcement officer. You may also send DMV your own report of any crash, but you don't have to.",
+    note: "The optional driver report is form FR200, sent to Virginia DMV with form CRD-93 and an $8 payment. It is useful when police did not write a report, or when you think the other car was uninsured.",
+    details: [
+      "The $3,000 figure is about the officer's report, not yours. An officer who investigates a crash with injury, death or apparent total damage of $3,000 or more must send DMV a written report within 24 hours of finishing the investigation. Older guides, and this page until December 2026, gave $1,500.",
+      "Willfully failing to report an injury or fatal crash to police is a Class 4 misdemeanor.",
+      "Anyone involved in a crash may send DMV a written report if there was injury, death or property damage, or if they have reason to believe a vehicle was uninsured. The law sets no deadline for this optional report.",
+      "When DMV gets a report like that, it must require the owner of the vehicle to give details of the insurance on it. That makes the FR200 a practical step when the other driver won't share their insurance.",
+    ],
+    sourceUrl: "https://law.lis.virginia.gov/vacode/title46.2/chapter3/section46.2-371/",
+    sourceLabel: "Code of Virginia § 46.2-371",
+    moreSources: [
+      { label: "Code of Virginia § 46.2-372", url: "https://law.lis.virginia.gov/vacode/title46.2/chapter3/section46.2-372/" },
+      { label: "Code of Virginia § 46.2-373", url: "https://law.lis.virginia.gov/vacode/title46.2/chapter3/section46.2-373/" },
+      { label: "Virginia DMV — Reporting a Crash to DMV", url: "https://www.dmv.virginia.gov/vehicles/general/crash-dmv" },
+    ],
   },
   {
     state: "Washington",
@@ -582,6 +628,16 @@ export const STATE_CRASH_REPORTING: StateCrashReporting[] = [
     deadline: "Within 4 days",
     formName: "Motor Vehicle Collision Report (MVCR)",
     note: "File online through WSP's OMVCR system (you get a report number immediately), by mail, or by email.",
+    checked: "2026-12-29",
+    details: [
+      "The four-day rule is in state law (RCW 46.52.030). You are excused when a law enforcement officer has to file the report instead.",
+      "The law lets the State Patrol set the damage line by rule. It has been $1,000 since January 1, 2015.",
+      "The report asks for the location, the people and vehicles involved, insurance, injuries, damage, and whether a driver was distracted. Collect these at the scene, because four days is one of the shorter deadlines.",
+    ],
+    moreSources: [
+      { label: "RCW 46.52.030", url: "https://app.leg.wa.gov/rcw/default.aspx?cite=46.52.030" },
+      { label: "WAC 446-85-010", url: "https://app.leg.wa.gov/wac/default.aspx?cite=446-85-010" },
+    ],
     sourceUrl: "https://wsp.wa.gov/driver/collision-records/",
     sourceLabel: "Washington State Patrol — Collision Reports",
   },

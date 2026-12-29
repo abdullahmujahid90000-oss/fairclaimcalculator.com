@@ -49,6 +49,9 @@ const answerSentence: Record<string, string> = {
   unconfirmed: `Check with the state. ${entry.trigger}`,
 };
 
+const answer = entry.answer ?? answerSentence[entry.kind];
+const checked = entry.checked ?? CRASH_REPORTING_CHECKED;
+
 const copy = CRASH_REPORT_COPIES[s];
 
 const neighbors = (BORDERING_STATES[s] ?? [])
@@ -58,7 +61,7 @@ const neighbors = (BORDERING_STATES[s] ?? [])
 const faqs: FaqItem[] = [
   {
     question: `Do I have to report a car accident in ${s}?`,
-    answer: answerSentence[entry.kind],
+    answer,
   },
   ...(entry.formName
     ? [{ question: `What form do I use to report a crash in ${s}?`, answer: `${entry.formName}${entry.reportTo ? `, filed with ${entry.reportTo}` : ""}. Download it from the official source: ${entry.sourceLabel}.` }]
@@ -82,10 +85,10 @@ const structuredData = [buildFaqSchema(faqs)];
   h1={`${s} Car Accident Reporting Requirements`}
   cluster={{ name: "Car Accident Reporting by State", href: "/guides/accident-reporting/" }}
   publishedDate={CRASH_REPORTING_CHECKED}
-  reviewedDate={CRASH_REPORTING_CHECKED}
-  summary={answerSentence[entry.kind]}
+  reviewedDate={checked}
+  summary={answer}
   sources={[
-    `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${CRASH_REPORTING_CHECKED}.`,
+    `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${checked}.`,
     ...(entry.moreSources ?? []).map((m) => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a> — official text.`),
     ...(copy ? [`<a href="${copy.sourceUrl}" target="_blank" rel="noopener">${copy.sourceLabel}</a> — crash report copies, checked ${CRASH_REPORT_COPIES_CHECKED}.`] : []),
   ]}
@@ -167,6 +170,7 @@ const structuredData = [buildFaqSchema(faqs)];
   )}
 
   <p class="next-steps">
+    Telling the state is separate from <a href="/guides/claim-process/how-long-to-report-an-accident-to-insurance/">telling your insurer</a>.
     Next: the <a href="/guides/claim-process/what-to-do-after-a-car-accident/">after-an-accident checklist</a>
     and the free <a href="/my-claim/">My Claim tracker</a>.
   </p>

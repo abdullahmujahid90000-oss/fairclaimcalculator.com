@@ -1671,3 +1671,23 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; gates all 0;
   thin_lt700 14 → 2; axe 0 violations.
 
+
+## 2026-12-29 — Search Console data: indexing restored, three corrections, new guide
+
+- Data (Search Console, Sept 28 to Dec 27): 53 clicks, 9,470 impressions, CTR
+  0.6%, average position 37.4. Ahrefs Domain Rating 0.
+- The November and December noindex decisions were made without this data.
+  Hidden threshold pages had 20 clicks / 1,877 impressions; accident pages
+  hidden on Dec 10 had 9 clicks / 2,212 impressions.
+- Re-indexed: 26 threshold pages (every confirmed state; Mississippi, New
+  Hampshire, New Mexico, Utah stay out) and 12 accident-reporting pages with
+  40+ impressions. 36 accident pages stay noindex until they have more detail.
+- Corrections (logged on /corrections/): Indiana (no 10-day SR21 duty found in
+  current sources), Virginia ($3,000 officer-report line, not $1,500), Arkansas
+  threshold (separate water-damage test, no percentage).
+- More detail: Indiana, Virginia, Arkansas, Kentucky, Washington accident pages.
+- New guide: /guides/claim-process/how-long-to-report-an-accident-to-insurance/.
+- Trade-off: thin_lt700 rises from 2 to 36, all re-indexed state pages. They
+  need sourced detail, not filler. Shortest first: Rhode Island, Alaska, New
+  Hampshire, Michigan, Nebraska, Tennessee, Massachusetts. Official sites
+  refused automated reading; the owner can save the pages in research/sources/.

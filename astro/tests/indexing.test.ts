@@ -6,10 +6,10 @@ import {
 } from "../src/lib/seo/indexing.mjs";
 
 describe("isNoindexThresholdStatePage", () => {
-  it("keeps templated threshold state pages out of search", () => {
-    expect(isNoindexThresholdStatePage("/guides/total-loss/state-total-loss-threshold-laws/texas/")).toBe(true);
+  it("keeps threshold state pages with an unconfirmed rule out of search", () => {
+    expect(isNoindexThresholdStatePage("/guides/total-loss/state-total-loss-threshold-laws/utah/")).toBe(true);
     expect(
-      isNoindexThresholdStatePage("https://www.fairclaimcalculator.com/guides/total-loss/state-total-loss-threshold-laws/washington-dc/"),
+      isNoindexThresholdStatePage("https://www.fairclaimcalculator.com/guides/total-loss/state-total-loss-threshold-laws/new-mexico/"),
     ).toBe(true);
   });
 
@@ -30,14 +30,14 @@ describe("INDEXED_THRESHOLD_STATE_SLUGS (2026-11-21)", () => {
 });
 
 describe("isNoindexAccidentReportingStatePage (2026-12-10)", () => {
-  it("keeps templated accident-reporting state pages out of search", () => {
+  it("keeps accident-reporting pages without proven demand or detail out of search", () => {
     expect(isNoindexAccidentReportingStatePage("/guides/accident-reporting/texas/")).toBe(true);
-    expect(isNoindexAccidentReportingStatePage("https://www.fairclaimcalculator.com/guides/accident-reporting/alaska/")).toBe(true);
+    expect(isNoindexAccidentReportingStatePage("https://www.fairclaimcalculator.com/guides/accident-reporting/connecticut/")).toBe(true);
   });
 
-  it("keeps the hub and the three pages under 0.60 indexed", () => {
+  it("keeps the hub and the pages with detail or proven demand indexed", () => {
     expect(isNoindexAccidentReportingStatePage("/guides/accident-reporting/")).toBe(false);
-    for (const s of ["california", "florida", "ohio"]) {
+    for (const s of ["california", "florida", "ohio", "indiana", "virginia", "arkansas"]) {
       expect(isNoindexAccidentReportingStatePage(`/guides/accident-reporting/${s}/`)).toBe(false);
     }
     expect(isNoindexAccidentReportingStatePage("/guides/total-loss/state-total-loss-threshold-laws/texas/")).toBe(false);
@@ -45,7 +45,7 @@ describe("isNoindexAccidentReportingStatePage (2026-12-10)", () => {
 
   it("isNoindexStatePage covers both sets", () => {
     expect(isNoindexStatePage("/guides/accident-reporting/texas/")).toBe(true);
-    expect(isNoindexStatePage("/guides/total-loss/state-total-loss-threshold-laws/texas/")).toBe(true);
+    expect(isNoindexStatePage("/guides/total-loss/state-total-loss-threshold-laws/utah/")).toBe(true);
     expect(isNoindexStatePage("/guides/accident-reporting/ohio/")).toBe(false);
   });
 });

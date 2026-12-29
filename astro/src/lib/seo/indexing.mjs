@@ -19,28 +19,59 @@
 // more state-specific substance (roadmap topic 17). States whose rule could
 // not be confirmed (Mississippi, New Hampshire, New Mexico, Utah) stay out
 // whatever they measure.
+//
+// 2026-12-29: Search Console showed the hidden pages were earning clicks (the
+// 26 with data had 20 of the site's 53 clicks in three months), so every
+// state with a confirmed rule is indexed again. Similarity alone no longer
+// keeps a page out; an unconfirmed rule still does.
 export const INDEXED_THRESHOLD_STATE_SLUGS = [
+  "alabama",
   "alaska",
+  "arizona",
   "arkansas",
   "california",
+  "colorado",
   "connecticut",
+  "delaware",
   "florida",
   "georgia",
   "hawaii",
+  "idaho",
   "illinois",
   "indiana",
+  "iowa",
+  "kansas",
   "kentucky",
+  "louisiana",
+  "maine",
+  "maryland",
   "massachusetts",
   "michigan",
   "minnesota",
+  "missouri",
+  "montana",
+  "nebraska",
+  "nevada",
   "new-jersey",
   "new-york",
+  "north-carolina",
   "north-dakota",
+  "ohio",
+  "oklahoma",
+  "oregon",
   "pennsylvania",
   "rhode-island",
+  "south-carolina",
   "south-dakota",
+  "tennessee",
+  "texas",
+  "vermont",
   "virginia",
   "washington",
+  "washington-dc",
+  "west-virginia",
+  "wisconsin",
+  "wyoming",
 ];
 
 export const THRESHOLD_STATE_PATH = "/guides/total-loss/state-total-loss-threshold-laws/";
@@ -60,7 +91,27 @@ export function isNoindexThresholdStatePage(urlOrPath) {
 // (noindex,follow, out of the sitemap) until each is rewritten with
 // state-specific substance and measures under 0.60. Add a slug here once
 // its page passes.
-export const INDEXED_ACCIDENT_REPORTING_STATE_SLUGS = ["california", "florida", "ohio"];
+//
+// 2026-12-29: 12 pages with a confirmed rule and proven search demand (40+
+// impressions in three months of Search Console data) are indexed again.
+// The rest wait for state-specific detail.
+export const INDEXED_ACCIDENT_REPORTING_STATE_SLUGS = [
+  "alaska",
+  "arkansas",
+  "california",
+  "florida",
+  "indiana",
+  "kentucky",
+  "massachusetts",
+  "michigan",
+  "nebraska",
+  "new-hampshire",
+  "ohio",
+  "rhode-island",
+  "tennessee",
+  "virginia",
+  "washington",
+];
 
 export const ACCIDENT_REPORTING_STATE_PATH = "/guides/accident-reporting/";
 
