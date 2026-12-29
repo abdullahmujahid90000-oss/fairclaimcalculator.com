@@ -85,6 +85,7 @@ export const TOPIC_CLUSTERS: TopicCluster[] = [
     keyTools: ["/my-claim/", "/calculators/claim-letter-builder/"],
     pages: [
       { href: "/guides/claim-process/first-party-vs-third-party-auto-claims/", label: "First-party vs. third-party claims", desc: "Claiming on your own policy or the other driver's, and what changes.", kind: "guide" },
+      { href: "/guides/claim-process/how-long-to-report-an-accident-to-insurance/", label: "How long to report an accident to insurance", desc: "What policies and state rules say about telling your insurer, with a notice you can copy.", kind: "guide" },
       { href: "/my-claim/", label: "My Claim tracker", desc: "A private, browser-saved timeline, checklist and contact log for your claim.", kind: "tool" },
       { href: "/forms/claim-communication-log/", label: "Insurance claim log template (PDF)", desc: "A printable log for every call and email with the insurer.", kind: "form" },
       { href: "/guides/claim-process/rental-car-loss-of-use-reimbursement/", label: "Rental car and loss of use after an accident", desc: "When the insurer pays for a rental, and for how long.", kind: "guide" },

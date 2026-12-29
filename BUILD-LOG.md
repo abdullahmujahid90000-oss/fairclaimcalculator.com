@@ -1671,3 +1671,53 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
 - Verified: 221/221 tests; typecheck 0 errors; build OK; gates all 0;
   thin_lt700 14 → 2; axe 0 violations.
 
+
+## 2026-12-29 — Search Console data: indexing restored, three corrections, new guide
+
+- Data (Search Console, Sept 28 to Dec 27): 53 clicks, 9,470 impressions, CTR
+  0.6%, average position 37.4. Ahrefs Domain Rating 0.
+- The November and December noindex decisions were made without this data.
+  Hidden threshold pages had 20 clicks / 1,877 impressions; accident pages
+  hidden on Dec 10 had 9 clicks / 2,212 impressions.
+- Re-indexed: 26 threshold pages (every confirmed state; Mississippi, New
+  Hampshire, New Mexico, Utah stay out) and 12 accident-reporting pages with
+  40+ impressions. 36 accident pages stay noindex until they have more detail.
+- Corrections (logged on /corrections/): Indiana (no 10-day SR21 duty found in
+  current sources), Virginia ($3,000 officer-report line, not $1,500), Arkansas
+  threshold (separate water-damage test, no percentage).
+- More detail: Indiana, Virginia, Arkansas, Kentucky, Washington accident pages.
+- New guide: /guides/claim-process/how-long-to-report-an-accident-to-insurance/.
+- Trade-off: thin_lt700 rises from 2 to 36, all re-indexed state pages. They
+  need sourced detail, not filler. Shortest first: Rhode Island, Alaska, New
+  Hampshire, Michigan, Nebraska, Tennessee, Massachusetts. Official sites
+  refused automated reading; the owner can save the pages in research/sources/.
+
+### Later on 2026-12-29 — titles and answers matched to real searches
+
+- Query report: most "[state] total loss threshold" impressions went to the hub
+  at about position 80, while the state pages were hidden.
+- /calculators/total-loss-offer-audit/: retitled "Total Loss Value Calculator"
+  (the wording in the query report); new section on working out ACV.
+- /calculators/total-loss-threshold-checker/: new section on the total loss
+  formula ("total loss formula calculator" had 99 impressions and no answer).
+- State pages with no percentage: title now "Threshold and Formula", with a
+  link to that section. Oklahoma's title says 70% since Nov. 2026.
+- Recheck clicks and positions in Search Console about 4 weeks after deploy.
+
+### 2026-12-29 — Short accident pages, batch 1
+
+- Sourced detail for Rhode Island, Alaska, New Hampshire, Michigan, Nebraska,
+  Tennessee and Massachusetts. New optional `sourceChecked` and source `note`
+  fields, so pages don't claim an official page was re-read when it wasn't.
+- Corrections: Alaska (no driver report when an officer investigated) and
+  Tennessee (immediate police notice at $50).
+- To recheck on official sites: all FindLaw-based details, Tennessee's $50 line
+  and Nebraska's post-July 2026 text first.
+
+### 2026-12-29 — Short accident pages, batch 2
+
+- Minnesota, Hawaii and Connecticut rewritten from sources, with report-copy
+  instructions. Now indexed: over 800 words each, closest sibling 0.44.
+- Corrections: Minnesota (duty to call police after an injury), Hawaii
+  (immediate police notice), Connecticut (driver report ended in 1990).
+- Crash-report copy entries can carry their own `checked` date.
