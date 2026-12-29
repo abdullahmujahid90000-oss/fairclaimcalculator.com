@@ -140,15 +140,11 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
   },
   Arkansas: {
     lawSays:
-      "A car is salvage in Arkansas in two cases: it is \"water-damaged\" as the law defines that, with no percentage needed, or other damage reaches 70% of its average retail value. Either way the title must be branded.",
-    measuredAgainst: "its average retail value, worked out under the Office of Motor Vehicle's rules",
+      "A car is salvage in Arkansas when a collision, theft, flood, storm or similar event causes damage of at least 70% of its average retail value, and the title must be branded.",
+    measuredAgainst: "its average retail value in a pricing guide approved by the state",
     kind: "title",
     cite: { name: "Ark. Code § 27-14-2301 et seq.", url: "https://law.justia.com/codes/arkansas/title-27/subtitle-2/chapter-14/subchapter-23/section-27-14-2301/" },
     details: [
-      "Flood cars have their own test. A car is water-damaged when rising water reached over the doorsill, entered the passenger compartment, and damaged the powertrain, main computer or electrical systems. All three must be true.",
-      "The law covers cars and lighter trucks. Motorcycles and trucks with an unladen weight of 10,000 pounds or more are outside it.",
-      "A dealer selling a salvage or rebuilt car must put a buyer's notification on its side window that lists the damage and repairs. The Attorney General says a buyer who wasn't told can cancel the purchase and get a full refund.",
-      "The Attorney General's page still describes flood cars as ones under water \"above dashboard level\". The 2025 code uses the doorsill test above, so go by the code.",
       "Cars more than seven model years old before the year of the damage are exempt if they were registered in Arkansas at the time.",
       "That age exemption does not wipe out a brand from another state: an out-of-state salvage brand carries over whatever the car's age.",
     ],
@@ -159,9 +155,6 @@ export const STATE_LAW_FACTS: Record<string, StateLawFacts> = {
     regulator: { name: "Arkansas Insurance Department", url: "https://insurance.arkansas.gov/" },
     changes: [],
     listsSay: "Lists show 70%, which matches, but most leave out the seven-model-year exemption.",
-    moreSources: [
-      { name: "Arkansas Attorney General — Salvage Titles", url: "https://arkansasag.gov/divisions/public-protection/automobile/salvage-titles/" },
-    ],
     check: "confirmed",
   },
   California: {

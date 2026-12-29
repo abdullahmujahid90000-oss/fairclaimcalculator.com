@@ -184,7 +184,7 @@ const structuredData = [
         <p id="copy-status" class="success-note" role="status" hidden></p>
         <div class="methodology-note">
           <p><strong>Template version {LETTER_BUILDER_CONFIG.version}</strong> — last reviewed {LETTER_BUILDER_CONFIG.reviewedDate}.</p>
-          {LETTER_BUILDER_CONFIG.sources.map((source) => <p set:html={source} />)}
+          <p>{LETTER_BUILDER_CONFIG.sources[0]}</p>
         </div>
       </section>
     </div>
