@@ -1691,3 +1691,15 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   need sourced detail, not filler. Shortest first: Rhode Island, Alaska, New
   Hampshire, Michigan, Nebraska, Tennessee, Massachusetts. Official sites
   refused automated reading; the owner can save the pages in research/sources/.
+
+### Later on 2026-12-29 — titles and answers matched to real searches
+
+- Query report: most "[state] total loss threshold" impressions went to the hub
+  at about position 80, while the state pages were hidden.
+- /calculators/total-loss-offer-audit/: retitled "Total Loss Value Calculator"
+  (the wording in the query report); new section on working out ACV.
+- /calculators/total-loss-threshold-checker/: new section on the total loss
+  formula ("total loss formula calculator" had 99 impressions and no answer).
+- State pages with no percentage: title now "Threshold and Formula", with a
+  link to that section. Oklahoma's title says 70% since Nov. 2026.
+- Recheck clicks and positions in Search Console about 4 weeks after deploy.
