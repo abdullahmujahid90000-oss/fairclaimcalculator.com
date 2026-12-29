@@ -644,6 +644,19 @@ page states the copy's date:
   $2,000 change, which rests on the NDOT page read in September).
 - New Hampshire form DSMV 400 (rev. 04/14), copy on the Town of Ashland site.
 
+Third batch, same day (Minnesota, Hawaii, Connecticut):
+- Minn. Stat. §§ 169.09, 65B.55 (2026 text, read on revisor.mn.gov). The DPS
+  crash-report page returned 404 to our reader and form PS2503 returned 403;
+  the $5 fee and who may order come from § 169.09, subd. 13.
+- HRS §§ 287-4 to 287-8, 291C-15, -16, -18 (FindLaw, to Jan 1, 2025);
+  Honolulu PD police-reports and collision-policy pages; Hawaii County PD
+  report page (all read directly). Maui County's page refused.
+- Conn. OLR report 2009-R-0128 (driver reports ended Oct 1, 1990); C.G.S.
+  §§ 14-224, 14-108a (FindLaw, to Jan 1, 2025); DESPP Reports and Records page
+  (its older FAQ page conflicts on the seller and waiting time; not used).
+  SB 366 (2026) would amend § 14-108a; the bill page shows no action after
+  March 31, 2026. Recheck its outcome.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as

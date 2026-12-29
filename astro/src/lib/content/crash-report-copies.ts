@@ -17,6 +17,8 @@ export interface CrashReportCopy {
   notes?: string[];
   sourceUrl: string;
   sourceLabel: string;
+  /** Date checked, when later than CRASH_REPORT_COPIES_CHECKED. */
+  checked?: string;
 }
 
 export const CRASH_REPORT_COPIES_CHECKED = "2026-11-20";
@@ -97,5 +99,35 @@ export const CRASH_REPORT_COPIES: Record<string, CrashReportCopy> = {
     notes: ["Reports usually appear a few days to a few weeks after the crash."],
     sourceUrl: "https://www.michigan.gov/msp/divisions/cjic/traffic-crash-reporting-unit/traffic-crash-purchasing-system---milogin",
     sourceLabel: "Michigan State Police — Traffic Crash Purchasing System",
+  },
+  Minnesota: {
+    how: "Send a written request to the state's Driver and Vehicle Services, or ask the police agency that wrote the report. The state's request form is PS2503.",
+    cost: "$5 per report, as set by state law.",
+    notes: ["Only people connected to the crash can get it: those involved or hurt, their lawyers and insurers, and next of kin after a death."],
+    sourceUrl: "https://www.revisor.mn.gov/statutes/cite/169.09",
+    sourceLabel: "Minn. Stat. § 169.09, subd. 13",
+    checked: "2026-12-29",
+  },
+  Hawaii: {
+    how: "Each county's police department handles its own reports. In Honolulu, ask the HPD Records Division by email, mail or in person at 801 South Beretania Street. On Hawaiʻi Island, ask at a district station or write to the Records and Identification Section in Hilo.",
+    cost: "Honolulu: $0.50 for the first page and $0.25 for each extra page. Hawaiʻi Island: $1 for the first page and 10 cents for each extra page, cash only.",
+    notes: [
+      "Honolulu takes cash or checks, not cards, and wants payment before it releases the report. Include the report number, or the date, time and place, with a copy of your ID.",
+      "Hawaiʻi Island police say they'll reply or have the report ready within 10 business days.",
+      "We couldn't open Maui County's records page, so ask Maui police about their process and fee.",
+    ],
+    sourceUrl: "https://www.honolulupd.org/police-reports/",
+    sourceLabel: "Honolulu Police Department — Police reports",
+    checked: "2026-12-29",
+  },
+  Connecticut: {
+    how: "For a State Police crash, many simple reports are sold on BuyCrash.com within 30 business days. Request reports on serious or fatal crashes from the State Police Reports and Records Unit through its online portal. For a town police report, ask that department.",
+    cost: "$16 search fee under state law, charged even if no report is found. Online orders can add a convenience fee.",
+    notes: [
+      "People involved in a State Police crash can get a free Accident Information Summary at accidents.despp.ct.gov. It isn't the official report, and it stays up for only 30 days after the crash, so save a copy early.",
+    ],
+    sourceUrl: "https://portal.ct.gov/despp/division-of-emergency-service-and-public-protection/reports-and-records/reports-and-records",
+    sourceLabel: "Connecticut DESPP — Reports and Records",
+    checked: "2026-12-29",
   },
 };

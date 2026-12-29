@@ -95,15 +95,20 @@ export function isNoindexThresholdStatePage(urlOrPath) {
 // 2026-12-29: 12 pages with a confirmed rule and proven search demand (40+
 // impressions in three months of Search Console data) are indexed again.
 // The rest wait for state-specific detail.
+// Later that day: connecticut, hawaii and minnesota added after a sourced
+// rewrite (800+ words each, closest sibling 0.44).
 export const INDEXED_ACCIDENT_REPORTING_STATE_SLUGS = [
   "alaska",
   "arkansas",
   "california",
+  "connecticut",
   "florida",
+  "hawaii",
   "indiana",
   "kentucky",
   "massachusetts",
   "michigan",
+  "minnesota",
   "nebraska",
   "new-hampshire",
   "ohio",

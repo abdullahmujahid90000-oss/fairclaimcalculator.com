@@ -1713,3 +1713,11 @@ through PR #4: PR #3 had been merged into PR #2's branch instead of `main`).
   Tennessee (immediate police notice at $50).
 - To recheck on official sites: all FindLaw-based details, Tennessee's $50 line
   and Nebraska's post-July 2026 text first.
+
+### 2026-12-29 — Short accident pages, batch 2
+
+- Minnesota, Hawaii and Connecticut rewritten from sources, with report-copy
+  instructions. Now indexed: over 800 words each, closest sibling 0.44.
+- Corrections: Minnesota (duty to call police after an injury), Hawaii
+  (immediate police notice), Connecticut (driver report ended in 1990).
+- Crash-report copy entries can carry their own `checked` date.

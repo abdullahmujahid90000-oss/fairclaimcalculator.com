@@ -90,7 +90,7 @@ const structuredData = [buildFaqSchema(faqs)];
   sources={[
     `<a href="${entry.sourceUrl}" target="_blank" rel="noopener">${entry.sourceLabel}</a> — official source, checked ${entry.sourceChecked ?? checked}.`,
     ...(entry.moreSources ?? []).map((m) => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a> — ${m.note ?? "official text"}.`),
-    ...(copy ? [`<a href="${copy.sourceUrl}" target="_blank" rel="noopener">${copy.sourceLabel}</a> — crash report copies, checked ${CRASH_REPORT_COPIES_CHECKED}.`] : []),
+    ...(copy ? [`<a href="${copy.sourceUrl}" target="_blank" rel="noopener">${copy.sourceLabel}</a> — crash report copies, checked ${copy.checked ?? CRASH_REPORT_COPIES_CHECKED}.`] : []),
   ]}
   relatedLinks={[
     { label: "What to do after a car accident: full checklist", href: "/guides/claim-process/what-to-do-after-a-car-accident/" },
@@ -138,7 +138,7 @@ const structuredData = [buildFaqSchema(faqs)];
       <p>{copy.how}</p>
       <p><strong>Cost:</strong> {copy.cost}</p>
       {copy.notes && <ul>{copy.notes.map((n) => <li>{n}</li>)}</ul>}
-      <p class="rule-link">Source: <a href={copy.sourceUrl} target="_blank" rel="noopener">{copy.sourceLabel}</a>, checked {CRASH_REPORT_COPIES_CHECKED}.</p>
+      <p class="rule-link">Source: <a href={copy.sourceUrl} target="_blank" rel="noopener">{copy.sourceLabel}</a>, checked {copy.checked ?? CRASH_REPORT_COPIES_CHECKED}.</p>
     </>
   ) : (
     <p>Need a copy of the police report for your insurer? Ask the police department, sheriff's office or highway patrol that came to the crash.</p>

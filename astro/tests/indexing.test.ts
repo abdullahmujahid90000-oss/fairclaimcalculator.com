@@ -32,7 +32,7 @@ describe("INDEXED_THRESHOLD_STATE_SLUGS (2026-11-21)", () => {
 describe("isNoindexAccidentReportingStatePage (2026-12-10)", () => {
   it("keeps accident-reporting pages without proven demand or detail out of search", () => {
     expect(isNoindexAccidentReportingStatePage("/guides/accident-reporting/texas/")).toBe(true);
-    expect(isNoindexAccidentReportingStatePage("https://www.fairclaimcalculator.com/guides/accident-reporting/connecticut/")).toBe(true);
+    expect(isNoindexAccidentReportingStatePage("https://www.fairclaimcalculator.com/guides/accident-reporting/delaware/")).toBe(true);
   });
 
   it("keeps the hub and the pages with detail or proven demand indexed", () => {
