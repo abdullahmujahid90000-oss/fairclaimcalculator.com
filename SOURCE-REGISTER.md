@@ -615,6 +615,48 @@ Not reachable (bot protection or connection refused): Michigan legislature
 and Secretary of State, Arkansas code (Justia), Arkansas DFA and Attorney
 General, Ohio Revised Code (codes.ohio.gov), Massachusetts legislature.
 
+### 2026-12-29 additions
+
+- Indiana: BMV proof of financial responsibility page; Driver's Manual ch. 8
+  (PDF read); Ind. Code § 9-26-1-1.1 (FindLaw copy, current to Jan 1, 2026).
+- Virginia: Va. Code §§ 46.2-371, -372, -373 (law.lis.virginia.gov); DMV
+  "Reporting a Crash to DMV".
+- Washington: RCW 46.52.030; WAC 446-85-010.
+- Kentucky State Police civilian collision reports; Arkansas DFA Safety
+  Responsibility.
+- Ark. Code § 27-14-2301 (2025, Justia) and Arkansas Attorney General
+  "Salvage Titles": read from copies saved by the site owner.
+- Insurer-notice guide: NY DFS "Filing Claims Under Your Own Policy"; 11 NYCRR
+  65-1.1; 10 CCR § 2695.4; Fla. Stat. § 627.736; TDI cb020; NAIC; Utah
+  Insurance Department.
+- Refused or timed out: HI, AK, MA, NH, NE, RI, TN, MI official crash pages.
+
+Second batch, same day (accident-reporting details). The official legislature
+sites timed out or refused, so statutes were read in FindLaw's copies; each
+page states the copy's date:
+- R.I. Gen. Laws §§ 31-26-3, -3.1, -4, -6, -7, -9, -13 (to Jan 1, 2026).
+- AS 28.35.080 (to Jan 1, 2025); UAF Police vehicle safety page.
+- MCL 257.619-.622, .624; 500.3135, .3145 (to Jan 1, 2025).
+- Tenn. Code §§ 55-10-106, -107, -108, -111, -114; 55-12-104 (to Jan 2, 2024);
+  tn.gov Owner Operator Report page (read directly).
+- M.G.L. c. 90 §§ 26, 29 (to Jan 1, 2025).
+- Neb. Rev. Stat. §§ 60-695, -696, -697, -699 (to Jan 1, 2024; predates the
+  $2,000 change, which rests on the NDOT page read in September).
+- New Hampshire form DSMV 400 (rev. 04/14), copy on the Town of Ashland site.
+
+Third batch, same day (Minnesota, Hawaii, Connecticut):
+- Minn. Stat. §§ 169.09, 65B.55 (2026 text, read on revisor.mn.gov). The DPS
+  crash-report page returned 404 to our reader and form PS2503 returned 403;
+  the $5 fee and who may order come from § 169.09, subd. 13.
+- HRS §§ 287-4 to 287-8, 291C-15, -16, -18 (FindLaw, to Jan 1, 2025);
+  Honolulu PD police-reports and collision-policy pages; Hawaii County PD
+  report page (all read directly). Maui County's page refused.
+- Conn. OLR report 2009-R-0128 (driver reports ended Oct 1, 1990); C.G.S.
+  §§ 14-224, 14-108a (FindLaw, to Jan 1, 2025); DESPP Reports and Records page
+  (its older FAQ page conflicts on the seller and waiting time; not used).
+  SB 366 (2026) would amend § 14-108a; the bill page shows no action after
+  March 31, 2026. Recheck its outcome.
+
 ## 9. What is NOT yet in this register
 
 Nothing currently published on the site is missing from this register as
