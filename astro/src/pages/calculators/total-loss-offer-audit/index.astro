@@ -10,9 +10,9 @@ import {
 } from "@lib/calculators/total-loss-audit";
 import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
-const title = "Total Loss Value Calculator: What Is My Totaled Car Worth?";
+const title = "Totaled Car Value Calculator: What Will Insurance Pay?";
 const description =
-  "Work out your totaled car's actual cash value (ACV) from similar cars, then your payout after tax, deductible and loan. Free, no sign-up, math shown.";
+  "Estimate your total loss payout: your car's value plus tax and fees, minus deductible, salvage and loan payoff. Then check the insurer's valuation report.";
 const path = "/calculators/total-loss-offer-audit/";
 const insurerRows = Array.from({ length: 4 }, (_, index) => index + 1);
 const ownerRows = Array.from({ length: 6 }, (_, index) => index + 1);
@@ -73,7 +73,7 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Total Loss Value Calculator",
+    name: "Totaled Car Value Calculator",
     url: `https://www.fairclaimcalculator.com${path}`,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
@@ -92,7 +92,7 @@ const statusOptions = [
 <BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
   <div class="container">
     <p class="breadcrumb-text"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Totaled Car Value</p>
-    <h1 class="page-title">Total Loss Value Calculator: What Is Your Totaled Car Worth?</h1>
+    <h1 class="page-title">Totaled Car Value Calculator: What Will Insurance Pay?</h1>
     <PageDate date={TOTAL_LOSS_AUDIT_CONFIG.reviewedDate} />
     <p class="lead">
       When your car is totaled, the insurer pays what it was worth just before the crash, not what
@@ -452,26 +452,6 @@ const statusOptions = [
         sold for at auction. The Washington Insurance Commissioner publishes a
         <a href="https://insurance.wa.gov/insurance-resources/auto-insurance/auto-insurance-claims/how-insurers-calculate-taxes-and-fees-when-your-car-totaled" target="_blank" rel="noopener">worked example</a>
         of the same steps.
-      </p>
-
-      <h2 id="how-to-calculate-acv">How to calculate your car's actual cash value (ACV)</h2>
-      <p>
-        Actual cash value is what your car would have sold for just before the crash. No formula can
-        read it off the purchase price. It comes from what similar cars are selling for near you:
-      </p>
-      <ol>
-        <li>Find at least three cars of the same year, model and trim, close to your mileage and close to home.</li>
-        <li>Adjust each price for what is different. Take something off for a car with fewer miles than yours, and add something for an option yours has and it lacks.</li>
-        <li>Average the adjusted prices.</li>
-      </ol>
-      <p>
-        <strong>Invented example:</strong> three similar cars come to $18,600, $18,200 and $18,700 after
-        adjustments. Together that is $55,500, and divided by three it gives an ACV of $18,500. Put that
-        figure in Step 1 above. In Step 2 you can enter your cars beside the insurer's and compare the two groups.
-      </p>
-      <p>
-        ACV is not the same as your loan balance, the price of a new car or a dealer's asking price; see
-        <a href="/guides/total-loss/acv-vs-replacement-cost-loan-payoff-asking-price/">how those figures differ</a>.
       </p>
 
       <h2>What's inside the valuation report</h2>

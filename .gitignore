@@ -11,6 +11,3 @@ dist/
 # OS / editor junk
 .DS_Store
 *.log
-
-# Saved copies of third-party pages used for research (not ours to publish)
-research/sources/

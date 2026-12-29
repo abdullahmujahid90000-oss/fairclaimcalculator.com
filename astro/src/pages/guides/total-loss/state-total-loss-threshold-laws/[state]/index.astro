@@ -39,11 +39,9 @@ const checkedLong = longDate(THRESHOLD_FACTS_CHECKED);
 // Primary phrase for every state page: "[state] total loss threshold".
 const title = entry.insurerFloor
   ? `${st} Total Loss Threshold: ${pct}% Rule (2026)`
-  : st === "Oklahoma"
-    ? `Oklahoma Total Loss Threshold: ${pct}% Since Nov. 2026` // raised from 60%; old lists still show it
-    : isPct
-      ? `${st} Total Loss Threshold: ${pct}% Rule Explained`
-      : `${st} Total Loss Threshold and Formula`;
+  : isPct
+    ? `${st} Total Loss Threshold: ${pct}% Rule Explained`
+    : `${st} Total Loss Threshold: No Set Percentage`;
 
 const descriptionOptions = isPct
   ? [
@@ -209,7 +207,6 @@ const sources = [link(facts.cite), ...(facts.moreSources ?? []).map(link), link(
       <p>
         A {usd(ex.acvCents)} car with a {usd(ex.salvageCents as number)} wreck value is usually totaled
         from <strong>{usd(ex.lineCents)}</strong> of repairs, where repairs plus salvage equal its value.
-        That comparison is called the <a href="/calculators/total-loss-threshold-checker/#total-loss-formula">total loss formula</a>.
       </p>
     )}
     <p><a href={calculatorHref}>Try your own numbers for {st}</a>.</p>

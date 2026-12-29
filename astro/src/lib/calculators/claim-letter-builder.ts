@@ -9,10 +9,9 @@
 export const LETTER_BUILDER_CONFIG = {
   version: "1.1",
   effectiveDate: "2026-07-29",
-  reviewedDate: "2026-12-16",
+  reviewedDate: "2026-07-29",
   sources: [
     "Editorial template rules: use a narrow factual request, preserve bracketed placeholders for missing facts, and require the user to verify every name, date, figure, recipient, and attachment.",
-    'One state rule behind the valuation-report, adjustment and comparable letters: California Code of Regulations, title 10, <a href="https://www.law.cornell.edu/regulations/california/10-CCR-2695.8" target="_blank" rel="noopener">§ 2695.8(b)(1)</a>, requires the cost of comparable cars to be itemized and explained in writing, and any adjustment to be itemized and shown in dollars. Under <a href="https://www.law.cornell.edu/regulations/california/10-CCR-2695.5" target="_blank" rel="noopener">§ 2695.5(b)</a>, a complete response is due within 15 calendar days. Other states set their own rules. Read at the source 2026-12-12.',
   ],
 } as const;
 
