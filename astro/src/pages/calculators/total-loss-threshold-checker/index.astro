@@ -9,7 +9,7 @@ import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
 
 const title = "Is My Car Totaled? Free Total Loss Calculator by State";
 const description =
-  "Find out if your car is totaled. Enter the repair estimate and your car's value to see your state's rule, how close you are to the line, and what to do next.";
+  "Enter your repair estimate and car value to see if your car is totaled under your state's percentage or the total loss formula, and how close you are.";
 const path = "/calculators/total-loss-threshold-checker/";
 
 // Worked example shown on the page: one car, four states.
@@ -187,6 +187,24 @@ const structuredData = [
         floor. An insurer can total your car below it whenever repairing it would cost more than paying you
         its value and selling the wreck. That is why a car in a 100% state like Texas can still be
         totaled with repairs at 80% of its value.
+      </p>
+
+      <h2 id="total-loss-formula">The total loss formula, step by step</h2>
+      <p>
+        Where the law sets no percentage, most insurers use the total loss formula. A car is a total
+        loss when:
+      </p>
+      <p><strong>repair cost + salvage value ≥ actual cash value</strong></p>
+      <ol>
+        <li>Start with the car's value before the crash: {`$${example.acv.toLocaleString("en-US")}`}.</li>
+        <li>Subtract what the wreck would sell for: {`$${example.salvage.toLocaleString("en-US")}`}. That leaves {`$${(example.acv - example.salvage).toLocaleString("en-US")}`}, the most the repairs can cost before the formula totals the car.</li>
+        <li>Compare your repair estimate: {`$${example.repair.toLocaleString("en-US")}`} is {`$${(example.acv - example.salvage - example.repair).toLocaleString("en-US")}`} under that line, so this car is not totaled.</li>
+      </ol>
+      <p>
+        The salvage value matters as much as the repair bill. If the same wreck would sell for $4,000,
+        the line drops to $8,000 and the same estimate totals the car. So ask the insurer which salvage
+        figure it used and where it came from. To run the formula, choose your state above and fill in the
+        salvage value.
       </p>
 
       <h2>Same car, four states, four different answers</h2>

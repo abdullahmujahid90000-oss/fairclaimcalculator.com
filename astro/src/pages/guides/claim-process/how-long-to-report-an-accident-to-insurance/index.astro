@@ -1,0 +1,182 @@
+---
+import GuideLayout from "@layouts/GuideLayout.astro";
+import FaqSection from "@components/FaqSection.astro";
+import { buildFaqSchema, type FaqItem } from "@lib/seo/faq-schema";
+
+const title = "How Long Do You Have to Report an Accident to Insurance?";
+const description =
+  "Most policies say promptly, not a number of days. See the fixed deadlines that do exist, what to say when you call, and a notice you can copy and send.";
+const path = "/guides/claim-process/how-long-to-report-an-accident-to-insurance/";
+
+const faqs: FaqItem[] = [
+  {
+    question: "Can I report an accident to my insurance a week or a month later?",
+    answer:
+      "You can still report it, and you should do it today rather than wait longer. Whether the delay matters depends on your policy wording and your state's rules. Say why you are late, and keep proof of the date you reported it.",
+  },
+  {
+    question: "Do I have to tell my insurer if the accident wasn't my fault?",
+    answer:
+      "Check your policy, because its duty to report usually covers any accident, not only the ones you caused. Telling your insurer is also separate from making a claim: you can give notice and still claim against the other driver's insurer.",
+  },
+  {
+    question: "Does a police report count as telling my insurer?",
+    answer:
+      "No. The police, the state and your insurer are three separate reports. Give your insurer the police report number, but contact the insurer yourself.",
+  },
+];
+const structuredData = [buildFaqSchema(faqs)];
+---
+<GuideLayout
+  title={title}
+  description={description}
+  path={path}
+  h1="How Long Do You Have to Report an Accident to Your Insurance?"
+  cluster={{ name: "Claim Process", href: "/guides/claim-process/" }}
+  publishedDate="2026-12-29"
+  reviewedDate="2026-12-29"
+  summary="There is no single national deadline. Most policies ask you to report promptly or as soon as you reasonably can, so the safe answer is the same day. A few benefits do have fixed limits, such as 30 days for New York no-fault."
+  sources={[
+    'New York Department of Financial Services, <a href="https://www.dfs.ny.gov/consumers/auto_insurance/filing_claims_under_your_own_policy" target="_blank" rel="noopener">Filing Claims Under Your Own Policy</a>: prompt reporting, the 30-day no-fault notice, and hit-and-run reporting.',
+    '<a href="https://www.law.cornell.edu/regulations/new-york/11-NYCRR-65-1.1" target="_blank" rel="noopener">11 NYCRR 65-1.1</a>: New York no-fault notice and proof-of-claim limits (30, 45 and 90 days).',
+    '<a href="https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.736.html" target="_blank" rel="noopener">Fla. Stat. § 627.736</a>: Florida personal injury protection, first treatment within 14 days and written notice.',
+    '<a href="https://www.law.cornell.edu/regulations/california/10-CCR-2695.4" target="_blank" rel="noopener">10 CCR § 2695.4</a>: California limits on the time limits insurers may impose, and their duty to disclose them.',
+    'Texas Department of Insurance, <a href="https://www.tdi.texas.gov/pubs/consumer/cb020.html" target="_blank" rel="noopener">Auto insurance guide</a> (updated December 11, 2025): reporting to your company, and hit-and-run claims.',
+    'NAIC, <a href="https://content.naic.org/article/what-you-should-know-about-filing-auto-claim" target="_blank" rel="noopener">What You Should Know About Filing an Auto Claim</a>, and Utah Insurance Department, <a href="https://insurance.utah.gov/consumers/auto/after-an-accident/" target="_blank" rel="noopener">After An Accident</a>: both say to call as soon as possible and give no number of days.',
+  ]}
+  relatedLinks={[
+    { label: "What to do after a car accident", href: "/guides/claim-process/what-to-do-after-a-car-accident/" },
+    { label: "Accident reporting rules by state", href: "/guides/accident-reporting/" },
+    { label: "First-party vs. third-party claims", href: "/guides/claim-process/first-party-vs-third-party-auto-claims/" },
+    { label: "Car accident information worksheet", href: "/forms/accident-information-worksheet/" },
+    { label: "Insurance claim log template", href: "/forms/claim-communication-log/" },
+  ]}
+  structuredData={structuredData}
+>
+  <h2>Why nobody can give you one number</h2>
+  <p>
+    Your deadline comes from your own policy. We checked the consumer pages of the insurance
+    departments in New York, Texas and Utah, and of the NAIC, the group that state insurance
+    regulators belong to. All four tell drivers to report quickly. None gives a general number of days
+    for telling your own insurer about a crash.
+  </p>
+  <p>
+    You may see "24 hours" or "72 hours" quoted online. We found no national rule behind either
+    number. Texas's regulator puts it this way: most companies have deadlines for filing
+    claims. To find yours, look in your policy for the section on your duties after an accident or
+    loss. If it gives a number, use it. If it says "promptly" or "as soon as practicable", report
+    today.
+  </p>
+
+  <h2>Fixed deadlines that do exist</h2>
+  <p>These apply to particular benefits in particular states. They are examples, not a full list.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Fixed insurance reporting deadlines">
+    <table>
+      <caption class="visually-hidden">Examples of fixed reporting and treatment deadlines</caption>
+      <thead><tr><th scope="col">State</th><th scope="col">What it covers</th><th scope="col">Limit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">New York</th><td>Written notice for no-fault benefits</td><td>As soon as reasonably practicable, and no more than 30 days after the accident</td></tr>
+        <tr><th scope="row">New York</th><td>Proof of medical costs for no-fault</td><td>45 days after the service</td></tr>
+        <tr><th scope="row">New York</th><td>Proof of lost earnings and other no-fault costs</td><td>90 days after the loss or service</td></tr>
+        <tr><th scope="row">Florida</th><td>First treatment, for personal injury protection (PIP) medical benefits</td><td>14 days after the accident</td></tr>
+        <tr><th scope="row">California</th><td>Notice or proof of claim on your own policy</td><td>An insurer can't impose a time limit unless the policy states one, and it must tell you about any limit that applies</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    New York allows a late no-fault notice if you give written proof of a clear and reasonable
+    justification. If you are past 30 days there, send the notice anyway with your reason and
+    whatever supports it, such as hospital dates.
+  </p>
+
+  <h2>Three reports, three clocks</h2>
+  <p>People often mix these up, and doing one does not cover the others.</p>
+  <ul>
+    <li>
+      <strong>The police.</strong> Many states require you to call right away when someone is hurt or
+      damage passes a set amount. It can affect your insurance too: Texas's regulator warns that
+      uninsured motorist coverage won't pay for a hit-and-run you didn't report to police. New York's
+      says it is important to report one to the proper authority within 24 hours.
+    </li>
+    <li>
+      <strong>The state.</strong> Some states also want a form from you, with very different
+      deadlines: 4 days in <a href="/guides/accident-reporting/washington/">Washington</a>, 10 in
+      <a href="/guides/accident-reporting/alaska/">Alaska</a> and 30 in
+      <a href="/guides/accident-reporting/arkansas/">Arkansas</a>, for example. Look yours up in the
+      <a href="/guides/accident-reporting/">state-by-state reporting rules</a>.
+    </li>
+    <li>
+      <strong>Your insurer.</strong> This is the one your policy controls, and the one this page covers.
+    </li>
+  </ul>
+
+  <h2>What to say when you report it</h2>
+  <p>
+    Give facts you are sure of: the date, time and place, the vehicles, the other driver's details, the
+    police report number, and where your car is now. If you don't know something, say so. Don't guess
+    about speed, fault or injuries.
+  </p>
+  <p>
+    Then ask four things, and write down the answers: the claim number, the adjuster's name and contact
+    details, any deadline that applies to you, and whether your policy covers a rental car.
+  </p>
+
+  <h2>A written notice you can copy</h2>
+  <p>
+    A phone call is fine, but follow it with an email or a message in the insurer's app, so that the
+    date is on record.
+  </p>
+  <div class="example-box">
+    <p>
+      Subject: Notice of accident, policy [number]<br /><br />
+      I am reporting an accident involving my [year, make, model], insured under policy [number].<br /><br />
+      Date and time: [ ]<br />
+      Location: [ ]<br />
+      Other driver and insurer: [ ]<br />
+      Police report number, or "not yet available": [ ]<br />
+      Where my car is now: [ ]<br /><br />
+      This is notice of the accident. I have not decided whether to make a claim under my own coverage.
+      Please confirm in writing that you received this, and tell me the claim number, my adjuster's name
+      and any deadline that applies to me.
+    </p>
+  </div>
+  <p>Remove the sentence about not having decided if you are already sure you want to claim.</p>
+
+  <h2>If you are already late</h2>
+  <ol>
+    <li>Report it today. An extra day of delay never helps.</li>
+    <li>Explain the delay in one or two true sentences, for example that you found the damage later or were in hospital.</li>
+    <li>Send what the insurer would have collected itself: photos with dates, the police report, repair estimates and witness details.</li>
+    <li>Don't repair or sell the car until the insurer has had a chance to inspect it.</li>
+    <li>
+      If the claim is refused for lateness, ask for the refusal in writing with the policy wording it
+      relies on. You can then
+      <a href="/guides/claim-process/filing-a-complaint-with-your-state-insurance-department/">complain to your state insurance department</a>
+      or ask a lawyer, because states treat late notice differently.
+    </li>
+  </ol>
+  <div class="example-box">
+    <p>
+      <strong>Invented example.</strong> Sam is bumped in a car park on May 3, sees only a scratch and
+      swaps details. On May 20 a body shop finds a bent bumper support. Sam emails the insurer that
+      day: "I believed the damage was cosmetic until a shop inspected the car today. Photos from May 3
+      and the shop's report are attached." The notice is 17 days after the crash, but it is dated,
+      explained and backed by evidence.
+    </p>
+  </div>
+
+  <h2>Should you report a minor accident?</h2>
+  <p>
+    It is tempting to settle a small scrape in cash. The risk is that hidden damage appears later, or
+    the other driver makes a claim against you after agreeing not to. By then your insurer is hearing
+    about it late. Read your policy's reporting duty before you agree to keep quiet. If you do report
+    it, ask how it would be recorded if you make no claim.
+  </p>
+  <p>
+    This page can't tell you whether your insurer will accept a late report or what your policy says.
+    It covers the reporting step only. For what comes next, see the
+    <a href="/guides/claim-process/what-to-do-after-a-car-accident/">after-an-accident checklist</a>.
+  </p>
+
+  <FaqSection faqs={faqs} />
+</GuideLayout>
